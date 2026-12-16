@@ -15,6 +15,7 @@ import { AuthService } from '../../../core/services/auth.service';
 export class Login {
   @Output() close = new EventEmitter<void>();
   @Output() switchToRegister = new EventEmitter<void>();
+  @Output() forgotPassword = new EventEmitter<void>();
 
   private authService = inject(AuthService);
   private router = inject(Router);

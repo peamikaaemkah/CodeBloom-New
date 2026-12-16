@@ -43,13 +43,13 @@
 
    เข้าสู่ระบบได้ทั้งชื่อผู้ใช้หรืออีเมล ผู้สมัครใหม่ได้บทบาท `STUDENT` (รหัสผ่านอย่างน้อย 8 ตัวอักษร) ควรเปลี่ยนรหัสผ่านเหล่านี้ก่อนใช้งานจริง
 
-## 2. โครงสร้างฐานข้อมูล (18 ตาราง, `backend/prisma/schema.prisma`)
+## 2. โครงสร้างฐานข้อมูล (18 ตาราง + `password_reset_token`, `backend/prisma/schema.prisma`)
 
 | กลุ่ม | ตาราง | หน้าที่ |
 |---|---|---|
-| ผู้ใช้ | `role`, `user` | บทบาท STUDENT / ADMIN และบัญชีผู้ใช้ |
+| ผู้ใช้ | `role`, `user` | บทบาท STUDENT / ADMIN และบัญชีผู้ใช้ (`is_active` = ระงับ/ใช้งาน, `deleted_at` = ลบแบบเก็บประวัติ) |
 | เนื้อหา | `lesson`, `sub_lesson`, `knowledge_tag`, `lesson_tag`, `sub_lesson_tag` | บทเรียน (ลำดับ `order_index`), หัวข้อย่อย, หัวข้อความรู้ (1 หัวข้อผูกได้กับ 1 บท) |
-| ข้อสอบ | `difficulty_level`, `quiz_type`, `quiz`, `question` | ระดับ EASY/MEDIUM/HARD, ประเภท PRETEST/EXERCISE/POSTTEST (Quiz ท้ายบท)/BANK/FINAL (Post-test ใหญ่), ข้อสอบปรนัย (`question_data.choices`, เฉลย `{answer: "A"}`, `explanation`) |
+| ข้อสอบ | `difficulty_level`, `quiz_type`, `quiz`, `question` | ระดับ EASY/MEDIUM/HARD, ประเภท PRETEST/EXERCISE/POSTTEST (Quiz ท้ายบท)/BANK/FINAL (Post-test ใหญ่), ข้อสอบ 3 รูปแบบ (`question_type`): ปรนัย `MULTIPLE_CHOICE` (`question_data.choices`, เฉลย `{answer: "A"}`), จับคู่ `MATCHING` (`question_data.pairs`, เฉลย `{pairs: [[ซ้าย, ขวา]]}`), เติมคำ `FILL_IN_BLANK` (เฉลย `{answers: [...], case_sensitive}`) และ `explanation` |
 | การทำแบบทดสอบ | `result`, `result_question`, `submission`, `submission_result` | รอบสอบ (IN_PROGRESS → COMPLETED), ข้อสอบในรอบ, คำตอบ และผลตรวจ |
 | การเรียนรู้แบบปรับตัว | `learning_progress`, `learning_path`, `user_mastery` | สถานะรายบท (ปลดล็อก/ผ่าน/เหตุผล), เส้นทางจาก Pre-test, ระดับความรู้รายหัวข้อ |
 
@@ -58,18 +58,23 @@
 - แบบฝึกหัดระหว่างเรียน (EXERCISE) เป็นส่วนเดียวที่ขอคำใบ้ AI ได้
 - แบบทดสอบท้ายบท (Quiz, ประเภท POSTTEST) เปิดได้ทันทีที่บทปลดล็อก ผ่านเมื่อคะแนน ≥ 80% และทุกหัวข้อในบท ≥ 50% แล้วปลดล็อกบทถัดไปที่ยังไม่ผ่าน
 - Post-test ใหญ่ (FINAL) เปิดเมื่อผ่านทุกบท โครงสร้างเหมือน Pre-test เลือกข้อที่ไม่ซ้ำกับ Pre-test ก่อน ไม่เปลี่ยนเส้นทางการเรียน และคืนผลเทียบกับ Pre-test
-- ความรู้รายหัวข้อ = ตอบถูก / ตอบทั้งหมด × 100 เกณฑ์ผ่านหัวข้อ ≥ 50%
+- ความรู้รายหัวข้อ = คะแนนที่ได้ / จำนวนข้อที่ตอบ × 100 เกณฑ์ผ่านหัวข้อ ≥ 50% (`user_mastery.correct_count/wrong_count` เป็นทศนิยมเพื่อรองรับคะแนนบางส่วน)
+- การตรวจข้อสอบ: ปรนัยถูก = 1 คะแนน, จับคู่ได้คะแนนตามสัดส่วนคู่ที่ถูก (ถูก 3 จาก 4 คู่ = 0.75) ทั้งในคะแนนสอบและความรู้รายหัวข้อ, เติมคำเทียบกับคำตอบที่ยอมรับทุกคำ โดยตัดช่องว่างหน้า–หลัง รวมช่องว่างซ้ำ และไม่สนตัวพิมพ์เล็ก–ใหญ่ (ยกเว้นข้อที่ตั้งให้ตรวจ) การสุ่มข้อสอบทุกประเภทใช้ข้อสอบทั้ง 3 รูปแบบ
 
 ## 3. API หลัก (`http://localhost:3000/api`)
 
 | กลุ่ม | Endpoint |
 |---|---|
-| Auth | `POST /auth/register`, `POST /auth/login`, `POST /auth/logout`, `GET /auth/me` |
+| Auth | `POST /auth/register`, `POST /auth/login`, `POST /auth/logout`, `GET /auth/me`, `POST /auth/forgot-password`, `GET /auth/reset-password/verify`, `POST /auth/reset-password` |
 | ผู้เรียน (STUDENT) | `GET /learner/dashboard`, `GET /learner/learning-path`, `GET /learner/lessons`, `GET /learner/lessons/:id`, `POST /learner/lessons/:id/complete-reading`, `GET /learner/knowledge` |
 | แบบทดสอบ (STUDENT) | `POST /quiz/pretest/start`, `POST /quiz/exercise/start`, `POST /quiz/posttest/start`, `POST /quiz/final-test/start`, `POST /quiz/sessions/:id/answer`, `POST /quiz/sessions/:id/complete`, `GET /quiz/question-bank`, `POST /quiz/question-bank/:id/submit`, `POST /quiz/ai-hint` |
-| ผู้ดูแล (ADMIN) | `GET /admin/overview`, `GET/POST /admin/lessons`, `PUT/DELETE /admin/lessons/:id`, `GET/POST /admin/tags`, `PUT/DELETE /admin/tags/:id`, `GET/POST /admin/questions`, `PUT/DELETE /admin/questions/:id` |
+| ผู้ดูแล (ADMIN) | `GET /admin/overview`, `GET/POST /admin/lessons`, `PUT/DELETE /admin/lessons/:id`, `GET/POST /admin/tags`, `PUT/DELETE /admin/tags/:id`, `GET/POST /admin/questions` (`?type=`), `PUT/DELETE /admin/questions/:id`, `GET/POST /admin/students` (`?search=&status=current\|active\|suspended\|deleted\|all`), `GET/PUT/DELETE /admin/students/:id` (DELETE ต้องส่ง `{confirmUsername}`), `POST /admin/students/:id/restore` |
 
-ทุก endpoint ยกเว้น register/login ต้องส่ง `Authorization: Bearer <token>`
+ทุก endpoint ยกเว้น register/login/forgot-password/reset-password ต้องส่ง `Authorization: Bearer <token>`
+
+**ลืมรหัสผ่าน:** หน้าเข้าสู่ระบบมีลิงก์ "ลืมรหัสผ่าน?" ผู้เรียนกรอกอีเมล ระบบส่งลิงก์ `/reset-password?token=…` ทางอีเมล (ตั้งค่า SMTP ใน `backend/.env` ดู `.env.example`) ลิงก์ใช้ได้ครั้งเดียวและหมดอายุใน 30 นาที ฐานข้อมูลเก็บเฉพาะค่า hash ของ token ถ้ายังไม่ตั้ง SMTP ลิงก์จะแสดงใน console ของ backend แทน บัญชีที่สมัครโดยไม่ใส่อีเมล (`@codebloom.local`) ใช้ฟังก์ชันนี้ไม่ได้
+
+**จัดการผู้เรียน (Admin):** แท็บ "นักเรียน" ในแดชบอร์ดผู้ดูแล เพิ่ม/แก้ไขชื่อ นามสกุล อีเมล สถานะ และตั้งรหัสผ่านใหม่ บัญชีที่ระงับเข้าสู่ระบบไม่ได้ การลบต้องพิมพ์ชื่อผู้ใช้ยืนยัน และเป็นการลบแบบเก็บประวัติ (ผลสอบยังอยู่ กู้คืนได้) ดูผลรายคนได้ (Pre-test รายบท, Quiz ท้ายบท, Post-test, ความรู้รายหัวข้อ)
 
 ## 4. สคริปต์เสริม (backend)
 - `npm run db:seed` — สร้างข้อมูลเริ่มต้นทั้งหมด (บัญชีทดสอบ + เนื้อหา) จาก `prisma/seed-data/`

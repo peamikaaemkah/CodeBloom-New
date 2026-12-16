@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { ChapterTitlePipe } from '../../../core/pipes/chapter-title.pipe';
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../../../core/services/api.service';
+import { AnswerInputComponent } from '../../../shared/answer-input/answer-input.component';
 
 @Component({
   selector: 'app-question-bank',
   standalone: true,
-  imports: [CommonModule, FormsModule, ChapterTitlePipe],
+  imports: [CommonModule, FormsModule, ChapterTitlePipe, AnswerInputComponent],
   templateUrl: './question-bank.component.html',
   styleUrl: './question-bank.component.css',
 })
@@ -121,20 +122,44 @@ export class QuestionBankComponent implements OnInit {
     this.activeSolveId.set(this.activeSolveId() === qid ? null : qid);
   }
 
-  submitAnswer(q: any): void {
-    if (!q.selected) return;
-    q.submitting = true;
-    this.api.submitQuestionBankAnswer(q.id, q.selected).subscribe({
-      next: (res) => {
-        q.feedback = res;
-        if (res.is_correct) {
-          q.solved = true;
-          this.allQuestions.update((list) => [...list]);
-        }
-        q.submitting = false;
-      },
-      error: () => (q.submitting = false),
-    });
+  isTyped(q: any): boolean {
+    return q.question_type === 'MATCHING' || q.question_type === 'FILL_IN_BLANK';
   }
 
+  canSubmit(q: any): boolean {
+    return this.isTyped(q) ? !!q.complete : !!q.selected;
+  }
+
+  onTypedAnswer(q: any, ev: { answer: any; complete: boolean }): void {
+    q.answer = ev.answer;
+    q.complete = ev.complete;
+    q.feedback = null;
+    this.allQuestions.update((list) => [...list]);
+  }
+
+  feedbackText(q: any): string {
+    const f = q.feedback;
+    if (f.is_correct) return 'ถูกต้อง! บันทึกและอัปเดตระดับความรู้สะสมแล้ว';
+    if (q.question_type === 'MATCHING') return `จับคู่ถูก ${f.correct_pairs ?? 0} จาก ${f.total_pairs ?? 0} คู่ (ได้คะแนนตามสัดส่วนคู่ที่ถูก)`;
+    if (q.question_type === 'FILL_IN_BLANK') return 'ไม่ถูกต้อง (ดูคำตอบที่ยอมรับด้านบน)';
+    return 'ไม่ถูกต้อง (เฉลย: ' + f.correct_option + ')';
+  }
+
+  submitAnswer(q: any): void {
+    if (!this.canSubmit(q)) return;
+    q.submitting = true;
+    this.api.submitQuestionBankAnswer(q.id, this.isTyped(q) ? q.answer : q.selected).subscribe({
+      next: (res) => {
+        q.feedback = res;
+        if (res.is_correct) q.solved = true;
+        q.submitting = false;
+        // new array so the page re-renders (this app runs without zone.js)
+        this.allQuestions.update((list) => [...list]);
+      },
+      error: () => {
+        q.submitting = false;
+        this.allQuestions.update((list) => [...list]);
+      },
+    });
+  }
 }

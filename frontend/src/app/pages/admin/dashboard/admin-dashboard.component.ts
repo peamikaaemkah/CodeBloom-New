@@ -2,11 +2,13 @@ import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../../../core/services/api.service';
+import { AdminStudentsComponent } from '../students/admin-students.component';
+import { QuestionEditorComponent } from '../shared/question-editor.component';
 
 @Component({
   selector: 'app-admin-dashboard',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, AdminStudentsComponent, QuestionEditorComponent],
   templateUrl: './admin-dashboard.component.html',
   styleUrl: './admin-dashboard.component.css',
 })
@@ -23,35 +25,14 @@ export class AdminDashboardComponent implements OnInit {
   message = signal('');
   errorMsg = signal('');
 
-  studentSearch = signal('');
-  filteredStudents = computed(() => {
-    const q = this.studentSearch().trim().toLowerCase();
-    const list = this.students();
-    if (!q) return list;
-    return list.filter(
-      (s) =>
-        (s.name || '').toLowerCase().includes(q) ||
-        (s.username || '').toLowerCase().includes(q)
-    );
-  });
-
   // Inline Lesson Form
   showLessonForm = false;
   editingLessonId: number | null = null;
   lessonForm = { order_index: 1, title: '', description: '' };
 
-  // Inline Question Form
-  showQuestionForm = false;
-  questionForm = {
-    tagId: 0,
-    difficulty: 'MEDIUM',
-    question_text: '',
-    choiceA: '',
-    choiceB: '',
-    choiceC: '',
-    choiceD: '',
-    explanation: '',
-  };
+  // Question form (all three formats)
+  showQuestionForm = signal(false);
+  editingQuestion = signal<any>(null);
 
   ngOnInit(): void {
     this.loadAll();
@@ -70,12 +51,7 @@ export class AdminDashboardComponent implements OnInit {
       next: (res) => this.lessons.set(res.lessons || []),
     });
     this.api.getAdminTags().subscribe({
-      next: (res) => {
-        this.tags.set(res.tags || []);
-        if (!this.questionForm.tagId && res.tags?.length) {
-          this.questionForm.tagId = res.tags[0].id;
-        }
-      },
+      next: (res) => this.tags.set(res.tags || []),
     });
     this.api.getAdminQuestions().subscribe({
       next: (res) => this.questions.set(res.questions || []),
@@ -141,40 +117,19 @@ export class AdminDashboardComponent implements OnInit {
 
   // Question CRUD
   openQuestionForm(): void {
-    this.questionForm = {
-      tagId: this.tags()[0]?.id || 0,
-      difficulty: 'MEDIUM',
-      question_text: '',
-      choiceA: '',
-      choiceB: '',
-      choiceC: '',
-      choiceD: '',
-      explanation: '',
-    };
-    this.showQuestionForm = true;
+    this.editingQuestion.set(null);
+    this.showQuestionForm.set(true);
   }
 
-  saveQuestion(): void {
-    const f = this.questionForm;
-    if (!f.question_text.trim() || !f.choiceA.trim() || !f.choiceB.trim()) return;
-    const choices = [f.choiceA.trim(), f.choiceB.trim(), f.choiceC.trim() || '-', f.choiceD.trim() || '-'];
-    this.api
-      .createAdminQuestion({
-        tagId: f.tagId,
-        difficulty: f.difficulty,
-        question_text: f.question_text.trim(),
-        choices,
-        correctAnswer: choices[0],
-        explanation: f.explanation.trim() || 'เฉลยตามหลักการ OOP',
-      })
-      .subscribe({
-        next: () => {
-          this.showQuestionForm = false;
-          this.showSuccess('เพิ่มข้อสอบเรียบร้อยแล้ว');
-          this.loadAll();
-        },
-        error: (err) => this.showError(err.error?.error || 'เพิ่มข้อสอบไม่สำเร็จ'),
-      });
+  editQuestion(q: any): void {
+    this.editingQuestion.set(q);
+    this.showQuestionForm.set(true);
+  }
+
+  onQuestionSaved(): void {
+    this.showQuestionForm.set(false);
+    this.showSuccess('บันทึกข้อสอบเรียบร้อยแล้ว');
+    this.loadAll();
   }
 
   deleteQuestion(id: number): void {

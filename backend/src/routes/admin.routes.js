@@ -3,6 +3,7 @@ const { prisma } = require("../db");
 const { authenticateToken, requireRole } = require("../middleware/auth.middleware");
 const { QUIZ_TYPES, OPTION_KEYS, resolveCorrectKey, canonicalTypeName, round2 } = require("../services/quiz.service");
 const { packContent, unpackContent } = require("../services/content.service");
+const { QUESTION_TYPES, TYPE_LABELS, parseTypedAnswer, adminAnswerParts } = require("../services/question-types.service");
 
 const router = express.Router();
 router.use(authenticateToken, requireRole("ADMIN"));
@@ -59,7 +60,7 @@ router.get(
   handle(async (req, res) => {
     const [students, lessons, tags, questionCount, completedResults, masteries, submissionStats] = await Promise.all([
       prisma.user.findMany({
-        where: { role: { roleName: STUDENT_ROLE } },
+        where: { role: { roleName: STUDENT_ROLE }, deletedAt: null },
         orderBy: { userId: "asc" },
         include: {
           learningPath: { select: { pathId: true } },
@@ -91,6 +92,7 @@ router.get(
         name: u.name || u.username,
         username: u.username,
         email: u.email,
+        status: u.isActive ? "ACTIVE" : "SUSPENDED",
         hasPretest: !!u.learningPath,
         progressPct: totalLessons ? Math.round((passed / totalLessons) * 100) : 0,
         passedLessons: passed,
@@ -585,6 +587,8 @@ function toAdminQuestion(q) {
     quiz_id: q.quizId,
     quiz_scope: "ALL", // the new schema picks questions by topic for every quiz type
     question_type: q.questionType,
+    question_type_label: TYPE_LABELS[q.questionType] || q.questionType,
+    ...adminAnswerParts(q),
     difficulty: q.level?.levelName || "MEDIUM",
     question_text: q.questionText,
     code_snippet: q.questionData?.codeSnippet || "",
@@ -611,11 +615,28 @@ async function parseQuestionPayload(body, existing) {
   if (text) data.questionText = text;
   else if (!existing) throw new HttpError(400, "กรุณาระบุโจทย์คำถาม");
 
-  const type = str(body.question_type) || str(body.questionType);
-  if (type && type !== "MULTIPLE_CHOICE") {
-    throw new HttpError(400, "ขณะนี้รองรับเฉพาะคำถามแบบปรนัย (MULTIPLE_CHOICE)");
+  const type = (str(body.question_type) || str(body.questionType) || existing?.questionType || "MULTIPLE_CHOICE").toUpperCase();
+  if (!QUESTION_TYPES.includes(type)) {
+    throw new HttpError(400, "ประเภทข้อสอบต้องเป็น ปรนัย (MULTIPLE_CHOICE), จับคู่ (MATCHING) หรือ เติมคำ (FILL_IN_BLANK)");
   }
-  if (!existing) data.questionType = "MULTIPLE_CHOICE";
+  if (!existing || existing.questionType !== type) data.questionType = type;
+
+  const prevData = existing?.questionData && typeof existing.questionData === "object" ? existing.questionData : {};
+
+  if (type !== "MULTIPLE_CHOICE") {
+    const typed = parseTypedAnswer(type, body, prevData);
+    if (typed.error) throw new HttpError(400, typed.error);
+    const questionData = typed.questionData;
+    if (hasKey(body, "code_snippet", "codeSnippet")) {
+      const raw = body.code_snippet ?? body.codeSnippet;
+      const code = typeof raw === "string" ? raw.replace(/\s+$/, "") : "";
+      if (code) questionData.codeSnippet = code;
+      else delete questionData.codeSnippet;
+    }
+    data.questionData = questionData;
+    data.correctAnswer = typed.correctAnswer;
+    return finishQuestionPayload(body, existing, data);
+  }
 
   let choices;
   let answerInput;
@@ -630,10 +651,13 @@ async function parseQuestionPayload(body, existing) {
     answerInput = body.correctAnswer ?? body.correct_option;
   }
 
-  const prevData = existing?.questionData && typeof existing.questionData === "object" ? existing.questionData : {};
   const questionData = { ...prevData };
+  delete questionData.pairs;
   let dataChanged = false;
 
+  if (choices === undefined && existing && existing.questionType !== "MULTIPLE_CHOICE") {
+    throw new HttpError(400, "กรุณาระบุตัวเลือกคำตอบ");
+  }
   if (choices !== undefined) {
     // drop empty / "-" placeholder choices at the end (the dashboard form pads to 4 with "-")
     while (choices.length && (choices[choices.length - 1] === "" || choices[choices.length - 1] === "-")) choices.pop();
@@ -661,7 +685,11 @@ async function parseQuestionPayload(body, existing) {
     dataChanged = true;
   }
   if (dataChanged) data.questionData = questionData;
+  return finishQuestionPayload(body, existing, data);
+}
 
+// Fields shared by every question format: explanation, topic, difficulty, quiz
+async function finishQuestionPayload(body, existing, data) {
   if (hasKey(body, "explanation")) data.explanation = str(body.explanation) || null;
 
   const tagRaw = body.tagId ?? body.tag_id ?? (Array.isArray(body.tagIds) ? body.tagIds[0] : undefined);
@@ -721,6 +749,11 @@ router.get(
     }
     if (difficulty) where.level = { levelName: String(difficulty).toUpperCase() };
     if (search) where.questionText = { contains: String(search), mode: "insensitive" };
+    if (req.query.type) {
+      const type = String(req.query.type).toUpperCase();
+      if (!QUESTION_TYPES.includes(type)) throw new HttpError(400, "ประเภทข้อสอบไม่ถูกต้อง");
+      where.questionType = type;
+    }
 
     const questions = await prisma.question.findMany({ where, include: questionInclude, orderBy: { questionId: "asc" } });
     res.json({ success: true, questions: questions.map(toAdminQuestion) });

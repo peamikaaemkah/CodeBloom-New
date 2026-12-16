@@ -134,8 +134,10 @@ async function applyMasteryAttempts(tx, userId, answers) {
   for (const a of answers) {
     if (!a.tagId) continue;
     const agg = byTag.get(a.tagId) || { correct: 0, wrong: 0 };
-    if (a.isCorrect) agg.correct++;
-    else agg.wrong++;
+    // credit (0-1) lets a matching question count partly correct; otherwise 1 or 0
+    const credit = typeof a.credit === "number" ? Math.min(Math.max(a.credit, 0), 1) : a.isCorrect ? 1 : 0;
+    agg.correct += credit;
+    agg.wrong += 1 - credit;
     byTag.set(a.tagId, agg);
   }
   if (byTag.size === 0) return [];
@@ -256,8 +258,8 @@ async function getLessonTopicKnowledge(tx, userId, lessonId) {
       knowledge_tag_id: lt.tagId,
       tag_name: lt.knowledgeTag.tagName,
       knowledge_level: m && total > 0 ? m.masteryScore : null,
-      correct_attempts: m ? m.correctCount : 0,
-      total_attempts: total,
+      correct_attempts: m ? Math.round(m.correctCount * 100) / 100 : 0,
+      total_attempts: Math.round(total * 100) / 100,
       has_questions: tagsWithQuestions.has(lt.tagId),
     };
   });

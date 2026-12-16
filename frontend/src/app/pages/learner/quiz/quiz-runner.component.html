@@ -126,6 +126,7 @@
 
         <!-- Question & Vertical Options -->
         <div class="p-4">
+          <span class="qt-pill d-inline-block mb-2" [ngClass]="currentQuestion().question_type">{{ currentQuestion().question_type === 'MATCHING' ? 'ข้อสอบจับคู่' : (currentQuestion().question_type === 'FILL_IN_BLANK' ? 'ข้อสอบเติมคำ' : 'ข้อสอบปรนัย') }}</span>
           <h2 class="qz-question mb-4">
             {{ currentQuestion().question_text }}
           </h2>
@@ -158,13 +159,24 @@
             </button>
           </div>
 
+          <!-- Matching / fill in the blank -->
+          <app-answer-input
+            *ngIf="currentQuestion().question_type === 'MATCHING' || currentQuestion().question_type === 'FILL_IN_BLANK'"
+            [question]="currentQuestion()"
+            [answer]="currentQuestion().answer"
+            [locked]="quizMode === 'EXERCISE' && currentQuestion().submitted"
+            [reveal]="quizMode === 'EXERCISE' && currentQuestion().submitted ? currentQuestion() : null"
+            (answerChange)="onTypedAnswer($event)"
+            (commit)="saveTypedAnswer()">
+          </app-answer-input>
+
           <!-- Immediate Feedback (Exercise) -->
           <div *ngIf="quizMode === 'EXERCISE' && currentQuestion().submitted" class="mt-4 v5-note"
                [ngClass]="currentQuestion().is_correct ? 'ok' : 'bad'">
             <i class="fa-solid" [ngClass]="currentQuestion().is_correct ? 'fa-circle-check' : 'fa-circle-xmark'"></i>
             <div>
             <div class="fw-bold small">
-              {{ currentQuestion().is_correct ? 'ถูกต้อง! บันทึกและปรับค่าความรู้สะสมรายหัวข้อแล้ว' : 'ไม่ถูกต้อง (เฉลย: ' + currentQuestion().correct_option + ')' }}
+              {{ feedbackText(currentQuestion()) }}
             </div>
             <div class="small mt-1">{{ currentQuestion().explanation }}</div>
             </div>
@@ -196,7 +208,7 @@
             </button>
 
             <button *ngIf="quizMode === 'EXERCISE' && !currentQuestion().submitted"
-                    (click)="submitExerciseAnswer()" [disabled]="!currentQuestion().selected_option || submitting()"
+                    (click)="submitExerciseAnswer()" [disabled]="!isAnswered(currentQuestion()) || submitting()"
                     class="btn btn-primary px-3">
               ตรวจคำตอบข้อนี้
             </button>
@@ -225,9 +237,9 @@
             type="button"
             (click)="goToQuestion(i)"
             class="btn quiz-num-btn"
-            [style.background]="i === currentIndex() ? '#2563eb' : (q.submitted ? (q.is_correct ? '#dcfce7' : '#fee2e2') : (q.selected_option ? '#eff6ff' : '#ffffff'))"
-            [style.color]="i === currentIndex() ? '#ffffff' : (q.submitted ? (q.is_correct ? '#15803d' : '#dc2626') : (q.selected_option ? '#2563eb' : '#475569'))"
-            [style.border]="i === currentIndex() ? '1px solid #2563eb' : (q.submitted ? (q.is_correct ? '1px solid #bbf7d0' : '1px solid #fecaca') : (q.selected_option ? '1px solid #bfdbfe' : '1px solid #e2e8f0'))"
+            [style.background]="i === currentIndex() ? '#2563eb' : (q.submitted ? (q.is_correct ? '#dcfce7' : '#fee2e2') : (isAnswered(q) ? '#eff6ff' : '#ffffff'))"
+            [style.color]="i === currentIndex() ? '#ffffff' : (q.submitted ? (q.is_correct ? '#15803d' : '#dc2626') : (isAnswered(q) ? '#2563eb' : '#475569'))"
+            [style.border]="i === currentIndex() ? '1px solid #2563eb' : (q.submitted ? (q.is_correct ? '1px solid #bbf7d0' : '1px solid #fecaca') : (isAnswered(q) ? '1px solid #bfdbfe' : '1px solid #e2e8f0'))"
           >
             {{ i + 1 }}
           </button>

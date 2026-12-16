@@ -11,10 +11,6 @@ const {
 } = require("../services/adaptive.service");
 const {
   QUIZ_TYPES,
-  getChoices,
-  resolveCorrectKey,
-  formatOptions,
-  isValidOptionKey,
   shuffle,
   round2,
   canonicalTypeName,
@@ -22,6 +18,14 @@ const {
   COURSE_TEST_PER_LESSON,
 } = require("../services/quiz.service");
 const { generateLearningRecommendation } = require("../services/ai.service");
+const {
+  QUESTION_TYPES,
+  formatAnswerParts,
+  gradeAnswer,
+  revealAnswer,
+  savedAnswerOf,
+  creditOf,
+} = require("../services/question-types.service");
 
 const router = express.Router();
 router.use(authenticateToken, requireRole("STUDENT"));
@@ -68,12 +72,8 @@ function formatQuestion(question) {
     tags: question.knowledgeTag
       ? [{ id: question.knowledgeTag.tagId, knowledge_tag_id: question.knowledgeTag.tagId, name: question.knowledgeTag.tagName }]
       : [],
-    options: formatOptions(question),
+    ...formatAnswerParts(question),
   };
-}
-
-function selectedKeyOf(submission) {
-  return submission?.submittedAnswer?.selected_option ?? null;
 }
 
 async function tagIdsOfLesson(lessonId) {
@@ -82,7 +82,7 @@ async function tagIdsOfLesson(lessonId) {
 }
 
 function usableQuestionsWhere(extra = {}) {
-  return { questionType: "MULTIPLE_CHOICE", ...extra };
+  return { questionType: { in: QUESTION_TYPES }, ...extra };
 }
 
 async function lessonProgress(userId, lessonId) {
@@ -179,12 +179,16 @@ async function buildRoundPayload(result, canonical, resumed) {
 
   const questions = rows.map((row) => {
     const sub = subByQuestion.get(row.questionId);
-    const item = { ...formatQuestion(row.question), order_no: row.orderNo, selected_option: selectedKeyOf(sub) };
+    const item = { ...formatQuestion(row.question), order_no: row.orderNo, ...savedAnswerOf(sub) };
     if (reveal && sub) {
       // Exercise answers already checked earlier in this round
       item.submitted = true;
       item.is_correct = sub.submissionResult?.isPassed ?? false;
-      item.correct_option = resolveCorrectKey(row.question);
+      Object.assign(item, revealAnswer(row.question));
+      if (sub.submittedAnswer?.total_pairs) {
+        item.correct_pairs = sub.submittedAnswer.correct_pairs;
+        item.total_pairs = sub.submittedAnswer.total_pairs;
+      }
       item.explanation = row.question.explanation;
     }
     return item;
@@ -337,16 +341,11 @@ router.post("/sessions/:sessionId/answer", async (req, res, next) => {
     if (!inRound) return bad(res, 400, "คำถามนี้ไม่อยู่ในรอบการทำแบบทดสอบนี้");
 
     const question = inRound.question;
-    const selected = typeof req.body?.selectedOption === "string" ? req.body.selectedOption.toUpperCase() : null;
-    if (!isValidOptionKey(question, selected)) return bad(res, 400, "ตัวเลือกคำตอบไม่ถูกต้อง");
+    const graded = gradeAnswer(question, req.body || {});
+    if (graded.error) return bad(res, 400, graded.error);
 
     const canonical = canonicalTypeName(result.quiz?.quizType?.typeName);
-    const correctKey = resolveCorrectKey(question);
-    const isCorrect = correctKey !== null && selected === correctKey;
-    const submittedAnswer = {
-      selected_option: selected,
-      answer_text: String(getChoices(question)[selected.charCodeAt(0) - 65] ?? ""),
-    };
+    const { isCorrect, submittedAnswer } = graded;
     const userId = req.user.id;
 
     const existing = await prisma.submission.findFirst({
@@ -365,13 +364,14 @@ router.post("/sessions/:sessionId/answer", async (req, res, next) => {
             submissionResult: { create: { isPassed: isCorrect } },
           },
         });
-        await applyMasteryAttempts(tx, userId, [{ tagId: question.tagId, isCorrect }]);
+        await applyMasteryAttempts(tx, userId, [{ tagId: question.tagId, isCorrect, credit: graded.credit }]);
       });
       return res.json({
         success: true,
         saved: true,
         is_correct: isCorrect,
-        correct_option: correctKey,
+        ...revealAnswer(question),
+        ...graded.detail,
         explanation: question.explanation,
       });
     }
@@ -435,8 +435,9 @@ router.post("/sessions/:sessionId/complete", async (req, res, next) => {
     for (const row of rows) {
       const sub = subByQuestion.get(row.questionId);
       const isCorrect = !!sub?.submissionResult?.isPassed; // unanswered counts as wrong
-      if (isCorrect) correct++;
-      if (sub) finalAnswers.push({ tagId: row.question.tagId, isCorrect });
+      const credit = creditOf(sub); // matching questions: share of pairs matched correctly
+      correct += credit;
+      if (sub) finalAnswers.push({ tagId: row.question.tagId, isCorrect, credit });
 
       const lesson = questionLesson(row.question);
       if (lesson) {
@@ -448,7 +449,7 @@ router.post("/sessions/:sessionId/complete", async (req, res, next) => {
           correct: 0,
         };
         agg.total++;
-        if (isCorrect) agg.correct++;
+        agg.correct += credit;
         byLesson.set(lesson.lessonId, agg);
       }
     }
@@ -456,7 +457,7 @@ router.post("/sessions/:sessionId/complete", async (req, res, next) => {
     const scorePercentage = total ? round2((correct / total) * 100) : 0;
     const chapterBreakdown = [...byLesson.values()]
       .sort((a, b) => a.order_index - b.order_index)
-      .map((c) => ({ ...c, percentage: c.total ? round2((c.correct / c.total) * 100) : 0 }));
+      .map((c) => ({ ...c, correct: round2(c.correct), percentage: c.total ? round2((c.correct / c.total) * 100) : 0 }));
     const testDate = new Date();
     const timeSpentSeconds = Math.max(1, Math.round((testDate - result.startedAt) / 1000));
 
@@ -507,7 +508,7 @@ router.post("/sessions/:sessionId/complete", async (req, res, next) => {
         result_id: result.resultId,
         lesson_id: lessonId,
         total_questions: total,
-        correct_answers: correct,
+        correct_answers: round2(correct),
         answered_questions: submissions.length,
         score_percentage: scorePercentage,
         time_spent_seconds: timeSpentSeconds,
@@ -542,6 +543,11 @@ router.get("/question-bank", async (req, res, next) => {
     }
     if (difficulty) where.level = { levelName: String(difficulty).toUpperCase() };
     if (search) where.questionText = { contains: String(search), mode: "insensitive" };
+    if (req.query.type) {
+      const type = String(req.query.type).toUpperCase();
+      if (!QUESTION_TYPES.includes(type)) return bad(res, 400, "ประเภทข้อสอบไม่ถูกต้อง");
+      where.questionType = type;
+    }
 
     const [questions, totalAll, solvedRows] = await Promise.all([
       prisma.question.findMany({ where, include: questionInclude, orderBy: { questionId: "asc" } }),
@@ -571,13 +577,11 @@ router.post("/question-bank/:questionId/submit", async (req, res, next) => {
     if (!questionId) return bad(res, 400, "รหัสคำถามไม่ถูกต้อง");
 
     const question = await prisma.question.findUnique({ where: { questionId } });
-    if (!question || question.questionType !== "MULTIPLE_CHOICE") return bad(res, 404, "ไม่พบคำถาม");
+    if (!question || !QUESTION_TYPES.includes(question.questionType)) return bad(res, 404, "ไม่พบคำถาม");
 
-    const selected = typeof req.body?.selectedOption === "string" ? req.body.selectedOption.toUpperCase() : null;
-    if (!isValidOptionKey(question, selected)) return bad(res, 400, "ตัวเลือกคำตอบไม่ถูกต้อง");
-
-    const correctKey = resolveCorrectKey(question);
-    const isCorrect = correctKey !== null && selected === correctKey;
+    const graded = gradeAnswer(question, req.body || {});
+    if (graded.error) return bad(res, 400, graded.error);
+    const { isCorrect, submittedAnswer } = graded;
     const userId = req.user.id;
 
     await prisma.$transaction(async (tx) => {
@@ -586,17 +590,20 @@ router.post("/question-bank/:questionId/submit", async (req, res, next) => {
           userId,
           questionId,
           resultId: null,
-          submittedAnswer: {
-            selected_option: selected,
-            answer_text: String(getChoices(question)[selected.charCodeAt(0) - 65] ?? ""),
-          },
+          submittedAnswer,
           submissionResult: { create: { isPassed: isCorrect } },
         },
       });
-      await applyMasteryAttempts(tx, userId, [{ tagId: question.tagId, isCorrect }]);
+      await applyMasteryAttempts(tx, userId, [{ tagId: question.tagId, isCorrect, credit: graded.credit }]);
     });
 
-    res.json({ success: true, is_correct: isCorrect, correct_option: correctKey, explanation: question.explanation });
+    res.json({
+      success: true,
+      is_correct: isCorrect,
+      ...revealAnswer(question),
+      ...graded.detail,
+      explanation: question.explanation,
+    });
   } catch (err) {
     next(err);
   }

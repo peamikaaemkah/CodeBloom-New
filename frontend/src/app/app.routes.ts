@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { Home } from './pages/home/home';
+import { ResetPassword } from './pages/auth/reset-password/reset-password';
 import { authGuard } from './core/guards/auth.guard';
 import { LearnerLayoutComponent } from './pages/learner/layout/learner-layout.component';
 import { LearnerDashboardComponent } from './pages/learner/dashboard/learner-dashboard.component';
@@ -25,6 +26,10 @@ export const routes: Routes = [
   {
     path: 'home',
     component: Home
+  },
+  {
+    path: 'reset-password',
+    component: ResetPassword
   },
   {
     path: 'app',

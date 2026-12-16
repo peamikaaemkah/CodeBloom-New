@@ -6,6 +6,7 @@ const authRoutes = require("./src/routes/auth.routes");
 const learnerRoutes = require("./src/routes/learner.routes");
 const quizRoutes = require("./src/routes/quiz.routes");
 const adminRoutes = require("./src/routes/admin.routes");
+const adminStudentRoutes = require("./src/routes/admin-students.routes");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -25,6 +26,7 @@ app.get("/api/health", (req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/learner", learnerRoutes);
 app.use("/api/quiz", quizRoutes);
+app.use("/api/admin/students", adminStudentRoutes);
 app.use("/api/admin", adminRoutes);
 
 // Unknown API route

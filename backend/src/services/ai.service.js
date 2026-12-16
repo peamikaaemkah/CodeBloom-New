@@ -26,18 +26,18 @@ async function generateLearningRecommendation({
 3. ปรับระดับภาษาให้อ่านง่าย กระชับ เหมาะกับผู้เรียนที่มีระดับความรู้ในหัวข้อ "${knowledgeTagName}" อยู่ที่ ${safeKnowledgeText}
 4. ตอบเป็นภาษาไทยที่สุภาพและให้กำลังใจ`;
 
+  const { promptParts } = require("./question-types.service");
   // Map the new Question model (questionText + questionData.choices)
   const questionText = question.questionText || "";
   const qData = question.questionData || {};
   const codeSnippet = qData.codeSnippet || qData.code || null;
-  const choices = Array.isArray(qData.choices) ? qData.choices : [];
 
   const userPrompt = `บทเรียน: ${lessonTitle || "Object-Oriented Programming"}
 หัวข้อความรู้ (Knowledge Tag): ${knowledgeTagName || "OOP"}
 โจทย์คำถาม: ${questionText}
 ${codeSnippet ? `โค้ดประกอบ:\n${codeSnippet}\n` : ""}
-ตัวเลือกที่มี:
-${choices.map((c, i) => `${String.fromCharCode(65 + i)}. ${c}`).join("\n")}
+รูปแบบคำตอบ:
+${promptParts(question)}
 
 กรุณาให้คำแนะนำแนวทางการคิดและทบทวนหลักการที่เกี่ยวข้องเพื่อช่วยให้ผู้เรียนวิเคราะห์คำตอบได้ด้วยตนเอง`;
 

@@ -112,8 +112,8 @@ async function loadKnowledge(userId) {
       description: lesson ? lesson.lessonName : "",
       lesson_id: lesson?.lessonId ?? null,
       knowledge_level: level,
-      correct_attempts: m ? m.correctCount : 0,
-      total_attempts: total,
+      correct_attempts: m ? Math.round(m.correctCount * 100) / 100 : 0,
+      total_attempts: Math.round(total * 100) / 100,
       status:
         level === null ? "ยังไม่มีข้อมูล" : level >= 50 ? "ผ่านเกณฑ์" : "ควรทบทวน",
     };
