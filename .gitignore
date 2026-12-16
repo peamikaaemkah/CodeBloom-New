@@ -1,0 +1,39 @@
+# Environment and secrets (keep .env.example)
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Build output and caches
+dist/
+build/
+.angular/
+.cache/
+coverage/
+.tmp/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Temporary and backup files
+*.tmp
+*.temp
+*.bak
+*.old
+*.tgz
+
+# Database backups
+*.dump
+*.sql.gz
+db-backups/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.idea/

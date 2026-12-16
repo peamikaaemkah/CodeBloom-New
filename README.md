@@ -49,11 +49,16 @@
 |---|---|---|
 | ผู้ใช้ | `role`, `user` | บทบาท STUDENT / ADMIN และบัญชีผู้ใช้ |
 | เนื้อหา | `lesson`, `sub_lesson`, `knowledge_tag`, `lesson_tag`, `sub_lesson_tag` | บทเรียน (ลำดับ `order_index`), หัวข้อย่อย, หัวข้อความรู้ (1 หัวข้อผูกได้กับ 1 บท) |
-| ข้อสอบ | `difficulty_level`, `quiz_type`, `quiz`, `question` | ระดับ EASY/MEDIUM/HARD, ประเภท PRETEST/EXERCISE/POSTTEST/BANK, ข้อสอบปรนัย (`question_data.choices`, เฉลย `{answer: "A"}`, `explanation`) |
+| ข้อสอบ | `difficulty_level`, `quiz_type`, `quiz`, `question` | ระดับ EASY/MEDIUM/HARD, ประเภท PRETEST/EXERCISE/POSTTEST (Quiz ท้ายบท)/BANK/FINAL (Post-test ใหญ่), ข้อสอบปรนัย (`question_data.choices`, เฉลย `{answer: "A"}`, `explanation`) |
 | การทำแบบทดสอบ | `result`, `result_question`, `submission`, `submission_result` | รอบสอบ (IN_PROGRESS → COMPLETED), ข้อสอบในรอบ, คำตอบ และผลตรวจ |
 | การเรียนรู้แบบปรับตัว | `learning_progress`, `learning_path`, `user_mastery` | สถานะรายบท (ปลดล็อก/ผ่าน/เหตุผล), เส้นทางจาก Pre-test, ระดับความรู้รายหัวข้อ |
 
-กฎหลัก: Pre-test หาบทแรกที่ได้ต่ำกว่า 80% เป็นบทเริ่มต้น; Post-test ผ่านเมื่อคะแนนรวม ≥ 80% และทุกหัวข้อในบท ≥ 50% แล้วปลดล็อกบทถัดไป; ข้อสอบ Post-test เลือกข้อที่ยังไม่เคยทำก่อน
+กฎหลัก:
+- Pre-test ทำได้ครั้งเดียว สุ่ม 10 ข้อต่อบท (4 บท = 40 ข้อ) บทที่ได้ ≥ 80% ถือว่าผ่าน/ข้าม ผู้เรียนเริ่มที่บทแรกที่ได้ต่ำกว่า 80% และเรียนเฉพาะบทที่ไม่ผ่านตามลำดับ
+- แบบฝึกหัดระหว่างเรียน (EXERCISE) เป็นส่วนเดียวที่ขอคำใบ้ AI ได้
+- แบบทดสอบท้ายบท (Quiz, ประเภท POSTTEST) เปิดได้ทันทีที่บทปลดล็อก ผ่านเมื่อคะแนน ≥ 80% และทุกหัวข้อในบท ≥ 50% แล้วปลดล็อกบทถัดไปที่ยังไม่ผ่าน
+- Post-test ใหญ่ (FINAL) เปิดเมื่อผ่านทุกบท โครงสร้างเหมือน Pre-test เลือกข้อที่ไม่ซ้ำกับ Pre-test ก่อน ไม่เปลี่ยนเส้นทางการเรียน และคืนผลเทียบกับ Pre-test
+- ความรู้รายหัวข้อ = ตอบถูก / ตอบทั้งหมด × 100 เกณฑ์ผ่านหัวข้อ ≥ 50%
 
 ## 3. API หลัก (`http://localhost:3000/api`)
 
@@ -61,7 +66,7 @@
 |---|---|
 | Auth | `POST /auth/register`, `POST /auth/login`, `POST /auth/logout`, `GET /auth/me` |
 | ผู้เรียน (STUDENT) | `GET /learner/dashboard`, `GET /learner/learning-path`, `GET /learner/lessons`, `GET /learner/lessons/:id`, `POST /learner/lessons/:id/complete-reading`, `GET /learner/knowledge` |
-| แบบทดสอบ (STUDENT) | `POST /quiz/pretest/start`, `POST /quiz/exercise/start`, `POST /quiz/posttest/start`, `POST /quiz/sessions/:id/answer`, `POST /quiz/sessions/:id/complete`, `GET /quiz/question-bank`, `POST /quiz/question-bank/:id/submit`, `POST /quiz/ai-hint` |
+| แบบทดสอบ (STUDENT) | `POST /quiz/pretest/start`, `POST /quiz/exercise/start`, `POST /quiz/posttest/start`, `POST /quiz/final-test/start`, `POST /quiz/sessions/:id/answer`, `POST /quiz/sessions/:id/complete`, `GET /quiz/question-bank`, `POST /quiz/question-bank/:id/submit`, `POST /quiz/ai-hint` |
 | ผู้ดูแล (ADMIN) | `GET /admin/overview`, `GET/POST /admin/lessons`, `PUT/DELETE /admin/lessons/:id`, `GET/POST /admin/tags`, `PUT/DELETE /admin/tags/:id`, `GET/POST /admin/questions`, `PUT/DELETE /admin/questions/:id` |
 
 ทุก endpoint ยกเว้น register/login ต้องส่ง `Authorization: Bearer <token>`
@@ -69,4 +74,3 @@
 ## 4. สคริปต์เสริม (backend)
 - `npm run db:seed` — สร้างข้อมูลเริ่มต้นทั้งหมด (บัญชีทดสอบ + เนื้อหา) จาก `prisma/seed-data/`
 - `npm run db:seed:content` — สร้างเฉพาะเนื้อหา (บทเรียน แท็ก แบบทดสอบ คำถาม)
-- สคริปต์แก้ข้อมูลครั้งเดียว (data-fixes) และข้อมูลระบบเดิม ไม่ได้ใช้แล้ว ย้ายออกจากโปรเจกต์ไปที่ `Projectjob/backend-unused-20261216/` (ลบทิ้งได้)
