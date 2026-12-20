@@ -1,8 +1,9 @@
 const express = require("express");
 const { prisma } = require("../db");
 const { authenticateToken, requireRole } = require("../middleware/auth.middleware");
-const { QUIZ_TYPES, OPTION_KEYS, resolveCorrectKey, canonicalTypeName, round2 } = require("../services/quiz.service");
+const { OPTION_KEYS, resolveCorrectKey, canonicalTypeName, round2 } = require("../services/quiz.service");
 const { packContent, unpackContent } = require("../services/content.service");
+const { syncProgressPercent } = require("../services/reading.service");
 const { QUESTION_TYPES, TYPE_LABELS, parseTypedAnswer, adminAnswerParts } = require("../services/question-types.service");
 
 const router = express.Router();
@@ -73,7 +74,7 @@ router.get(
         orderBy: { tagId: "asc" },
         include: { lessonTags: true, _count: { select: { questions: true } } },
       }),
-      prisma.question.count(),
+      prisma.question.count({ where: { tagId: { not: null } } }),
       prisma.result.findMany({
         where: { status: "COMPLETED" },
         orderBy: { testDate: "desc" },
@@ -122,7 +123,6 @@ router.get(
     });
 
     const typeOf = (r) => canonicalTypeName(r.quiz?.quizType?.typeName);
-    const pretests = completedResults.filter((r) => typeOf(r) === "PRETEST");
     const lessonPassRates = lessons.map((l) => {
       const posts = completedResults.filter((r) => typeOf(r) === "POSTTEST" && r.quiz?.lessonId === l.lessonId);
       const passedCount = posts.filter((r) => r.isPassed).length;
@@ -135,6 +135,19 @@ router.get(
         pass_rate: posts.length ? round2((passedCount / posts.length) * 100) : null,
       };
     });
+
+    // Class averages: each learner's latest Pre-test and latest course Post-test (FINAL)
+    const currentIds = new Set(students.map((u) => u.userId));
+    const latestBy = (type) => {
+      const m = new Map();
+      for (const r of completedResults) {
+        if (typeOf(r) === type && currentIds.has(r.userId) && !m.has(r.userId)) m.set(r.userId, r); // sorted newest first
+      }
+      return [...m.values()];
+    };
+    const avg = (list) => (list.length ? round2(list.reduce((s, r) => s + (r.score ?? 0), 0) / list.length) : null);
+    const latestPre = latestBy("PRETEST");
+    const latestFinal = latestBy("FINAL");
 
     const correctSubs = submissionStats.find((s) => s.isPassed)?._count._all || 0;
     const allSubs = submissionStats.reduce((sum, s) => sum + s._count._all, 0);
@@ -149,7 +162,11 @@ router.get(
         tags: tags.length,
         avgAccuracy: allSubs ? round2((correctSubs / allSubs) * 100) : 0,
         totalAttempts: completedResults.length,
-        avgPretestScore: pretests.length ? round2(pretests.reduce((s, r) => s + r.score, 0) / pretests.length) : null,
+        avgPretestScore: avg(latestPre),
+        pretestCount: latestPre.length,
+        avgPosttestScore: avg(latestFinal),
+        posttestCount: latestFinal.length,
+        avgGain: latestPre.length && latestFinal.length ? round2(avg(latestFinal) - avg(latestPre)) : null,
       },
       students: studentRows,
       tagStats,
@@ -196,7 +213,7 @@ function toAdminLesson(lesson, questionCount = 0) {
     order_index: lesson.orderIndex,
     title: lesson.lessonName,
     description: lesson.description || "",
-    is_published: true, // no publish flag in the schema: every lesson is visible
+    tagCount: lesson.lessonTags.length,
     topics: lesson.lessonTags.map((lt) => ({
       knowledge_tag_id: lt.tagId,
       knowledge_tag: { id: lt.tagId, tag_name: lt.knowledgeTag.tagName },
@@ -209,8 +226,6 @@ function toAdminLesson(lesson, questionCount = 0) {
         title: s.subLessonName,
         body,
         code_snippet: code_snippet || "",
-        content_type: s.contentType,
-        content_url: s.contentUrl,
       };
     }),
     questionCount,
@@ -246,7 +261,8 @@ function parseTagIds(body) {
   return ids;
 }
 
-// Content blocks -> sub-lesson rows with orderIndex 1..n (empty blocks are skipped)
+// Content blocks -> sub-lesson rows with orderIndex 1..n (empty blocks are skipped).
+// A block with an id keeps that sub-lesson (and the learners' reading history of it).
 function parseContents(body) {
   if (!hasKey(body, "contents")) return undefined;
   if (!Array.isArray(body.contents)) throw new HttpError(400, "contents ต้องเป็นรายการ");
@@ -255,20 +271,18 @@ function parseContents(body) {
       title: str(c?.title),
       body: typeof c?.body === "string" ? c.body : "",
       code: typeof c?.code_snippet === "string" ? c.code_snippet : "",
-      contentUrl: str(c?.content_url) || null,
-      contentType: str(c?.content_type) || null,
+      id: c?.id === undefined || c?.id === null || c?.id === "" ? null : Number(c.id),
     }))
     .filter((c) => c.title || c.body.trim() || c.code.trim());
   return blocks.map((c, idx) => {
     if (!c.title) throw new HttpError(400, `กรุณาระบุหัวข้อของเนื้อหาส่วนที่ ${idx + 1}`);
     if (c.title.length > 200) throw new HttpError(400, `หัวข้อเนื้อหาส่วนที่ ${idx + 1} ยาวเกิน 200 ตัวอักษร`);
-    if (c.contentUrl && c.contentUrl.length > 255) throw new HttpError(400, "ลิงก์เนื้อหายาวเกิน 255 ตัวอักษร");
+    if (c.id !== null && (!Number.isInteger(c.id) || c.id <= 0)) throw new HttpError(400, "รหัสหัวข้อย่อยไม่ถูกต้อง");
     return {
+      id: c.id,
       orderIndex: idx + 1,
       subLessonName: c.title,
       contentBody: packContent(c.body, c.code),
-      contentUrl: c.contentUrl,
-      contentType: c.contentType,
     };
   });
 }
@@ -299,64 +313,30 @@ router.get(
   })
 );
 
-router.post(
-  "/lessons",
-  handle(async (req, res) => {
-    const body = req.body || {};
-    const lessonName = parseLessonTitle(body, true);
-    const description = hasKey(body, "description") ? str(body.description) || null : null;
-    const requestedOrder = parseOrderIndex(body);
-    const tagIds = parseTagIds(body) || [];
-    const subLessons = parseContents(body) || [];
-
-    const lesson = await prisma.$transaction(async (tx) => {
-      let orderIndex = requestedOrder;
-      if (orderIndex === undefined) {
-        const max = await tx.lesson.aggregate({ _max: { orderIndex: true } });
-        orderIndex = (max._max.orderIndex || 0) + 1;
-      } else if (await tx.lesson.findUnique({ where: { orderIndex } })) {
-        throw new HttpError(409, `มีบทเรียนลำดับที่ ${orderIndex} อยู่แล้ว`);
-      }
-      await assertTagsFree(tx, tagIds, null);
-
-      const created = await tx.lesson.create({ data: { lessonName, description, orderIndex } });
-      if (tagIds.length) {
-        await tx.lessonTag.createMany({ data: tagIds.map((tagId) => ({ lessonId: created.lessonId, tagId })) });
-      }
-      if (subLessons.length) {
-        await tx.subLesson.createMany({ data: subLessons.map((s) => ({ ...s, lessonId: created.lessonId })) });
-      }
-
-      // Keep learner state consistent: every student gets a progress row for the new lesson.
-      // It is unlocked only for students who already passed the lesson right before it.
-      const previous = await tx.lesson.findFirst({
-        where: { orderIndex: { lt: orderIndex } },
-        orderBy: { orderIndex: "desc" },
-      });
-      const students = await tx.user.findMany({
-        where: { role: { roleName: STUDENT_ROLE } },
-        select: { userId: true, learningProgress: previous ? { where: { lessonId: previous.lessonId } } : false },
-      });
-      if (students.length) {
-        await tx.learningProgress.createMany({
-          data: students.map((s) => {
-            const unlocked = !previous || !!s.learningProgress?.[0]?.isPassed;
-            return {
-              userId: s.userId,
-              lessonId: created.lessonId,
-              isUnlocked: unlocked,
-              reason: unlocked ? "บทเรียนใหม่ เปิดให้เรียนต่อจากบทที่ผ่านแล้ว" : "รอผ่านบทก่อนหน้า",
-            };
-          }),
-          skipDuplicates: true,
-        });
-      }
-      return tx.lesson.findUnique({ where: { lessonId: created.lessonId }, include: lessonInclude });
-    });
-
-    res.status(201).json({ success: true, message: "สร้างบทเรียนเรียบร้อยแล้ว", lesson: toAdminLesson(lesson) });
-  })
-);
+// Updates sub-lessons in place: kept ids are updated, new blocks created, removed ones deleted.
+// Rows are never recreated, so reading history (sub_lesson_progress) survives an edit.
+async function saveSubLessons(tx, lessonId, blocks) {
+  const existing = await tx.subLesson.findMany({ where: { lessonId }, select: { subLessonId: true } });
+  const existingIds = new Set(existing.map((s) => s.subLessonId));
+  for (const b of blocks) {
+    if (b.id !== null && !existingIds.has(b.id)) throw new HttpError(400, "หัวข้อย่อยบางรายการไม่อยู่ในบทเรียนนี้");
+  }
+  const keptIds = new Set(blocks.filter((b) => b.id !== null).map((b) => b.id));
+  const removed = [...existingIds].filter((id) => !keptIds.has(id));
+  if (removed.length) await tx.subLesson.deleteMany({ where: { subLessonId: { in: removed } } });
+  // free the order positions first (unique lesson_id + order_index) before writing the new order
+  for (const id of keptIds) {
+    await tx.subLesson.update({ where: { subLessonId: id }, data: { orderIndex: -id } });
+  }
+  for (const b of blocks) {
+    const data = { orderIndex: b.orderIndex, subLessonName: b.subLessonName, contentBody: b.contentBody };
+    if (b.id !== null) await tx.subLesson.update({ where: { subLessonId: b.id }, data });
+    else await tx.subLesson.create({ data: { ...data, lessonId } });
+  }
+  // keep every learner's progress_percent equal to read sub-topics / total
+  const learners = await tx.learningProgress.findMany({ where: { lessonId }, select: { userId: true } });
+  for (const l of learners) await syncProgressPercent(l.userId, lessonId, tx);
+}
 
 router.put(
   "/lessons/:id",
@@ -401,12 +381,7 @@ router.put(
         });
       }
 
-      if (subLessons !== undefined) {
-        await tx.subLesson.deleteMany({ where: { lessonId } });
-        if (subLessons.length) {
-          await tx.subLesson.createMany({ data: subLessons.map((s) => ({ ...s, lessonId })) });
-        }
-      }
+      if (subLessons !== undefined) await saveSubLessons(tx, lessonId, subLessons);
 
       return tx.lesson.findUnique({ where: { lessonId }, include: lessonInclude });
     });
@@ -437,7 +412,6 @@ router.delete(
       const quizIds = quizzes.map((q) => q.quizId);
       if (quizIds.length) {
         await tx.result.deleteMany({ where: { quizId: { in: quizIds }, status: "IN_PROGRESS" } });
-        await tx.question.updateMany({ where: { quizId: { in: quizIds } }, data: { quizId: null } });
         await tx.quiz.deleteMany({ where: { quizId: { in: quizIds } } });
       }
       // lesson_tag, sub_lesson and learning_progress rows cascade; learning_path.starting_lesson_id is set null
@@ -455,7 +429,7 @@ function toAdminTag(tag) {
   return {
     id: tag.tagId,
     tag_name: tag.tagName,
-    description: lesson ? lesson.lessonName : "",
+    description: tag.description || "",
     lesson_id: lesson?.lessonId ?? null,
     lesson_title: lesson?.lessonName ?? null,
     questionCount: tag._count?.questions ?? 0,
@@ -472,6 +446,14 @@ function parseTagName(body, required) {
   }
   if (name.length > 100) throw new HttpError(400, "ชื่อหัวข้อความรู้ต้องยาวไม่เกิน 100 ตัวอักษร");
   return name;
+}
+
+// undefined = not given
+function parseTagDescription(body) {
+  if (!hasKey(body, "description")) return undefined;
+  const d = str(body.description);
+  if (d.length > 500) throw new HttpError(400, "คำอธิบายหัวข้อต้องยาวไม่เกิน 500 ตัวอักษร");
+  return d || null;
 }
 
 // undefined = not given, null = unlink
@@ -512,10 +494,11 @@ router.post(
     const body = req.body || {};
     const tagName = parseTagName(body, true);
     const lessonId = parseLessonLink(body);
+    const description = parseTagDescription(body);
 
     const tag = await prisma.$transaction(async (tx) => {
       await assertTagNameFree(tx, tagName);
-      const created = await tx.knowledgeTag.create({ data: { tagName } });
+      const created = await tx.knowledgeTag.create({ data: { tagName, description: description ?? null } });
       await linkTagToLesson(tx, created.tagId, lessonId);
       return tx.knowledgeTag.findUnique({ where: { tagId: created.tagId }, include: tagInclude });
     });
@@ -530,10 +513,12 @@ router.put(
     const body = req.body || {};
     const tagName = parseTagName(body, false);
     const lessonId = parseLessonLink(body);
+    const description = parseTagDescription(body);
 
     const tag = await prisma.$transaction(async (tx) => {
       const current = await tx.knowledgeTag.findUnique({ where: { tagId } });
       if (!current) throw new HttpError(404, "ไม่พบหัวข้อความรู้");
+      if (description !== undefined) await tx.knowledgeTag.update({ where: { tagId }, data: { description } });
       if (tagName !== undefined && tagName !== current.tagName) {
         await assertTagNameFree(tx, tagName, tagId);
         await tx.knowledgeTag.update({ where: { tagId }, data: { tagName } });
@@ -584,7 +569,6 @@ function toAdminQuestion(q) {
     tag_relations: q.knowledgeTag
       ? [{ knowledge_tag_id: q.tagId, knowledge_tag: { id: q.tagId, tag_name: q.knowledgeTag.tagName } }]
       : [],
-    quiz_id: q.quizId,
     quiz_scope: "ALL", // the new schema picks questions by topic for every quiz type
     question_type: q.questionType,
     question_type_label: TYPE_LABELS[q.questionType] || q.questionType,
@@ -713,26 +697,6 @@ async function finishQuestionPayload(body, existing, data) {
     data.levelId = level.levelId;
   }
 
-  if (hasKey(body, "quizId", "quiz_id")) {
-    const raw = body.quizId ?? body.quiz_id;
-    if (raw === null || raw === "") data.quizId = null;
-    else {
-      const quizId = requireId(raw, "รหัสแบบทดสอบ");
-      if (!(await prisma.quiz.findUnique({ where: { quizId } }))) throw new HttpError(404, "ไม่พบแบบทดสอบ");
-      data.quizId = quizId;
-    }
-  } else if (!existing && data.tagId) {
-    // default: the exercise quiz of the tag's lesson, like the imported questions
-    const lt = await prisma.lessonTag.findUnique({ where: { tagId: data.tagId } });
-    if (lt) {
-      const quiz = await prisma.quiz.findFirst({
-        where: { lessonId: lt.lessonId, quizType: { typeName: { in: QUIZ_TYPES.EXERCISE } } },
-        orderBy: { quizId: "asc" },
-      });
-      if (quiz) data.quizId = quiz.quizId;
-    }
-  }
-
   return data;
 }
 
@@ -740,7 +704,8 @@ router.get(
   "/questions",
   handle(async (req, res) => {
     const { search, difficulty } = req.query;
-    const where = {};
+    // retired questions (no topic) stay in the DB for score history only
+    const where = { tagId: { not: null } };
     if (req.query.tagId) where.tagId = requireId(req.query.tagId, "รหัสหัวข้อความรู้");
     if (req.query.lessonId) {
       const lessonId = requireId(req.query.lessonId, "รหัสบทเรียน");

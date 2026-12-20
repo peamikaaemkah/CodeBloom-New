@@ -1,104 +1,93 @@
-<div class="cb-card overflow-hidden mb-4 qe">
-  <div class="v5-card-head">{{ question?.id ? 'แก้ไขข้อสอบ' : 'เพิ่มข้อสอบใหม่' }}</div>
-  <div class="card-body">
-    <!-- Format -->
-    <label class="form-label small fw-bold d-block">รูปแบบข้อสอบ</label>
-    <div class="qe-types mb-3" role="radiogroup" aria-label="รูปแบบข้อสอบ">
-      <button *ngFor="let t of types" type="button" class="qe-type" [class.on]="f.type === t.id"
-              (click)="f.type = t.id" role="radio" [attr.aria-checked]="f.type === t.id">
-        <i [class]="t.icon"></i> {{ t.label }}
-      </button>
+<div class="ad-card qe mb-4">
+  <div class="ad-card-head"><h2>{{ question?.id ? 'แก้ไขข้อสอบ' : 'เพิ่มข้อสอบใหม่' }}</h2></div>
+
+  <!-- Format -->
+  <label class="form-label small fw-bold d-block">รูปแบบข้อสอบ</label>
+  <div class="ad-seg mb-3" role="radiogroup" aria-label="รูปแบบข้อสอบ">
+    <button *ngFor="let t of types" type="button" [class.on]="f.type === t.id"
+            (click)="f.type = t.id" role="radio" [attr.aria-checked]="f.type === t.id">
+      <i [class]="t.icon"></i> {{ t.label }}
+    </button>
+  </div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-md-4">
+      <label class="form-label small fw-bold">บทเรียน</label>
+      <select [(ngModel)]="f.lesson_id" (ngModelChange)="onLessonChange()" class="form-select">
+        <option *ngFor="let l of lessons" [ngValue]="l.id">{{ l.title }}</option>
+      </select>
     </div>
-
-    <div class="row g-3 mb-3">
-      <div class="col-md-4">
-        <label class="form-label small fw-bold">บทเรียน</label>
-        <select [(ngModel)]="f.lesson_id" (ngModelChange)="onLessonChange()" class="form-select">
-          <option *ngFor="let l of lessons" [ngValue]="l.id">{{ l.title }}</option>
-        </select>
-      </div>
-      <div class="col-md-5">
-        <label class="form-label small fw-bold">หัวข้อ (Knowledge Tag)</label>
-        <select [(ngModel)]="f.tagId" class="form-select">
-          <option *ngFor="let t of tagsOfLesson()" [ngValue]="t.id">{{ t.tag_name }}</option>
-        </select>
-      </div>
-      <div class="col-md-3">
-        <label class="form-label small fw-bold">ระดับความยาก</label>
-        <select [(ngModel)]="f.difficulty" class="form-select">
-          <option value="EASY">ง่าย (EASY)</option>
-          <option value="MEDIUM">ปานกลาง (MEDIUM)</option>
-          <option value="HARD">ยาก (HARD)</option>
-        </select>
-      </div>
-      <div class="col-12">
-        <label class="form-label small fw-bold">โจทย์คำถาม</label>
-        <textarea [(ngModel)]="f.question_text" rows="2" class="form-control"
-                  [placeholder]="f.type === 'FILL_IN_BLANK' ? 'เช่น _____ คือแม่แบบที่ใช้สร้าง Object' : (f.type === 'MATCHING' ? 'เช่น จับคู่คำศัพท์กับความหมายให้ถูกต้อง' : 'ข้อความคำถาม')"></textarea>
-        <div *ngIf="f.type === 'FILL_IN_BLANK'" class="form-text">ใช้ขีดล่าง _____ แทนตำแหน่งช่องว่างในโจทย์</div>
-      </div>
-      <div class="col-12">
-        <label class="form-label small fw-bold">Code Snippet (ถ้ามี)</label>
-        <textarea [(ngModel)]="f.code_snippet" rows="2" class="form-control font-monospace"></textarea>
-      </div>
+    <div class="col-md-4">
+      <label class="form-label small fw-bold">หัวข้อ (Knowledge Tag)</label>
+      <select [(ngModel)]="f.tagId" class="form-select">
+        <option *ngFor="let t of tagsOfLesson()" [ngValue]="t.id">{{ t.tag_name }}</option>
+      </select>
     </div>
-
-    <!-- Multiple choice -->
-    <ng-container *ngIf="f.type === 'MULTIPLE_CHOICE'">
-      <label class="form-label small fw-bold">ตัวเลือกคำตอบ (เลือกข้อที่เป็นเฉลย)</label>
-      <div *ngFor="let o of f.options; let i = index" class="input-group input-group-sm mb-2">
-        <span class="input-group-text fw-bold">{{ key(i) }}</span>
-        <input type="text" [(ngModel)]="o.option_text" class="form-control" placeholder="ข้อความตัวเลือก">
-        <label class="input-group-text gap-1 mb-0">
-          <input type="radio" name="qe-correct" [checked]="o.is_correct" (change)="setCorrect(i)" class="form-check-input mt-0"> เฉลย
-        </label>
-        <button type="button" class="btn btn-outline-secondary" (click)="removeOption(i)" [disabled]="f.options.length <= 2" aria-label="ลบตัวเลือก"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <button type="button" class="btn btn-link btn-sm px-0" (click)="addOption()" [disabled]="f.options.length >= 8"><i class="fa-solid fa-plus me-1"></i>เพิ่มตัวเลือก</button>
-    </ng-container>
-
-    <!-- Matching -->
-    <ng-container *ngIf="f.type === 'MATCHING'">
-      <label class="form-label small fw-bold">คู่ที่ถูกต้อง (ผู้เรียนจะเห็นฝั่งขวาแบบสลับลำดับ)</label>
-      <div class="qe-pair-head small text-muted"><span>ฝั่งซ้าย (เช่น คำศัพท์)</span><span></span><span>ฝั่งขวา (เช่น ความหมาย)</span></div>
-      <div *ngFor="let p of f.pairs; let i = index" class="qe-pair mb-2">
-        <input type="text" [(ngModel)]="p.left" class="form-control form-control-sm" placeholder="เช่น Class">
-        <i class="fa-solid fa-arrow-right text-muted"></i>
-        <input type="text" [(ngModel)]="p.right" class="form-control form-control-sm" placeholder="เช่น แม่แบบของวัตถุ">
-        <button type="button" class="btn btn-outline-secondary btn-sm" (click)="removePair(i)" [disabled]="f.pairs.length <= 2" aria-label="ลบคู่"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <button type="button" class="btn btn-link btn-sm px-0" (click)="addPair()" [disabled]="f.pairs.length >= 10"><i class="fa-solid fa-plus me-1"></i>เพิ่มคู่</button>
-      <div class="form-text">การให้คะแนน: ได้คะแนนตามสัดส่วนคู่ที่จับถูก เช่น ถูก 3 จาก 4 คู่ = 0.75 คะแนน</div>
-    </ng-container>
-
-    <!-- Fill in the blank -->
-    <ng-container *ngIf="f.type === 'FILL_IN_BLANK'">
-      <label class="form-label small fw-bold">คำตอบที่ยอมรับได้ (ใส่คำพ้องหรือรูปแบบอื่นได้หลายคำตอบ)</label>
-      <div *ngFor="let a of f.answers; let i = index" class="input-group input-group-sm mb-2" style="max-width:480px;">
-        <span class="input-group-text">{{ i + 1 }}</span>
-        <input type="text" [(ngModel)]="a.text" class="form-control" placeholder="เช่น Class">
-        <button type="button" class="btn btn-outline-secondary" (click)="removeAnswer(i)" [disabled]="f.answers.length <= 1" aria-label="ลบคำตอบ"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <button type="button" class="btn btn-link btn-sm px-0" (click)="addAnswer()" [disabled]="f.answers.length >= 10"><i class="fa-solid fa-plus me-1"></i>เพิ่มคำตอบที่ยอมรับ</button>
-      <div class="form-check mt-1">
-        <input class="form-check-input" type="checkbox" id="qe-case" [(ngModel)]="f.case_sensitive">
-        <label class="form-check-label small" for="qe-case">ตรวจตัวพิมพ์เล็ก–ใหญ่ (ปกติไม่สนใจ)</label>
-      </div>
-      <div class="form-text">ระบบตัดช่องว่างหน้า–หลัง และรวมช่องว่างซ้ำให้อัตโนมัติก่อนตรวจ</div>
-    </ng-container>
-
-    <div class="mt-3">
-      <label class="form-label small fw-bold">คำอธิบายเฉลย (Explanation)</label>
-      <textarea [(ngModel)]="f.explanation" rows="2" class="form-control"></textarea>
+    <div class="col-md-4">
+      <label class="form-label small fw-bold">ระดับความยาก</label>
+      <select [(ngModel)]="f.difficulty" class="form-select">
+        <option value="EASY">ง่าย (EASY)</option>
+        <option value="MEDIUM">ปานกลาง (MEDIUM)</option>
+        <option value="HARD">ยาก (HARD)</option>
+      </select>
     </div>
-
-    <div *ngIf="error()" class="alert alert-danger py-2 small mt-3 mb-0">{{ error() }}</div>
-
-    <div class="d-flex gap-2 mt-3">
-      <button (click)="save()" [disabled]="saving()" class="btn btn-success btn-sm px-4">
-        <span *ngIf="saving()" class="spinner-border spinner-border-sm me-1"></span>บันทึกข้อสอบ
-      </button>
-      <button (click)="cancel.emit()" class="btn btn-outline-secondary btn-sm">ยกเลิก</button>
+    <div class="col-12">
+      <label class="form-label small fw-bold">โจทย์คำถาม</label>
+      <textarea [(ngModel)]="f.question_text" rows="2" class="form-control" placeholder="ข้อความคำถาม"></textarea>
+      <div *ngIf="f.type === 'FILL_IN_BLANK'" class="form-text">ใช้ขีดล่าง _____ แทนตำแหน่งช่องว่างในโจทย์</div>
     </div>
+    <div class="col-12">
+      <label class="form-label small fw-bold">Code Snippet (ถ้ามี)</label>
+      <textarea [(ngModel)]="f.code_snippet" rows="2" class="form-control font-monospace" placeholder="// ตัวอย่างโค้ด Java (ถ้ามี)"></textarea>
+    </div>
+  </div>
+
+  <!-- Multiple choice -->
+  <ng-container *ngIf="f.type === 'MULTIPLE_CHOICE'">
+    <label class="form-label small fw-bold">ตัวเลือกคำตอบ (เลือกข้อที่เป็นเฉลย)</label>
+    <div *ngFor="let o of f.options; let i = index" class="qe-row mb-2">
+      <span class="qe-no">{{ key(i) }}</span>
+      <input type="text" [(ngModel)]="o.option_text" class="qe-in" placeholder="ข้อความตัวเลือก">
+      <label class="qe-key"><input type="radio" name="qe-correct" [checked]="o.is_correct" (change)="setCorrect(i)" class="form-check-input mt-0"> เฉลย</label>
+      <button type="button" class="qe-x" (click)="removeOption(i)" [disabled]="f.options.length <= 2" aria-label="ลบตัวเลือก">×</button>
+    </div>
+    <button type="button" class="qe-add" (click)="addOption()" [disabled]="f.options.length >= 8">+ เพิ่มตัวเลือก</button>
+  </ng-container>
+
+  <!-- Matching -->
+  <ng-container *ngIf="f.type === 'MATCHING'">
+    <label class="form-label small fw-bold">คู่คำถามและคำตอบที่ถูกต้อง (จับคู่ซ้าย - ขวา)</label>
+    <div *ngFor="let p of f.pairs; let i = index" class="qe-pair2 mb-2">
+      <div class="qe-row"><span class="qe-no">{{ i + 1 }}</span><input type="text" [(ngModel)]="p.left" class="qe-in" placeholder="ข้อความฝั่งซ้าย (โจทย์ย่อย)"></div>
+      <span class="qe-arrow">↔</span>
+      <div class="qe-row"><input type="text" [(ngModel)]="p.right" class="qe-in" placeholder="คำตอบที่คู่กัน (ฝั่งขวา)"></div>
+      <button type="button" class="qe-xbox" (click)="removePair(i)" [disabled]="f.pairs.length <= 2" aria-label="ลบคู่">×</button>
+    </div>
+    <button type="button" class="qe-add" (click)="addPair()" [disabled]="f.pairs.length >= 10">+ เพิ่มคู่คำตอบ</button>
+    <div class="form-text">ผู้เรียนจะเห็นฝั่งขวาแบบสลับลำดับ ให้คะแนนตามสัดส่วนคู่ที่ถูก เช่น ถูก 3 จาก 4 คู่ = 0.75 คะแนน</div>
+  </ng-container>
+
+  <!-- Fill in the blank -->
+  <ng-container *ngIf="f.type === 'FILL_IN_BLANK'">
+    <label class="form-label small fw-bold">คำตอบที่ถูกต้องสำหรับเติมคำ (รองรับหลายคำตอบที่ยอมรับได้ คั่นด้วยเครื่องหมายจุลภาค , )</label>
+    <input type="text" [(ngModel)]="f.answersText" class="form-control font-monospace" placeholder="เช่น private, encapsulation">
+    <div class="form-check mt-2">
+      <input class="form-check-input" type="checkbox" id="qe-case" [(ngModel)]="f.case_sensitive">
+      <label class="form-check-label small" for="qe-case">ตรวจสอบตัวพิมพ์ใหญ่-เล็กตรงกันทุกตัวอักษร (Case-sensitive)</label>
+    </div>
+  </ng-container>
+
+  <div class="mt-3">
+    <label class="form-label small fw-bold">คำอธิบายเฉลย (Explanation)</label>
+    <textarea [(ngModel)]="f.explanation" rows="2" class="form-control" placeholder="อธิบายเหตุผลของคำตอบที่ถูกต้องเพื่อช่วยให้ผู้เรียนเข้าใจแนวคิด"></textarea>
+  </div>
+
+  <div *ngIf="error()" class="alert alert-danger py-2 small mt-3 mb-0">{{ error() }}</div>
+
+  <div class="d-flex gap-2 mt-4">
+    <button (click)="save()" [disabled]="saving()" class="btn btn-success px-4 qe-save">
+      <span *ngIf="saving()" class="spinner-border spinner-border-sm me-1"></span>บันทึกข้อสอบ
+    </button>
+    <button (click)="cancel.emit()" class="btn btn-outline-secondary px-3 qe-cancel">ยกเลิก</button>
   </div>
 </div>

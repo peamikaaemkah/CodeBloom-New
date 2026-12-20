@@ -22,7 +22,8 @@ export class LearnerLayoutComponent implements OnInit {
   dropdownOpen = false;
 
   /** The Pre-test can be taken once: its menu items disappear after it (results stay saved) */
-  pretestDone = signal(false);
+  /** null = not known yet: keep the Pre-test items hidden so the menu doesn't jump when the answer arrives */
+  pretestDone = signal<boolean | null>(null);
 
   ngOnInit(): void {
     this.checkPretest();
@@ -32,7 +33,7 @@ export class LearnerLayoutComponent implements OnInit {
   }
 
   private checkPretest(): void {
-    if (this.pretestDone()) return;
+    if (this.pretestDone() === true) return;
     this.api.getDashboard().subscribe({
       next: (d) => this.pretestDone.set(!!(d?.scores?.pretest || d?.hasPretest)),
       error: () => {},

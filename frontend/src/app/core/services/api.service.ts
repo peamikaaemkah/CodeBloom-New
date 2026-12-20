@@ -70,9 +70,10 @@ export class ApiService {
     return this.cachedGet(`lesson:${id}`, `${this.BASE}/learner/lessons/${id}`);
   }
 
-  completeLessonReading(id: number): Observable<any> {
+  /** Marks one sub-topic of a chapter as read (the chapter Exercise opens once all are read). */
+  markSubLessonRead(lessonId: number, subLessonId: number): Observable<any> {
     return this.http
-      .post(`${this.BASE}/learner/lessons/${id}/complete-reading`, {}, { headers: this.auth.getAuthHeaders() })
+      .post(`${this.BASE}/learner/lessons/${lessonId}/sub-lessons/${subLessonId}/read`, {}, { headers: this.auth.getAuthHeaders() })
       .pipe(tap(() => this.invalidateCache()));
   }
 
@@ -163,12 +164,6 @@ export class ApiService {
     return this.cachedGet('admin-lessons', `${this.BASE}/admin/lessons`);
   }
 
-  createAdminLesson(payload: any): Observable<any> {
-    return this.http
-      .post(`${this.BASE}/admin/lessons`, payload, { headers: this.auth.getAuthHeaders() })
-      .pipe(tap(() => this.invalidateCache()));
-  }
-
   updateAdminLesson(id: number, payload: any): Observable<any> {
     return this.http
       .put(`${this.BASE}/admin/lessons/${id}`, payload, { headers: this.auth.getAuthHeaders() })
@@ -188,6 +183,12 @@ export class ApiService {
   createAdminTag(payload: any): Observable<any> {
     return this.http
       .post(`${this.BASE}/admin/tags`, payload, { headers: this.auth.getAuthHeaders() })
+      .pipe(tap(() => this.invalidateCache()));
+  }
+
+  updateAdminTag(id: number, payload: any): Observable<any> {
+    return this.http
+      .put(`${this.BASE}/admin/tags/${id}`, payload, { headers: this.auth.getAuthHeaders() })
       .pipe(tap(() => this.invalidateCache()));
   }
 

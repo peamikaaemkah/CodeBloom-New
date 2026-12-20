@@ -23,9 +23,9 @@ export class QuestionEditorComponent implements OnChanges {
   @Output() cancel = new EventEmitter<void>();
 
   readonly types = [
-    { id: 'MULTIPLE_CHOICE', label: 'ปรนัย', icon: 'fa-solid fa-list-ul' },
-    { id: 'MATCHING', label: 'จับคู่', icon: 'fa-solid fa-arrows-left-right' },
-    { id: 'FILL_IN_BLANK', label: 'เติมคำ', icon: 'fa-solid fa-i-cursor' },
+    { id: 'MULTIPLE_CHOICE', label: 'ปรนัย', icon: 'fa-solid fa-bars' },
+    { id: 'MATCHING', label: 'จับคู่', icon: 'fa-solid fa-right-left' },
+    { id: 'FILL_IN_BLANK', label: 'เติมคำ', icon: 'fa-regular fa-pen-to-square' },
   ];
 
   f: any = {};
@@ -47,7 +47,7 @@ export class QuestionEditorComponent implements OnChanges {
         ? q.options.map((o: any) => ({ option_text: o.option_text, is_correct: !!o.is_correct }))
         : [0, 1, 2, 3].map((i) => ({ option_text: '', is_correct: i === 0 })),
       pairs: q?.pairs?.length ? q.pairs.map((p: any) => ({ ...p })) : [{ left: '', right: '' }, { left: '', right: '' }, { left: '', right: '' }],
-      answers: q?.accepted_answers?.length ? q.accepted_answers.map((a: string) => ({ text: a })) : [{ text: '' }],
+      answersText: (q?.accepted_answers || []).join(', '),
       case_sensitive: !!q?.case_sensitive,
     };
     this.error.set('');
@@ -87,11 +87,12 @@ export class QuestionEditorComponent implements OnChanges {
   removePair(i: number): void {
     if (this.f.pairs.length > 2) this.f.pairs.splice(i, 1);
   }
-  addAnswer(): void {
-    if (this.f.answers.length < 10) this.f.answers.push({ text: '' });
-  }
-  removeAnswer(i: number): void {
-    if (this.f.answers.length > 1) this.f.answers.splice(i, 1);
+  /** Accepted answers typed in one box, separated by commas */
+  answerList(): string[] {
+    return String(this.f.answersText || '')
+      .split(',')
+      .map((a) => a.trim())
+      .filter((a) => a);
   }
 
   private validate(): string {
@@ -102,8 +103,10 @@ export class QuestionEditorComponent implements OnChanges {
       if (f.options.some((o: any) => !o.option_text.trim())) return 'กรุณากรอกตัวเลือกให้ครบ หรือลบตัวเลือกที่ไม่ใช้';
     } else if (f.type === 'MATCHING') {
       if (f.pairs.some((p: any) => !p.left.trim() || !p.right.trim())) return 'กรุณากรอกทั้งฝั่งซ้ายและขวาให้ครบทุกคู่ หรือลบคู่ที่ไม่ใช้';
-    } else if (!f.answers.some((a: any) => a.text.trim())) {
-      return 'กรุณากำหนดคำตอบที่ยอมรับได้อย่างน้อย 1 คำตอบ';
+    } else {
+      const list = this.answerList();
+      if (!list.length) return 'กรุณากำหนดคำตอบที่ยอมรับได้อย่างน้อย 1 คำตอบ';
+      if (list.length > 10) return 'กำหนดคำตอบที่ยอมรับได้ไม่เกิน 10 คำตอบ';
     }
     return '';
   }
@@ -128,7 +131,7 @@ export class QuestionEditorComponent implements OnChanges {
     } else if (f.type === 'MATCHING') {
       payload.pairs = f.pairs.map((p: any) => ({ left: p.left.trim(), right: p.right.trim() }));
     } else {
-      payload.accepted_answers = f.answers.map((a: any) => a.text.trim()).filter((a: string) => a);
+      payload.accepted_answers = this.answerList();
       payload.case_sensitive = f.case_sensitive;
     }
     this.saving.set(true);

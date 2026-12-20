@@ -67,6 +67,14 @@ async function loadStudent(id, { allowDeleted = false } = {}) {
   return user;
 }
 
+// Latest completed Pre-test score (results need quiz.quizType; null when not taken)
+function pretestScoreOf(results) {
+  const pre = (results || [])
+    .filter((r) => r.quiz?.quizType && canonicalTypeName(r.quiz.quizType.typeName) === "PRETEST")
+    .sort((a, b) => (b.testDate || 0) - (a.testDate || 0))[0];
+  return pre ? round2(pre.score ?? 0) : null;
+}
+
 function toRow(u, totalLessons) {
   const passed = u.learningProgress?.filter((p) => p.isPassed).length ?? 0;
   const lastActivity = (u.results || []).reduce((m, r) => (r.testDate && (!m || r.testDate > m) ? r.testDate : m), null);
@@ -87,6 +95,7 @@ function toRow(u, totalLessons) {
     passed_lessons: passed,
     progress_pct: totalLessons ? Math.round((passed / totalLessons) * 100) : 0,
     attempts: u.results?.length ?? 0,
+    pretest_score: pretestScoreOf(u.results),
     last_activity: lastActivity,
   };
 }
@@ -115,7 +124,11 @@ router.get(
         include: {
           learningPath: { select: { pathId: true } },
           learningProgress: { select: { isPassed: true } },
-          results: { where: { status: "COMPLETED" }, select: { testDate: true } },
+          results: {
+            where: { status: "COMPLETED" },
+            orderBy: { testDate: "desc" },
+            select: { testDate: true, score: true, quiz: { select: { quizType: { select: { typeName: true } } } } },
+          },
         },
       }),
       prisma.lesson.count(),

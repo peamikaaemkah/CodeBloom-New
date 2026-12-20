@@ -4,12 +4,18 @@ const { authenticateToken } = require("../middleware/auth.middleware");
 const { ensureInitialLearnerState, buildReviewRecommendations } = require("../services/adaptive.service");
 const { QUIZ_TYPES, canonicalTypeName } = require("../services/quiz.service");
 const { unpackContent } = require("../services/content.service");
+const {
+  summarizeReading,
+  exerciseUnlocked,
+  readSubLessonIds,
+  lessonReadingState,
+  syncProgressPercent,
+} = require("../services/reading.service");
 
 const router = express.Router();
 router.use(authenticateToken);
 
 const ADMIN_ROLE = "ADMIN";
-const IMAGE_URL_REGEX = /\.(png|jpe?g|gif|svg|webp)(\?.*)?$/i;
 
 /* ---------------------------------------------------------------- helpers */
 
@@ -59,18 +65,26 @@ function summarize(text, max = 140) {
   return clean.length > max ? `${clean.slice(0, max)}…` : clean;
 }
 
-// Sub-lesson cards for lesson list / learning path. Reading is tracked per lesson
-// (LearningProgress.progressPercent), so every sub-lesson shares the lesson's read state.
-function toSubLessonCards(lesson, readingDone) {
+// Sub-lesson cards for lesson list / learning path. Reading is tracked per sub-topic
+// (sub_lesson_progress); a chapter already passed counts as read.
+function toSubLessonCards(lesson, readIds, passed) {
   return lesson.subLessons.map((s) => ({
     id: s.subLessonId,
     order_index: s.orderIndex,
     title: s.subLessonName,
-    type: s.contentType || "บทเรียน",
+    type: "บทเรียน",
     duration: estimateDuration(s.contentBody),
     summary: summarize(unpackContent(s.contentBody).body),
-    completed: readingDone,
+    completed: passed || readIds.has(s.subLessonId),
   }));
+}
+
+function readingOf(item, readIds) {
+  return summarizeReading(
+    item.lesson.subLessons.map((s) => s.subLessonId),
+    readIds,
+    item.status === "COMPLETED"
+  );
 }
 
 const lessonInclude = {
@@ -79,14 +93,17 @@ const lessonInclude = {
 };
 
 async function loadLessonsWithProgress(userId) {
-  const [lessons, progressList] = await Promise.all([
+  const [lessons, progressList, readIds] = await Promise.all([
     prisma.lesson.findMany({ orderBy: { orderIndex: "asc" }, include: lessonInclude }),
     prisma.learningProgress.findMany({ where: { userId } }),
+    readSubLessonIds(userId),
   ]);
   const progressByLesson = new Map(progressList.map((p) => [p.lessonId, p]));
   return lessons.map((lesson) => {
     const progress = progressByLesson.get(lesson.lessonId) || null;
-    return { lesson, progress, status: lessonStatus(progress) };
+    const item = { lesson, progress, status: lessonStatus(progress), readIds };
+    item.reading = readingOf(item, readIds);
+    return item;
   });
 }
 
@@ -298,7 +315,7 @@ router.get("/learning-path", async (req, res, next) => {
         items: items.map((i) => {
           const passed = i.status === "COMPLETED";
           const unlocked = i.status !== "LOCKED";
-          const readingDone = passed || (i.progress?.progressPercent ?? 0) >= 100;
+          const readingDone = i.reading.allRead;
           const exerciseDone = passed || exerciseDoneLessons.has(i.lesson.lessonId);
           const isStart = learningPath.startingLessonId === i.lesson.lessonId && unlocked && !passed;
           return {
@@ -307,13 +324,16 @@ router.get("/learning-path", async (req, res, next) => {
             subtitle: tagNames(i.lesson).join(", "),
             status: isStart ? "CURRENT_START" : i.status,
             reason: i.progress?.reason || null,
-            progress_percent: i.progress?.progressPercent ?? 0,
+            progress_percent: i.reading.percent,
             reading_done: readingDone,
-            exercise_unlocked: unlocked, // reading is not required first
+            read_count: i.reading.read,
+            total_sub_lessons: i.reading.total,
+            // The Exercise opens once every sub-topic of the chapter has been read
+            exercise_unlocked: exerciseUnlocked(unlocked, i.reading),
             exercise_done: exerciseDone,
             posttest_unlocked: unlocked, // the chapter Quiz needs no reading or Exercise first
             posttest_passed: passed,
-            sub_lessons: toSubLessonCards(i.lesson, readingDone),
+            sub_lessons: toSubLessonCards(i.lesson, i.readIds, passed),
             lesson: { id: i.lesson.lessonId, title: i.lesson.lessonName },
           };
         }),
@@ -325,6 +345,7 @@ router.get("/learning-path", async (req, res, next) => {
 });
 
 // UC-05: Lesson list
+
 router.get("/lessons", async (req, res, next) => {
   try {
     await ensureLearnerRows(req);
@@ -332,7 +353,6 @@ router.get("/lessons", async (req, res, next) => {
 
     const lessons = items.map((i) => {
       const status = isAdmin(req) && i.status === "LOCKED" ? "UNLOCKED" : i.status;
-      const readingDone = i.status === "COMPLETED" || (i.progress?.progressPercent ?? 0) >= 100;
       return {
         id: i.lesson.lessonId,
         order_index: i.lesson.orderIndex,
@@ -341,9 +361,12 @@ router.get("/lessons", async (req, res, next) => {
         description: lessonDescription(i.lesson),
         status,
         reason: i.progress?.reason || null,
-        progress_percent: i.progress?.progressPercent ?? 0,
+        progress_percent: i.reading.percent,
+        read_count: i.reading.read,
+        total_sub_lessons: i.reading.total,
+        exercise_unlocked: exerciseUnlocked(status !== "LOCKED", i.reading),
         topics: i.lesson.lessonTags.map((lt) => ({ id: lt.knowledgeTag.tagId, tag_name: lt.knowledgeTag.tagName })),
-        sub_lessons: toSubLessonCards(i.lesson, readingDone),
+        sub_lessons: toSubLessonCards(i.lesson, i.readIds, i.status === "COMPLETED"),
       };
     });
 
@@ -375,6 +398,8 @@ router.get("/lessons/:id", async (req, res, next) => {
       });
     }
 
+    const reading = await lessonReadingState(userId, lessonId, progress);
+
     res.json({
       success: true,
       lesson: {
@@ -392,56 +417,76 @@ router.get("/lessons/:id", async (req, res, next) => {
             order_index: s.orderIndex,
             title: s.subLessonName,
             body,
-            content_type: s.contentType,
-            content_url: s.contentUrl,
-            image_url: s.contentUrl && IMAGE_URL_REGEX.test(s.contentUrl) ? s.contentUrl : null,
             code_snippet,
+            is_read: !!progress?.isPassed || reading.readIds.has(s.subLessonId),
           };
         }),
       },
-      progress: toProgressJson(progress),
+      progress: toProgressJson(progress, reading, isAdmin(req)),
     });
   } catch (err) {
     next(err);
   }
 });
 
-function toProgressJson(progress) {
+function toProgressJson(progress, reading, admin = false) {
   return {
-    reading_percent: progress?.progressPercent ?? 0,
+    reading_percent: reading.percent,
+    read_count: reading.read,
+    total_sub_lessons: reading.total,
+    all_read: reading.allRead,
     is_unlocked: progress?.isUnlocked ?? false,
     is_passed: progress?.isPassed ?? false,
+    exercise_unlocked: admin || exerciseUnlocked(progress?.isUnlocked, reading),
     reason: progress?.reason ?? null,
     last_access: progress?.lastAccess ?? null,
   };
 }
 
-// UC-06: Mark lesson content as fully read
-router.post("/lessons/:id/complete-reading", async (req, res, next) => {
+// UC-06: Mark one sub-topic as read (the chapter must be unlocked for this learner)
+router.post("/lessons/:id/sub-lessons/:subLessonId/read", async (req, res, next) => {
   const lessonId = parseId(req.params.id);
+  const subLessonId = parseId(req.params.subLessonId);
   if (!lessonId) return res.status(400).json({ success: false, error: "รหัสบทเรียนไม่ถูกต้อง" });
+  if (!subLessonId) return res.status(400).json({ success: false, error: "รหัสหัวข้อย่อยไม่ถูกต้อง" });
+  if (isAdmin(req)) return res.status(403).json({ success: false, error: "บันทึกการอ่านได้เฉพาะผู้เรียน" });
 
   try {
     await ensureLearnerRows(req);
     const userId = req.user.id;
 
+    const sub = await prisma.subLesson.findUnique({ where: { subLessonId } });
+    if (!sub || sub.lessonId !== lessonId) {
+      return res.status(404).json({ success: false, error: "ไม่พบหัวข้อย่อยในบทเรียนนี้" });
+    }
     const progress = await prisma.learningProgress.findUnique({
       where: { userId_lessonId: { userId, lessonId } },
     });
-    if (!progress) {
-      const exists = await prisma.lesson.findUnique({ where: { lessonId }, select: { lessonId: true } });
-      if (!exists) return res.status(404).json({ success: false, error: "ไม่พบบทเรียน" });
-    }
     if (!progress?.isUnlocked) {
-      return res.status(403).json({ success: false, error: "บทเรียนนี้ยังถูกล็อกอยู่" });
+      return res.status(403).json({ success: false, error: progress?.reason || "บทเรียนนี้ยังถูกล็อกอยู่" });
     }
 
-    const updated = await prisma.learningProgress.update({
-      where: { progressId: progress.progressId },
-      data: { progressPercent: 100, lastAccess: new Date() },
+    const now = new Date();
+    const synced = await prisma.$transaction(async (tx) => {
+      const prev = await tx.subLessonProgress.findUnique({
+        where: { userId_subLessonId: { userId, subLessonId } },
+      });
+      await tx.subLessonProgress.upsert({
+        where: { userId_subLessonId: { userId, subLessonId } },
+        update: prev?.isRead ? {} : { isRead: true, readAt: now },
+        create: { userId, subLessonId, isRead: true, readAt: now },
+      });
+      await tx.learningProgress.update({ where: { progressId: progress.progressId }, data: { lastAccess: now } });
+      return syncProgressPercent(userId, lessonId, tx);
     });
 
-    res.json({ success: true, reading_percent: 100, progress: toProgressJson(updated) });
+    res.json({
+      success: true,
+      sub_lesson_id: subLessonId,
+      is_read: true,
+      read_sub_lesson_ids: [...synced.reading.readIds],
+      progress: toProgressJson(synced.progress, synced.reading),
+    });
   } catch (err) {
     next(err);
   }

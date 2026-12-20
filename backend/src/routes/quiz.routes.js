@@ -18,6 +18,7 @@ const {
   COURSE_TEST_PER_LESSON,
 } = require("../services/quiz.service");
 const { generateLearningRecommendation } = require("../services/ai.service");
+const { EXERCISE_LOCKED_MSG, lessonReadingState } = require("../services/reading.service");
 const {
   QUESTION_TYPES,
   formatAnswerParts,
@@ -81,8 +82,9 @@ async function tagIdsOfLesson(lessonId) {
   return rows.map((r) => r.tagId);
 }
 
+// Questions without a topic (tag) are retired: kept only so old results still show them.
 function usableQuestionsWhere(extra = {}) {
-  return { questionType: { in: QUESTION_TYPES }, ...extra };
+  return { questionType: { in: QUESTION_TYPES }, tagId: { not: null }, ...extra };
 }
 
 async function lessonProgress(userId, lessonId) {
@@ -237,8 +239,12 @@ async function startRound(req, res, next, canonical) {
         if (!lessonTagIds.includes(tagId)) return bad(res, 400, "หัวข้อนี้ไม่อยู่ในบทเรียนที่เลือก");
       }
 
-      // The chapter Quiz opens with the chapter: reading and the Exercise are not required first
-      // (team decision, 16 Dec 2026)
+      // The Exercise opens only after every sub-topic of the chapter has been read
+      // (a passed chapter counts as read). The chapter Quiz opens with the chapter.
+      if (canonical === "EXERCISE") {
+        const reading = await lessonReadingState(userId, lessonId, progress);
+        if (!reading.allRead) return bad(res, 403, EXERCISE_LOCKED_MSG);
+      }
     }
 
     if (canonical === "FINAL") {
@@ -549,7 +555,7 @@ router.get("/question-bank", async (req, res, next) => {
       where.questionType = type;
     }
 
-    const [questions, totalAll, solvedRows] = await Promise.all([
+    const [questions, totalAll, solvedRows, latestRows] = await Promise.all([
       prisma.question.findMany({ where, include: questionInclude, orderBy: { questionId: "asc" } }),
       prisma.question.count({ where: usableQuestionsWhere() }),
       prisma.submission.findMany({
@@ -557,12 +563,24 @@ router.get("/question-bank", async (req, res, next) => {
         select: { questionId: true },
         distinct: ["questionId"],
       }),
+      // latest answer per question (any round or the bank): lets practice pick "not done / wrong last time"
+      prisma.submission.findMany({
+        where: { userId },
+        orderBy: [{ questionId: "asc" }, { submittedAt: "desc" }],
+        distinct: ["questionId"],
+        select: { questionId: true, submissionResult: { select: { isPassed: true } } },
+      }),
     ]);
     const solved = new Set(solvedRows.map((s) => s.questionId));
+    const lastCorrect = new Map(latestRows.map((s) => [s.questionId, !!s.submissionResult?.isPassed]));
 
     res.json({
       success: true,
-      questions: questions.map((q) => ({ ...formatQuestion(q), solved: solved.has(q.questionId) })),
+      questions: questions.map((q) => ({
+        ...formatQuestion(q),
+        solved: solved.has(q.questionId),
+        last_correct: lastCorrect.has(q.questionId) ? lastCorrect.get(q.questionId) : null,
+      })),
       total_all: totalAll,
       solved_count: solved.size,
     });

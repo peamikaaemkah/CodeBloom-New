@@ -264,7 +264,7 @@
   </div>
 
   <!-- 3. RESULT SCREEN (CodeBloom Design) -->
-  <div *ngIf="stage() === 'RESULT' && summaryResult()" class="cb-card p-4 p-md-5 mx-auto text-center" style="max-width: 680px;">
+  <div *ngIf="stage() === 'RESULT' && summaryResult()" class="cb-card p-4 p-md-5 text-center">
     <div class="kpi-icon-circle mx-auto mb-3"
          [ngClass]="summaryResult().result.passed ? 'icon-green' : 'icon-amber'"
          style="width:52px;height:52px;">

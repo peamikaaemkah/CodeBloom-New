@@ -16,6 +16,7 @@ import { AdminDashboardComponent } from './pages/admin/dashboard/admin-dashboard
 import { AdminLessonsComponent } from './pages/admin/lessons/admin-lessons.component';
 import { AdminTagsComponent } from './pages/admin/tags/admin-tags.component';
 import { AdminQuestionsComponent } from './pages/admin/questions/admin-questions.component';
+import { AdminStudentsPageComponent } from './pages/admin/students/admin-students-page.component';
 
 export const routes: Routes = [
   {
@@ -59,6 +60,7 @@ export const routes: Routes = [
     children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       { path: 'dashboard', component: AdminDashboardComponent },
+      { path: 'students', component: AdminStudentsPageComponent },
       { path: 'lessons', component: AdminLessonsComponent },
       { path: 'tags', component: AdminTagsComponent },
       { path: 'questions', component: AdminQuestionsComponent },

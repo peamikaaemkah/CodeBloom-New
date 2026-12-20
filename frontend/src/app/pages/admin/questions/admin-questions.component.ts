@@ -3,20 +3,31 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../../../core/services/api.service';
 import { QuestionEditorComponent } from '../shared/question-editor.component';
+import { PagerComponent } from '../shared/pager.component';
+import { ConfirmDialogComponent } from '../shared/confirm-dialog.component';
 
 @Component({
   selector: 'app-admin-questions',
   standalone: true,
-  imports: [CommonModule, FormsModule, QuestionEditorComponent],
+  imports: [CommonModule, FormsModule, QuestionEditorComponent, ConfirmDialogComponent, PagerComponent],
   templateUrl: './admin-questions.component.html',
   styleUrl: './admin-questions.component.css',
 })
 export class AdminQuestionsComponent implements OnInit {
   private api = inject(ApiService);
   questions = signal<any[]>([]);
+
+  page = signal(1);
+  readonly pageSize = 5;
+  paged(list: any[]): any[] {
+    const pages = Math.max(1, Math.ceil(list.length / this.pageSize));
+    const p = Math.min(this.page(), pages);
+    return list.slice((p - 1) * this.pageSize, p * this.pageSize);
+  }
   lessons = signal<any[]>([]);
   tags = signal<any[]>([]);
   message = signal('');
+  loaded = signal(false);
   showForm = signal(false);
   editing = signal<any>(null);
   confirmDelete = signal<any>(null);
@@ -42,12 +53,20 @@ export class AdminQuestionsComponent implements OnInit {
         difficulty: this.filterDifficulty || undefined,
         type: this.filterType || undefined,
       })
-      .subscribe((res) => this.questions.set(res.questions || []));
+      .subscribe({
+        next: (res) => {
+          this.questions.set(res.questions || []);
+          this.page.set(1);
+          this.loaded.set(true);
+        },
+        error: () => this.loaded.set(true),
+      });
   }
 
   openNewForm(): void {
     this.editing.set(null);
     this.showForm.set(true);
+    window.scrollTo({ top: 0 });
   }
 
   editQuestion(q: any): void {
@@ -65,7 +84,13 @@ export class AdminQuestionsComponent implements OnInit {
   answerSummary(q: any): string {
     if (q.question_type === 'MATCHING') return `${q.pairs?.length || 0} คู่`;
     if (q.question_type === 'FILL_IN_BLANK') return (q.accepted_answers || []).join(' / ');
-    return q.correct_option ? `เฉลย ${q.correct_option}` : '';
+    if (!q.correct_option) return '';
+    const opt = (q.options || []).find((o: any) => o.option_key === q.correct_option);
+    return `เฉลย ${q.correct_option}` + (opt?.option_text ? ` (${opt.option_text})` : '');
+  }
+
+  hasHistory(q: any): boolean {
+    return (q.usage?.submissions || 0) > 0 || (q.usage?.rounds || 0) > 0;
   }
 
   deleteQuestion(q: any): void {

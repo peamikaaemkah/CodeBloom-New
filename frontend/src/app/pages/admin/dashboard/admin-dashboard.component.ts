@@ -1,155 +1,64 @@
-import { Component, OnInit, inject, signal, computed } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
 import { ApiService } from '../../../core/services/api.service';
 import { AdminStudentsComponent } from '../students/admin-students.component';
-import { QuestionEditorComponent } from '../shared/question-editor.component';
 
+/** Admin overview: class KPIs (incl. Pre-test vs Post-test), learner manager, topics learners struggle with */
 @Component({
   selector: 'app-admin-dashboard',
   standalone: true,
-  imports: [CommonModule, FormsModule, AdminStudentsComponent, QuestionEditorComponent],
+  imports: [CommonModule, AdminStudentsComponent],
   templateUrl: './admin-dashboard.component.html',
   styleUrl: './admin-dashboard.component.css',
 })
 export class AdminDashboardComponent implements OnInit {
   private api = inject(ApiService);
 
-  activeTab = signal<'students' | 'lessons' | 'questions' | 'stats'>('students');
+  /** Research criteria (fixed by the study design, shown read-only) */
+  readonly PASS = 80;
+  readonly REVIEW = 50;
+
   stats = signal<any>(null);
-  students = signal<any[]>([]);
   tagStats = signal<any[]>([]);
-  lessons = signal<any[]>([]);
-  tags = signal<any[]>([]);
-  questions = signal<any[]>([]);
-  message = signal('');
+  lessonNo = signal<Map<number, number>>(new Map());
   errorMsg = signal('');
+  loaded = signal(false);
 
-  // Inline Lesson Form
-  showLessonForm = false;
-  editingLessonId: number | null = null;
-  lessonForm = { order_index: 1, title: '', description: '' };
-
-  // Question form (all three formats)
-  showQuestionForm = signal(false);
-  editingQuestion = signal<any>(null);
+  /** Topics whose class average is below the 80% pass line, weakest first */
+  troubleTopics = computed(() =>
+    this.tagStats()
+      .filter((t) => t.attempts > 0 && t.accuracy < this.PASS)
+      .sort((a, b) => a.accuracy - b.accuracy)
+      .slice(0, 4)
+  );
 
   ngOnInit(): void {
-    this.loadAll();
-  }
-
-  loadAll(): void {
     this.api.getAdminOverview().subscribe({
       next: (res) => {
         this.stats.set(res.stats);
-        this.students.set(res.students || []);
         this.tagStats.set(res.tagStats || []);
+        this.lessonNo.set(new Map((res.lessonPassRates || []).map((l: any) => [l.lesson_id, l.order_index])));
+        this.loaded.set(true);
       },
-      error: (err) => this.showError(err.error?.error || 'ไม่สามารถโหลดข้อมูลภาพรวมได้'),
-    });
-    this.api.getAdminLessons().subscribe({
-      next: (res) => this.lessons.set(res.lessons || []),
-    });
-    this.api.getAdminTags().subscribe({
-      next: (res) => this.tags.set(res.tags || []),
-    });
-    this.api.getAdminQuestions().subscribe({
-      next: (res) => this.questions.set(res.questions || []),
-    });
-  }
-
-  setTab(tab: 'students' | 'lessons' | 'questions' | 'stats'): void {
-    this.activeTab.set(tab);
-    this.message.set('');
-    this.errorMsg.set('');
-  }
-
-  getInitial(name: string): string {
-    return (name || '?').trim().charAt(0).toUpperCase();
-  }
-
-  // Lesson CRUD
-  openLessonForm(lesson?: any): void {
-    if (lesson) {
-      this.editingLessonId = lesson.id;
-      this.lessonForm = {
-        order_index: lesson.order_index,
-        title: lesson.title,
-        description: lesson.description || '',
-      };
-    } else {
-      this.editingLessonId = null;
-      this.lessonForm = {
-        order_index: this.lessons().length + 1,
-        title: '',
-        description: 'ความรู้และความเข้าใจ',
-      };
-    }
-    this.showLessonForm = true;
-  }
-
-  saveLesson(): void {
-    if (!this.lessonForm.title.trim()) return;
-    const obs$ = this.editingLessonId
-      ? this.api.updateAdminLesson(this.editingLessonId, this.lessonForm)
-      : this.api.createAdminLesson(this.lessonForm);
-
-    obs$.subscribe({
-      next: () => {
-        this.showLessonForm = false;
-        this.showSuccess('บันทึกบทเรียนเรียบร้อยแล้ว');
-        this.loadAll();
+      error: (err) => {
+        this.errorMsg.set(err.error?.error || 'ไม่สามารถโหลดข้อมูลภาพรวมได้');
+        this.loaded.set(true);
       },
-      error: (err) => this.showError(err.error?.error || 'บันทึกบทเรียนไม่สำเร็จ'),
     });
   }
 
-  deleteLesson(id: number): void {
-    if (!confirm('ยืนยันการลบบทเรียนนี้?')) return;
-    this.api.deleteAdminLesson(id).subscribe({
-      next: () => {
-        this.showSuccess('ลบบทเรียนเรียบร้อยแล้ว');
-        this.loadAll();
-      },
-      error: (err) => this.showError(err.error?.error || 'ไม่สามารถลบบทเรียนได้'),
-    });
+  chapterOf(t: any): string {
+    const n = this.lessonNo().get(t.lesson_id);
+    return n ? `บทที่ ${n}` : 'ยังไม่ผูกบท';
   }
 
-  // Question CRUD
-  openQuestionForm(): void {
-    this.editingQuestion.set(null);
-    this.showQuestionForm.set(true);
+  pct(v: number | null | undefined): string {
+    return v === null || v === undefined ? '–' : `${Number(v).toFixed(2)}%`;
   }
 
-  editQuestion(q: any): void {
-    this.editingQuestion.set(q);
-    this.showQuestionForm.set(true);
-  }
-
-  onQuestionSaved(): void {
-    this.showQuestionForm.set(false);
-    this.showSuccess('บันทึกข้อสอบเรียบร้อยแล้ว');
-    this.loadAll();
-  }
-
-  deleteQuestion(id: number): void {
-    if (!confirm('ยืนยันลบข้อสอบนี้?')) return;
-    this.api.deleteAdminQuestion(id).subscribe({
-      next: () => {
-        this.showSuccess('ลบข้อสอบเรียบร้อยแล้ว');
-        this.loadAll();
-      },
-      error: (err) => this.showError(err.error?.error || 'ลบข้อสอบไม่สำเร็จ'),
-    });
-  }
-
-  private showSuccess(msg: string): void {
-    this.errorMsg.set('');
-    this.message.set(msg);
-  }
-
-  private showError(msg: string): void {
-    this.message.set('');
-    this.errorMsg.set(msg);
+  gainText(): string {
+    const g = this.stats()?.avgGain;
+    if (g === null || g === undefined) return 'ยังไม่มีผู้เรียนทำ Post-test';
+    return `${g >= 0 ? '+' : ''}${Number(g).toFixed(2)}% จากก่อนเรียน`;
   }
 }

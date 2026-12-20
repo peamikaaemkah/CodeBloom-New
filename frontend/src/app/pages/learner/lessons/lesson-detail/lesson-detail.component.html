@@ -11,11 +11,11 @@
   <div class="cb-card v5-card-lg p-4 p-md-5 mb-4">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
       <span class="v5-eyebrow">บทที่ {{ lesson().order_index }}</span>
-      <span class="small text-muted">ความคืบหน้าการอ่าน <b class="text-primary">{{ progress()?.reading_percent || 0 }}%</b></span>
+      <span class="small text-muted">อ่านแล้ว <b class="text-primary">{{ progress()?.read_count || 0 }}/{{ progress()?.total_sub_lessons || 0 }}</b> หัวข้อย่อย ({{ progress()?.reading_percent || 0 }}%)</span>
     </div>
     <h1 class="mb-2" style="font-size:28px;">{{ lesson().title | chapterTitle }}</h1>
     <p class="text-muted mb-3">{{ lesson().description }}</p>
-    <div class="v5-bar thin mb-3"><i [style.width.%]="progress()?.reading_percent || 0"></i></div>
+    <div class="v5-bar thin mb-3" [class.ok]="progress()?.all_read"><i [style.width.%]="progress()?.reading_percent || 0"></i></div>
 
     <div class="d-flex flex-wrap gap-2">
       <span *ngFor="let t of lesson().topics" class="pretest-pill pill-blue">
@@ -24,41 +24,91 @@
     </div>
   </div>
 
+  <!-- Study steps: read every sub-topic -> Exercise -> chapter Quiz -->
+  <div class="cb-card p-4 mb-4">
+    <h3 class="v5-h3 mb-3">ขั้นตอนการเรียนบทนี้</h3>
+    <div class="ld-steps">
+      <div class="ld-step" [class.done]="progress()?.all_read">
+        <span class="n"><i *ngIf="progress()?.all_read" class="fa-solid fa-check"></i><ng-container *ngIf="!progress()?.all_read">1</ng-container></span>
+        <div><b>อ่านเนื้อหา</b><small>ทุกหัวข้อย่อย ({{ progress()?.read_count || 0 }}/{{ progress()?.total_sub_lessons || 0 }})</small></div>
+      </div>
+      <div class="ld-step" [class.locked]="!progress()?.exercise_unlocked">
+        <span class="n"><i *ngIf="!progress()?.exercise_unlocked" class="fa-solid fa-lock"></i><ng-container *ngIf="progress()?.exercise_unlocked">2</ng-container></span>
+        <div><b>แบบฝึกหัดระหว่างเรียน</b><small>{{ progress()?.exercise_unlocked ? 'พร้อมทำแล้ว' : 'เปิดเมื่ออ่านครบทุกหัวข้อย่อย' }}</small></div>
+      </div>
+      <div class="ld-step">
+        <span class="n">3</span>
+        <div><b>แบบทดสอบท้ายบท (Quiz)</b><small>เกณฑ์ผ่าน ≥ 80%</small></div>
+      </div>
+    </div>
+
+    <div *ngIf="lesson().contents?.length" class="mt-3">
+      <div class="small fw-semibold text-muted mb-2">หัวข้อย่อยในบทนี้</div>
+      <div class="d-flex flex-column gap-2">
+        <button *ngFor="let c of lesson().contents; let ci = index" type="button" class="ld-toc" [class.read]="c.is_read" (click)="scrollTo(c.id)">
+          <span class="ld-toc-n">{{ ci + 1 }}</span>
+          <span class="flex-grow-1 text-start">{{ c.title }}</span>
+          <span *ngIf="c.is_read" class="pretest-pill pill-green"><i class="fa-solid fa-check"></i>อ่านแล้ว</span>
+          <span *ngIf="!c.is_read" class="pretest-pill pill-gray">ยังไม่อ่าน</span>
+        </button>
+      </div>
+    </div>
+    <div *ngIf="!lesson().contents?.length" class="v5-note mt-3">
+      <i class="fa-solid fa-circle-info"></i>
+      <div class="small">บทนี้ยังไม่มีเนื้อหาหัวข้อย่อย จึงเริ่มทำแบบฝึกหัดได้เลย</div>
+    </div>
+  </div>
+
   <!-- Lesson Contents -->
-  <div *ngFor="let content of lesson().contents; let ci = index" class="cb-card mb-4">
+  <div *ngFor="let content of lesson().contents; let ci = index" class="cb-card mb-4" [id]="'sub-' + content.id">
     <div class="card-body p-4 p-md-5">
-      <div class="d-flex align-items-center gap-3 mb-3">
-        <span class="step-badge" style="width:32px;height:32px;">{{ ci + 1 }}</span>
-        <h2 class="mb-0" style="font-size:20px;">{{ content.title }}</h2>
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+        <div class="d-flex align-items-center gap-3">
+          <span class="step-badge" [class.completed]="content.is_read" style="width:32px;height:32px;">
+            <i *ngIf="content.is_read" class="fa-solid fa-check"></i><ng-container *ngIf="!content.is_read">{{ ci + 1 }}</ng-container>
+          </span>
+          <h2 class="mb-0" style="font-size:20px;">{{ content.title }}</h2>
+        </div>
+        <span *ngIf="content.is_read" class="pretest-pill pill-green"><i class="fa-solid fa-check"></i>อ่านแล้ว</span>
       </div>
       <p class="lesson-body-text">{{ content.body }}</p>
-
-      <div *ngIf="content.image_url" class="my-3">
-        <img [src]="content.image_url" alt="Lesson Diagram" class="img-fluid rounded-4 border">
-      </div>
 
       <div *ngIf="content.code_snippet" class="mt-3">
         <div class="small fw-semibold text-muted mb-2"><i class="fa-solid fa-code me-1 text-primary"></i>ตัวอย่างโค้ด Java</div>
         <div class="code-box">{{ content.code_snippet }}</div>
       </div>
+
+      <div *ngIf="!isAdmin" class="mt-4 pt-3 border-top d-flex flex-wrap align-items-center gap-2">
+        <button *ngIf="!content.is_read" type="button" class="btn btn-primary btn-sm px-3" [disabled]="savingId() !== null" (click)="markRead(content)">
+          <span *ngIf="savingId() === content.id" class="spinner-border spinner-border-sm me-1"></span>
+          <i *ngIf="savingId() !== content.id" class="fa-solid fa-check me-1"></i>อ่านหัวข้อนี้แล้ว
+        </button>
+        <span *ngIf="content.is_read" class="small text-success fw-semibold"><i class="fa-solid fa-circle-check me-1"></i>บันทึกว่าอ่านหัวข้อนี้แล้ว</span>
+      </div>
     </div>
   </div>
 
+  <div *ngIf="saveError()" class="alert alert-danger py-2 small">{{ saveError() }}</div>
+
   <!-- Action Footer -->
   <div class="cb-card p-4 d-flex flex-wrap flex-row justify-content-between align-items-center gap-3">
-    <div>
-      <button (click)="markRead()" class="btn btn-outline-secondary">
-        <i class="fa-solid fa-check me-1"></i> บันทึกว่าอ่านเนื้อหาครบแล้ว
-      </button>
-      <span *ngIf="readSaved()" class="text-success small ms-2 fw-semibold">บันทึกเรียบร้อย!</span>
+    <div class="small" [class.text-success]="progress()?.exercise_unlocked" [class.text-muted]="!progress()?.exercise_unlocked">
+      <ng-container *ngIf="progress()?.exercise_unlocked"><i class="fa-solid fa-unlock me-1"></i>อ่านเนื้อหาครบแล้ว เริ่มทำแบบฝึกหัดได้</ng-container>
+      <ng-container *ngIf="!progress()?.exercise_unlocked"><i class="fa-solid fa-lock me-1"></i>อ่านเนื้อหาให้ครบทุกหัวข้อย่อยก่อน (เหลืออีก {{ unreadCount() }} หัวข้อ) จึงจะทำแบบฝึกหัดได้</ng-container>
     </div>
 
-    <div class="d-flex gap-2">
-      <a [routerLink]="['/app/exercise', lesson().id]" class="btn btn-primary">
+    <div class="d-flex flex-wrap gap-2">
+      <a *ngIf="progress()?.exercise_unlocked" [routerLink]="['/app/exercise', lesson().id]" class="btn btn-primary">
         ทำแบบฝึกหัดบทที่ {{ lesson().order_index }} <i class="fa-solid fa-pen-to-square ms-1"></i>
       </a>
+      <button *ngIf="!progress()?.exercise_unlocked" type="button" class="btn btn-step-disabled" disabled title="กรุณาอ่านเนื้อหาให้ครบทุกหัวข้อย่อยก่อนทำแบบฝึกหัด">
+        <i class="fa-solid fa-lock me-1"></i> ทำแบบฝึกหัดบทที่ {{ lesson().order_index }}
+      </button>
       <a [routerLink]="['/app/posttest', lesson().id]" class="btn btn-outline-primary">
         ทำแบบทดสอบท้ายบท (Quiz) <i class="fa-solid fa-graduation-cap ms-1"></i>
+      </a>
+      <a [routerLink]="['/app/question-bank']" [queryParams]="{ lesson: lesson().id }" class="btn btn-outline-secondary">
+        <i class="fa-solid fa-layer-group me-1"></i> ฝึกเพิ่มในคลังโจทย์
       </a>
     </div>
   </div>

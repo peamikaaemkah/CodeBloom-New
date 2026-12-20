@@ -1,6 +1,7 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, HostListener, Input, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { PagerComponent } from '../shared/pager.component';
 import { ApiService } from '../../../core/services/api.service';
 
 type Modal = null | 'form' | 'delete' | 'detail';
@@ -9,13 +10,30 @@ type Modal = null | 'form' | 'delete' | 'detail';
 @Component({
   selector: 'app-admin-students',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, PagerComponent],
   templateUrl: './admin-students.component.html',
 })
 export class AdminStudentsComponent implements OnInit {
   private api = inject(ApiService);
+  /** Overview page: no add button and no manage column. */
+  @Input() compact = false;
+  lessonFilters = [
+    { id: 'ALL', label: 'ทั้งหมด' },
+    { id: 'LEARNING', label: 'กำลังเรียน' },
+    { id: 'PASSED', label: 'ผ่านแล้ว' },
+    { id: 'LOCKED', label: 'ล็อก' },
+  ];
+  lessonFilter = signal('ALL');
 
   students = signal<any[]>([]);
+
+  page = signal(1);
+  readonly pageSize = 5;
+  paged(list: any[]): any[] {
+    const pages = Math.max(1, Math.ceil(list.length / this.pageSize));
+    const p = Math.min(this.page(), pages);
+    return list.slice((p - 1) * this.pageSize, p * this.pageSize);
+  }
   counts = signal<any>({ active: 0, suspended: 0, deleted: 0, current: 0 });
   loading = signal(false);
   message = signal('');
@@ -62,6 +80,7 @@ export class AdminStudentsComponent implements OnInit {
 
   setStatus(s: string): void {
     this.status = s;
+    this.page.set(1);
     this.load();
   }
 
@@ -74,6 +93,11 @@ export class AdminStudentsComponent implements OnInit {
   }
   statusPill(s: string): string {
     return s === 'ACTIVE' ? 'pill-green' : s === 'SUSPENDED' ? 'pill-amber' : 'pill-red';
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    if (this.modal()) this.close();
   }
 
   close(): void {
@@ -200,6 +224,7 @@ export class AdminStudentsComponent implements OnInit {
   openDetail(s: any): void {
     this.target.set(s);
     this.detail.set(null);
+    this.lessonFilter.set('ALL');
     this.detailError.set('');
     this.modal.set('detail');
     this.api.getAdminStudent(s.id).subscribe({
@@ -208,6 +233,17 @@ export class AdminStudentsComponent implements OnInit {
     });
   }
 
+  lessonCount(d: any, id: string): number {
+    return id === 'ALL' ? d.lessons.length : d.lessons.filter((l: any) => l.status === id).length;
+  }
+  filteredLessons(d: any): any[] {
+    const f = this.lessonFilter();
+    return f === 'ALL' ? d.lessons : d.lessons.filter((l: any) => l.status === f);
+  }
+  chipClass(c: any): string {
+    if (!c.total || c.percentage === null) return 'na';
+    return c.percentage >= 80 ? 'ok' : 'bad';
+  }
   lessonStatus(s: string): { label: string; pill: string } {
     if (s === 'PASSED') return { label: 'ผ่านแล้ว', pill: 'pill-green' };
     if (s === 'LEARNING') return { label: 'กำลังเรียน', pill: 'pill-blue' };
