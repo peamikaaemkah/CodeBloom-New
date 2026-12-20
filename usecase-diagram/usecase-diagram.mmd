@@ -1,0 +1,76 @@
+flowchart LR
+
+    guest["👤 ผู้เยี่ยมชม"]:::actor
+    learner["👤 ผู้เรียน"]:::actor
+    subgraph SYS["ระบบการเรียนรู้แบบปรับตัว (CodeBloom)"]
+        direction TB
+        home(["ดูหน้าแรกของระบบ"])
+        reg(["สมัครสมาชิก"])
+        dash(["ดูแดชบอร์ดความคืบหน้า"])
+        prof(["ดูข้อมูลโปรไฟล์"])
+        know(["ดูระดับความรู้รายหัวข้อ"])
+        path(["ดูเส้นทางการเรียนรู้"])
+        read(["อ่านเนื้อหาบทเรียน"])
+        pre(["ทำแบบทดสอบก่อนเรียน (Pre-test)"])
+        ex(["ทำแบบฝึกหัด (Exercise)"])
+        quiz(["ทำแบบทดสอบท้ายบท (Quiz)"])
+        final(["ทำแบบทดสอบหลังเรียน (Post-test)"])
+        bank(["ฝึกทำโจทย์ในคลังข้อสอบ"])
+        review(["แนะนำหัวข้อที่ควรทบทวน"])
+        route(["กำหนดเส้นทางการเรียนรู้"])
+        hint(["ขอคำใบ้/คำแนะนำจาก AI"])
+        eval(["ประเมินผลการผ่านบท และปลดล็อกบทถัดไป"])
+        answer(["ตอบคำถาม"])
+        grade(["ตรวจคำตอบและปรับปรุง ค่าความรู้รายหัวข้อ"])
+        logout(["ออกจากระบบ"])
+        login(["เข้าสู่ระบบ"])
+        forgot(["รีเซ็ตรหัสผ่าน (ลืมรหัสผ่าน)"])
+        ov(["ดูภาพรวมระบบ"])
+        stu(["จัดการข้อมูลผู้เรียน"])
+        res(["ดูผลการเรียนรายบุคคล"])
+        les(["จัดการบทเรียน (เผยแพร่/ซ่อนบทเรียน)"])
+        tag(["จัดการ Knowledge Tag"])
+        q(["จัดการคลังข้อสอบ"])
+    end
+    admin["👤 ผู้ดูแลระบบ"]:::actor
+    ai["👤 ระบบปัญญาประดิษฐ์ (Gemini API)"]:::actor
+
+    guest --- home
+    guest --- reg
+    learner --- dash
+    learner --- prof
+    learner --- know
+    learner --- path
+    learner --- read
+    learner --- pre
+    learner --- ex
+    learner --- quiz
+    learner --- final
+    learner --- bank
+    learner --- logout
+    learner --- login
+    ov --- admin
+    stu --- admin
+    les --- admin
+    tag --- admin
+    q --- admin
+    logout --- admin
+    login --- admin
+    hint --- ai
+
+    pre -.->|"«include»"| route
+    pre -.->|"«include»"| answer
+    ex -.->|"«include»"| answer
+    quiz -.->|"«include»"| answer
+    final -.->|"«include»"| answer
+    bank -.->|"«include»"| answer
+    quiz -.->|"«include»"| eval
+    answer -.->|"«include»"| grade
+    hint -.->|"«extend»"| ex
+    review -.->|"«extend»"| know
+    forgot -.->|"«extend»"| login
+    res -.->|"«extend»"| stu
+
+    classDef actor fill:#fff,stroke:#111,stroke-width:1.5px,font-weight:bold;
+    classDef default fill:#fff,stroke:#111,color:#111;
+    style SYS fill:#fff,stroke:#111,stroke-width:2px

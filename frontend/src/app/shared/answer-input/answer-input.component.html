@@ -1,0 +1,33 @@
+<!-- Matching -->
+<div *ngIf="question?.question_type === 'MATCHING'" class="ai-match">
+  <p class="small text-muted mb-2"><i class="fa-solid fa-arrows-left-right me-1"></i>เลือกข้อความทางขวาให้คู่กับแต่ละข้อทางซ้าย (ใช้แต่ละข้อได้ครั้งเดียว)</p>
+  <div *ngFor="let l of lefts" class="ai-match-row" [ngClass]="rowState(l.index)">
+    <div class="ai-match-left">{{ l.text }}</div>
+    <i class="fa-solid fa-arrow-right ai-match-arrow"></i>
+    <select class="form-select ai-match-select" [disabled]="locked"
+            [ngModel]="matchOf(l.index)" (ngModelChange)="setMatch(l.index, $event)"
+            [attr.aria-label]="'คู่ของ ' + l.text">
+      <option value="">— เลือกคู่ —</option>
+      <option *ngFor="let r of rights" [value]="r.key" [disabled]="usedElsewhere(r.key, l.index)">{{ r.text }}</option>
+    </select>
+    <span *ngIf="rowState(l.index) === 'ok'" class="ai-mark ok"><i class="fa-solid fa-check"></i></span>
+    <span *ngIf="rowState(l.index) === 'bad'" class="ai-mark bad" [title]="'คู่ที่ถูก: ' + rightText(reveal.correct_matches[l.index])">
+      <i class="fa-solid fa-xmark"></i>
+    </span>
+    <div *ngIf="rowState(l.index) === 'bad'" class="ai-match-fix">คู่ที่ถูก: {{ rightText(reveal.correct_matches[l.index]) }}</div>
+  </div>
+</div>
+
+<!-- Fill in the blank -->
+<div *ngIf="question?.question_type === 'FILL_IN_BLANK'" class="ai-fill">
+  <label class="small text-muted mb-2 d-block" [attr.for]="'fill-' + question.id">
+    <i class="fa-solid fa-keyboard me-1"></i>พิมพ์คำตอบลงในช่อง
+  </label>
+  <input [id]="'fill-' + question.id" type="text" class="form-control ai-fill-input" maxlength="200" autocomplete="off"
+         [class.ok]="reveal && reveal.is_correct" [class.bad]="reveal && !reveal.is_correct"
+         [disabled]="locked" [ngModel]="text" (ngModelChange)="setText($event)" (blur)="commit.emit()"
+         (keyup.enter)="commit.emit()" placeholder="คำตอบของคุณ">
+  <div *ngIf="reveal?.correct_answers?.length" class="small mt-2" [class.text-success]="reveal.is_correct" [class.text-danger]="!reveal.is_correct">
+    คำตอบที่ยอมรับ: <b>{{ reveal.correct_answers.join(' / ') }}</b>
+  </div>
+</div>

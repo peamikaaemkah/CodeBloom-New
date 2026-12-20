@@ -54,7 +54,7 @@
 @media (max-width: 991.98px) {
   .dash-hero { flex-direction: column; align-items: stretch; }
   .dash-kpis { grid-template-columns: repeat(2, 1fr); }
-  .dash-cols { grid-template-columns: 1fr; }
+  .dash-cols { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Short laptop screens (e.g. 1366×768): tighter spacing */

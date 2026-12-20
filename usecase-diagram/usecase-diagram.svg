@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1340" viewBox="0 0 1900 1340" font-family="Sarabun, 'TH Sarabun New', sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#111" stroke-width="1.4"/></marker></defs>
+<rect width="1900" height="1340" fill="#fff"/>
+<rect x="250" y="30" width="1350" height="1285" fill="none" stroke="#111" stroke-width="1.8"/>
+<text x="925.0" y="60" text-anchor="middle" font-size="22" font-weight="600">ระบบการเรียนรู้แบบปรับตัว (CodeBloom)</text>
+<line x1="138.0" y1="130.0" x2="300.0" y2="95.0" stroke="#111" stroke-width="1.3"/>
+<line x1="138.0" y1="130.0" x2="300.0" y2="168.0" stroke="#111" stroke-width="1.3"/>
+<line x1="138.0" y1="1010.0" x2="300.0" y2="275.0" stroke="#111" stroke-width="1.3"/>
+<line x1="138.0" y1="1010.0" x2="300.0" y2="345.0" stroke="#111" stroke-width="1.3"/>
+<line x1="138.0" y1="1010.0" x2="300.0" y2="415.0" stroke="#111" stroke-width="1.3"/>
+<line x1="138.0" y1="1010.0" x2="300.0" y2="485.0" stroke="#111" stroke-width="1.3"/>
+<line x1="138.0" y1="1010.0" x2="300.0" y2="555.0" stroke="#111" stroke-width="1.3"/>
+<line x1="138.0" y1="1010.0" x2="300.0" y2="632.0" stroke="#111" stroke-width="1.3"/>
+<line x1="138.0" y1="1010.0" x2="300.0" y2="717.0" stroke="#111" stroke-width="1.3"/>
+<line x1="138.0" y1="1010.0" x2="300.0" y2="802.0" stroke="#111" stroke-width="1.3"/>
+<line x1="138.0" y1="1010.0" x2="300.0" y2="887.0" stroke="#111" stroke-width="1.3"/>
+<line x1="138.0" y1="1010.0" x2="300.0" y2="965.0" stroke="#111" stroke-width="1.3"/>
+<line x1="138.0" y1="1010.0" x2="780.0" y2="1098.0" stroke="#111" stroke-width="1.3"/>
+<line x1="138.0" y1="1010.0" x2="780.0" y2="1180.0" stroke="#111" stroke-width="1.3"/>
+<line x1="1727.0" y1="430.0" x2="1570.0" y2="130.0" stroke="#111" stroke-width="1.3"/>
+<line x1="1727.0" y1="430.0" x2="1570.0" y2="205.0" stroke="#111" stroke-width="1.3"/>
+<line x1="1727.0" y1="430.0" x2="1570.0" y2="385.0" stroke="#111" stroke-width="1.3"/>
+<line x1="1727.0" y1="430.0" x2="1570.0" y2="470.0" stroke="#111" stroke-width="1.3"/>
+<line x1="1727.0" y1="430.0" x2="1570.0" y2="548.0" stroke="#111" stroke-width="1.3"/>
+<line x1="1727.0" y1="430.0" x2="1020.0" y2="1098.0" stroke="#111" stroke-width="1.3"/>
+<line x1="1727.0" y1="430.0" x2="1020.0" y2="1180.0" stroke="#111" stroke-width="1.3"/>
+<line x1="1727.0" y1="820.0" x2="1006.8" y2="715.5" stroke="#111" stroke-width="1.3"/>
+<line x1="555.6" y1="632.0" x2="779.1" y2="604.5" stroke="#111" stroke-width="1.2" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<line x1="555.6" y1="632.0" x2="857.9" y2="880.7" stroke="#111" stroke-width="1.2" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<line x1="540.0" y1="717.0" x2="841.9" y2="882.2" stroke="#111" stroke-width="1.2" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<line x1="540.7" y1="802.0" x2="814.8" y2="886.7" stroke="#111" stroke-width="1.2" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<line x1="553.2" y1="887.0" x2="781.8" y2="900.5" stroke="#111" stroke-width="1.2" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<line x1="560.8" y1="965.0" x2="796.6" y2="918.2" stroke="#111" stroke-width="1.2" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<line x1="540.7" y1="802.0" x2="780.0" y2="802.0" stroke="#111" stroke-width="1.2" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<line x1="900.0" y1="931.0" x2="900.0" y2="964.0" stroke="#111" stroke-width="1.2" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<line x1="769.2" y1="704.6" x2="540.0" y2="717.0" stroke="#111" stroke-width="1.2" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<line x1="765.6" y1="415.0" x2="546.9" y2="415.0" stroke="#111" stroke-width="1.2" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<line x1="900.0" y1="1236.0" x2="900.0" y2="1206.0" stroke="#111" stroke-width="1.2" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<line x1="1448.2" y1="269.0" x2="1449.3" y2="231.0" stroke="#111" stroke-width="1.2" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<ellipse cx="420" cy="95" rx="120.0" ry="26" fill="#fff" stroke="#111" stroke-width="1.4"/>
+<text x="420" y="101.5" text-anchor="middle" font-size="19">ดูหน้าแรกของระบบ</text>
+<ellipse cx="420" cy="168" rx="120.0" ry="26" fill="#fff" stroke="#111" stroke-width="1.4"/>
+<text x="420" y="174.5" text-anchor="middle" font-size="19">สมัครสมาชิก</text>
+<ellipse cx="428.03125" cy="275" rx="128.0" ry="26" fill="#fff" stroke="#111" stroke-width="1.4"/>
+<text x="428.03125" y="281.5" text-anchor="middle" font-size="19">ดูแดชบอร์ดความคืบหน้า</text>
+<ellipse cx="420" cy="345" rx="120.0" ry="26" fill="#fff" stroke="#111" stroke-width="1.4"/>
+<text x="420" y="351.5" text-anchor="middle" font-size="19">ดูข้อมูลโปรไฟล์</text>
+<ellipse cx="423.4609375" cy="415" rx="123.5" ry="26" fill="#fff" stroke="#111" stroke-width="1.4"/>
+<text x="423.4609375" y="421.5" text-anchor="middle" font-size="19">ดูระดับความรู้รายหัวข้อ</text>
+<ellipse cx="420" cy="485" rx="120.0" ry="26" fill="#fff" stroke="#111" stroke-width="1.4"/>
+<text x="420" y="491.5" text-anchor="middle" font-size="19">ดูเส้นทางการเรียนรู้</text>
+<ellipse cx="420" cy="555" rx="120.0" ry="26" fill="#fff" stroke="#111" stroke-width="1.4"/>
+<text x="420" y="561.5" text-anchor="middle" font-size="19">อ่านเนื้อหาบทเรียน</text>
+<ellipse cx="427.8203125" cy="632" rx="127.8" ry="36" fill="#fff" stroke="#111" stroke-width="1.4"/>
+<text x="427.8203125" y="627.0" text-anchor="middle" font-size="19">ทำแบบทดสอบก่อนเรียน</text>
+<text x="427.8203125" y="650.0" text-anchor="middle" font-size="19">(Pre-test)</text>
+<ellipse cx="420" cy="717" rx="120.0" ry="36" fill="#fff" stroke="#111" stroke-width="1.4"/>
+<text x="420" y="712.0" text-anchor="middle" font-size="19">ทำแบบฝึกหัด</text>
+<text x="420" y="735.0" text-anchor="middle" font-size="19">(Exercise)</text>
+<ellipse cx="420.3359375" cy="802" rx="120.3" ry="36" fill="#fff" stroke="#111" stroke-width="1.4"/>
+<text x="420.3359375" y="797.0" text-anchor="middle" font-size="19">ทำแบบทดสอบท้ายบท</text>
+<text x="420.3359375" y="820.0" text-anchor="middle" font-size="19">(Quiz)</text>
+<ellipse cx="426.578125" cy="887" rx="126.6" ry="36" fill="#fff" stroke="#111" stroke-width="1.4"/>
+<text x="426.578125" y="882.0" text-anchor="middle" font-size="19">ทำแบบทดสอบหลังเรียน</text>
+<text x="426.578125" y="905.0" text-anchor="middle" font-size="19">(Post-test)</text>
+<ellipse cx="430.4140625" cy="965" rx="130.4" ry="26" fill="#fff" stroke="#111" stroke-width="1.4"/>
+<text x="430.4140625" y="971.5" text-anchor="middle" font-size="19">ฝึกทำโจทย์ในคลังข้อสอบ</text>
+<ellipse cx="900" cy="415" rx="134.4" ry="26" fill="#fff" stroke="#111" stroke-width="1.4"/>
+<text x="900" y="421.5" text-anchor="middle" font-size="19">แนะนำหัวข้อที่ควรทบทวน</text>
+<ellipse cx="900" cy="595" rx="129.8" ry="26" fill="#fff" stroke="#111" stroke-width="1.4"/>
+<text x="900" y="601.5" text-anchor="middle" font-size="19">กำหนดเส้นทางการเรียนรู้</text>
+<ellipse cx="900" cy="700" rx="132.9" ry="26" fill="#fff" stroke="#111" stroke-width="1.4"/>
+<text x="900" y="706.5" text-anchor="middle" font-size="19">ขอคำใบ้/คำแนะนำจาก AI</text>
+<ellipse cx="900" cy="802" rx="120.0" ry="36" fill="#fff" stroke="#111" stroke-width="1.4"/>
+<text x="900" y="797.0" text-anchor="middle" font-size="19">ประเมินผลการผ่านบท</text>
+<text x="900" y="820.0" text-anchor="middle" font-size="19">และปลดล็อกบทถัดไป</text>
+<ellipse cx="900" cy="905" rx="120.0" ry="26" fill="#fff" stroke="#111" stroke-width="1.4"/>
+<text x="900" y="911.5" text-anchor="middle" font-size="19">ตอบคำถาม</text>
+<ellipse cx="900" cy="1000" rx="130.5" ry="36" fill="#fff" stroke="#111" stroke-width="1.4"/>
+<text x="900" y="995.0" text-anchor="middle" font-size="19">ตรวจคำตอบและปรับปรุง</text>
+<text x="900" y="1018.0" text-anchor="middle" font-size="19">ค่าความรู้รายหัวข้อ</text>
+<ellipse cx="900" cy="1098" rx="120.0" ry="26" fill="#fff" stroke="#111" stroke-width="1.4"/>
+<text x="900" y="1104.5" text-anchor="middle" font-size="19">ออกจากระบบ</text>
+<ellipse cx="900" cy="1180" rx="120.0" ry="26" fill="#fff" stroke="#111" stroke-width="1.4"/>
+<text x="900" y="1186.5" text-anchor="middle" font-size="19">เข้าสู่ระบบ</text>
+<ellipse cx="900" cy="1262" rx="138.3" ry="26" fill="#fff" stroke="#111" stroke-width="1.4"/>
+<text x="900" y="1268.5" text-anchor="middle" font-size="19">รีเซ็ตรหัสผ่าน (ลืมรหัสผ่าน)</text>
+<ellipse cx="1450" cy="130" rx="120.0" ry="26" fill="#fff" stroke="#111" stroke-width="1.4"/>
+<text x="1450" y="136.5" text-anchor="middle" font-size="19">ดูภาพรวมระบบ</text>
+<ellipse cx="1450" cy="205" rx="120.0" ry="26" fill="#fff" stroke="#111" stroke-width="1.4"/>
+<text x="1450" y="211.5" text-anchor="middle" font-size="19">จัดการข้อมูลผู้เรียน</text>
+<ellipse cx="1447.5078125" cy="295" rx="122.5" ry="26" fill="#fff" stroke="#111" stroke-width="1.4"/>
+<text x="1447.5078125" y="301.5" text-anchor="middle" font-size="19">ดูผลการเรียนรายบุคคล</text>
+<ellipse cx="1445.8828125" cy="385" rx="124.1" ry="36" fill="#fff" stroke="#111" stroke-width="1.4"/>
+<text x="1445.8828125" y="380.0" text-anchor="middle" font-size="19">จัดการบทเรียน</text>
+<text x="1445.8828125" y="403.0" text-anchor="middle" font-size="19">(เผยแพร่/ซ่อนบทเรียน)</text>
+<ellipse cx="1446.015625" cy="470" rx="124.0" ry="26" fill="#fff" stroke="#111" stroke-width="1.4"/>
+<text x="1446.015625" y="476.5" text-anchor="middle" font-size="19">จัดการ Knowledge Tag</text>
+<ellipse cx="1450" cy="548" rx="120.0" ry="26" fill="#fff" stroke="#111" stroke-width="1.4"/>
+<text x="1450" y="554.5" text-anchor="middle" font-size="19">จัดการคลังข้อสอบ</text>
+<rect x="632.9" y="605.2" width="69.0" height="18" fill="#fff"/>
+<text x="667.4" y="619.2" text-anchor="middle" font-size="15" font-style="italic">«include»</text>
+<rect x="672.3" y="743.3" width="69.0" height="18" fill="#fff"/>
+<text x="706.8" y="757.3" text-anchor="middle" font-size="15" font-style="italic">«include»</text>
+<rect x="581.0" y="745.3" width="69.0" height="18" fill="#fff"/>
+<text x="615.5" y="759.3" text-anchor="middle" font-size="15" font-style="italic">«include»</text>
+<rect x="643.2" y="831.3" width="69.0" height="18" fill="#fff"/>
+<text x="677.7" y="845.3" text-anchor="middle" font-size="15" font-style="italic">«include»</text>
+<rect x="633.0" y="880.8" width="69.0" height="18" fill="#fff"/>
+<text x="667.5" y="894.8" text-anchor="middle" font-size="15" font-style="italic">«include»</text>
+<rect x="644.2" y="928.6" width="69.0" height="18" fill="#fff"/>
+<text x="678.7" y="942.6" text-anchor="middle" font-size="15" font-style="italic">«include»</text>
+<rect x="637.8" y="789.0" width="69.0" height="18" fill="#fff"/>
+<text x="672.3" y="803.0" text-anchor="middle" font-size="15" font-style="italic">«include»</text>
+<text x="939.5" y="953.5" text-anchor="middle" font-size="15" font-style="italic">«include»</text>
+<rect x="621.6" y="697.8" width="65.9" height="18" fill="#fff"/>
+<text x="654.6" y="711.8" text-anchor="middle" font-size="15" font-style="italic">«extend»</text>
+<rect x="623.3" y="402.0" width="65.9" height="18" fill="#fff"/>
+<text x="656.3" y="416.0" text-anchor="middle" font-size="15" font-style="italic">«extend»</text>
+<text x="937.9" y="1227.0" text-anchor="middle" font-size="15" font-style="italic">«extend»</text>
+<text x="1486.7" y="256.0" text-anchor="middle" font-size="15" font-style="italic">«extend»</text>
+<g stroke="#111" stroke-width="1.8" fill="none"><circle cx="110" cy="82" r="14"/><line x1="110" y1="96" x2="110" y2="136"/><line x1="86" y1="110" x2="134" y2="110"/><line x1="110" y1="136" x2="90" y2="168"/><line x1="110" y1="136" x2="130" y2="168"/></g><text x="110" y="194" text-anchor="middle" font-size="20" font-weight="600">ผู้เยี่ยมชม</text>
+<g stroke="#111" stroke-width="1.8" fill="none"><circle cx="110" cy="962" r="14"/><line x1="110" y1="976" x2="110" y2="1016"/><line x1="86" y1="990" x2="134" y2="990"/><line x1="110" y1="1016" x2="90" y2="1048"/><line x1="110" y1="1016" x2="130" y2="1048"/></g><text x="110" y="1074" text-anchor="middle" font-size="20" font-weight="600">ผู้เรียน</text>
+<g stroke="#111" stroke-width="1.8" fill="none"><circle cx="1755" cy="382" r="14"/><line x1="1755" y1="396" x2="1755" y2="436"/><line x1="1731" y1="410" x2="1779" y2="410"/><line x1="1755" y1="436" x2="1735" y2="468"/><line x1="1755" y1="436" x2="1775" y2="468"/></g><text x="1755" y="494" text-anchor="middle" font-size="20" font-weight="600">ผู้ดูแลระบบ</text>
+<g stroke="#111" stroke-width="1.8" fill="none"><circle cx="1755" cy="772" r="14"/><line x1="1755" y1="786" x2="1755" y2="826"/><line x1="1731" y1="800" x2="1779" y2="800"/><line x1="1755" y1="826" x2="1735" y2="858"/><line x1="1755" y1="826" x2="1775" y2="858"/></g><text x="1755" y="884" text-anchor="middle" font-size="20" font-weight="600">ระบบปัญญาประดิษฐ์</text><text x="1755" y="907" text-anchor="middle" font-size="20" font-weight="600">(Gemini API)</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo1ODBiNGMzZC1hZWNhLTQzZTktYjY3Zi02ZWViYzk1ZDY1ZDMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaGtavOiKBIE/G51QgKGFHpYAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmMzVmOTRmYi00OTZmLTQzMTctODVmZi02NjU3MTkyZDI5ZTZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoO8TJG4pBW9g2/T+kIK7tiwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggSQvHa0zj5HsWC1FeEcFNzw0LJASLz121zSfZqE9Q3cOkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaJv/JZ60Nm2JiylvkMke9yMAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIFeaIYm2PV5ZDb8VnLmoCP82gJopG8gH8zOsaDathV2uZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTe4Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjU4MGI0YzNkLWFlY2EtNDNlOS1iNjdmLTZlZWJjOTVkNjVkMy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjAxYjI5ZjdmLTVkOWMtNDQ3ZS04NjllLWU3MTU2NDdmMTcwYnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBJC8drTOPkexYLUV4RwU3PDQskBIvPXbXNJ9moT1Ddw6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggN9trVOsgywMvKxp6kWWBnKSj+eSml45HGzeKv7XGASaiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggRsOB52K/j6hezojdqfVfS1x3r/mqcQo6M1kSCCzuNxd0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQNwLI/2g7P3Mg14ExzWNGLgy10x08YKGmcqYCJ1YNC0rWl/7uBP7Jw2BLJdHzRBM2aixwxMCYb81W70R0JF0QxM=</c2pa:manifest></metadata></svg>

@@ -35,10 +35,13 @@
         </div>
       </div>
 
-      <label class="ax-check">
-        <input type="checkbox" [(ngModel)]="rememberMe" name="rememberMe">
-        <span>จดจำการเข้าสู่ระบบ</span>
-      </label>
+      <div class="ax-row">
+        <label class="ax-check">
+          <input type="checkbox" [(ngModel)]="rememberMe" name="rememberMe">
+          <span>จดจำการเข้าสู่ระบบ</span>
+        </label>
+        <a class="ax-forgot" (click)="forgotPassword.emit()">ลืมรหัสผ่าน?</a>
+      </div>
 
       <button type="submit" [disabled]="loading" class="ax-submit">
         <ng-container *ngIf="!loading">เข้าสู่ระบบ <i class="fa-solid fa-arrow-right"></i></ng-container>

@@ -24,8 +24,15 @@
     <app-login
       *ngIf="authMode === 'login'"
       (close)="closeAuth()"
-      (switchToRegister)="authMode = 'register'">
+      (switchToRegister)="authMode = 'register'"
+      (forgotPassword)="authMode = 'forgot'">
     </app-login>
+
+    <app-forgot-password
+      *ngIf="authMode === 'forgot'"
+      (close)="closeAuth()"
+      (backToLogin)="authMode = 'login'">
+    </app-forgot-password>
 
     <app-register
       *ngIf="authMode === 'register'"

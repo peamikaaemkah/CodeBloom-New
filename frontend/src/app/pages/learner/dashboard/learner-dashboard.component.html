@@ -9,11 +9,7 @@
   <!-- ═══ Hero: next step ═══ -->
   <section class="cb-card dash-hero v5-up">
     <div class="hero-text">
-      <div class="d-flex flex-wrap gap-2 mb-2">
-        <span class="v5-eyebrow">{{ nextStep().key === 'PRETEST' ? 'ขั้นตอนแรก' : (nextStep().key === 'DONE' || nextStep().key === 'FINAL' ? 'เรียนครบทุกบทแล้ว' : 'ขั้นตอนถัดไป') }}</span>
-        <span *ngIf="isLastLesson()" class="v5-eyebrow y"><i class="fa-solid fa-flag-checkered"></i> บทเรียนสุดท้าย</span>
-        <span *ngIf="nextStep().key !== 'PRETEST' && nextStep().key !== 'DONE' && nextStep().key !== 'FINAL'" class="v5-eyebrow y"><i class="fa-solid fa-bolt"></i> แนะนำโดยระบบ Adaptive</span>
-      </div>
+    
 
       <ng-container [ngSwitch]="nextStep().key">
         <ng-container *ngSwitchCase="'PRETEST'">
@@ -30,7 +26,7 @@
         </ng-container>
         <ng-container *ngSwitchDefault>
           <h1 class="hero-title">
-            {{ nextStep().key === 'POSTTEST' ? 'แบบทดสอบท้ายบท (Quiz) ' : (nextStep().key === 'EXERCISE' ? 'แบบฝึกหัด' : 'อ่านเนื้อหา') }}บทที่ {{ currentLesson()?.order_index }} — {{ currentLesson()?.title | chapterTitle }}
+            {{ nextStep().key === 'POSTTEST' ? 'แบบทดสอบท้ายบท (Quiz) ' : (nextStep().key === 'EXERCISE' ? 'แบบฝึกหัด ' : 'อ่านเนื้อหา ') }}บทที่ {{ currentLesson()?.order_index }} — {{ currentLesson()?.title | chapterTitle }}
           </h1>
           <p class="hero-sub">
             <span *ngIf="data().scores?.pretest">ผล Pre-test {{ data().scores.pretest.score_percentage }}% · </span>{{ pathNote() }}
@@ -102,7 +98,7 @@
           </span>
           <div class="mid">
             <h4>บทที่ {{ lesson.order_index }} {{ lesson.title | chapterTitle }}</h4>
-            <p>{{ dotJoin(lesson.subtitle || lesson.description) }}</p>
+            <p [title]="dotJoin(lesson.subtitle || lesson.description)">{{ dotJoin(lesson.subtitle || lesson.description) }}</p>
             <ng-container *ngIf="lesson.id === currentLesson()?.id && nextStep().key !== 'PRETEST'">
               <div class="pg"><span>ความคืบหน้า <b>{{ lesson.progress_percent || 0 }}%</b></span><span class="faint">{{ stepNote() }}</span></div>
               <div class="v5-bar thin"><i [style.width.%]="lesson.progress_percent || 0"></i></div>
@@ -140,7 +136,7 @@
       <div *ngIf="knowledgeLesson()" class="klesson">
         <div class="min-w-0">
           <div class="fw-bold text-dark small text-truncate">บทที่ {{ knowledgeLesson().order_index }} {{ knowledgeLesson().title | chapterTitle }}</div>
-          <div class="v5-cap">{{ knowledgeLesson().subtitle }}</div>
+          <div class="v5-cap text-truncate" [title]="knowledgeLesson().subtitle">{{ knowledgeLesson().subtitle }}</div>
         </div>
         <span class="pretest-pill" [ngClass]="knowledgeLessonAvg() === null ? 'pill-gray' : (knowledgeLessonAvg()! >= 50 ? 'pill-green' : 'pill-amber')">
           {{ knowledgeLessonAvg() === null ? 'ยังไม่มีข้อมูล' : knowledgeLessonAvg() + '%' }}
@@ -151,7 +147,7 @@
         <div *ngIf="!knowledgeForLesson().length" class="text-muted small text-center py-3">ยังไม่มีข้อมูล</div>
         <div *ngFor="let k of knowledgeForLesson()" class="ktag">
           <div class="d-flex justify-content-between gap-2 small mb-1">
-            <span class="text-dark fw-semibold">{{ k.tag_name }}</span>
+            <span class="text-dark fw-semibold text-truncate" [title]="k.tag_name">{{ k.tag_name }}</span>
             <span class="text-muted text-nowrap">{{ k.knowledge_level === null ? 'ยังไม่มีข้อมูล' : k.knowledge_level + '%' }}</span>
           </div>
           <div class="v5-bar thin" [ngClass]="levelClass(k.knowledge_level)"><i [style.width.%]="k.knowledge_level || 0"></i></div>

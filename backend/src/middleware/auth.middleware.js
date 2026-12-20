@@ -53,6 +53,14 @@ async function authenticateToken(req, res, next) {
     if (!user) {
       return res.status(401).json({ success: false, error: "Unauthorized: User account invalid or inactive" });
     }
+    if (user.deletedAt || !user.isActive) {
+      return res.status(401).json({
+        success: false,
+        code: "ACCOUNT_DISABLED",
+        error: "Unauthorized: Account disabled",
+        message: "บัญชีนี้ถูกระงับหรือถูกลบ กรุณาติดต่อผู้ดูแลระบบ",
+      });
+    }
 
     req.user = {
       id: user.userId,

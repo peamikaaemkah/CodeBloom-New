@@ -1,3 +1,12 @@
 .path-step-card {
   border-left: 4px solid #2563eb !important;
 }
+
+/* Sub-topics under the "อ่านเนื้อหา" step */
+.lp-subs { display: flex; flex-direction: column; gap: 6px; margin: -4px 0 8px 50px; }
+.lp-sub { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: #fff; font-size: 14px; color: var(--ink-8); text-decoration: none; transition: border-color .15s, background .15s; }
+.lp-sub:hover { border-color: var(--blue-3); background: var(--blue-f); color: var(--ink-8); }
+.lp-sub.off { pointer-events: none; opacity: .7; }
+.lp-sub-n { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--line-2); color: var(--t2); font-size: 11.5px; font-weight: 700; flex-shrink: 0; }
+.lp-sub.read .lp-sub-n { background: var(--ok-5); color: #fff; }
+@media (max-width: 575.98px) { .lp-subs { margin-left: 0; } }

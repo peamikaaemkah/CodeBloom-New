@@ -2,28 +2,42 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../../../core/services/api.service';
+import { QuestionEditorComponent } from '../shared/question-editor.component';
+import { PagerComponent } from '../shared/pager.component';
+import { ConfirmDialogComponent } from '../shared/confirm-dialog.component';
 
 @Component({
   selector: 'app-admin-questions',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, QuestionEditorComponent, ConfirmDialogComponent, PagerComponent],
   templateUrl: './admin-questions.component.html',
   styleUrl: './admin-questions.component.css',
 })
 export class AdminQuestionsComponent implements OnInit {
   private api = inject(ApiService);
   questions = signal<any[]>([]);
+
+  page = signal(1);
+  readonly pageSize = 5;
+  paged(list: any[]): any[] {
+    const pages = Math.max(1, Math.ceil(list.length / this.pageSize));
+    const p = Math.min(this.page(), pages);
+    return list.slice((p - 1) * this.pageSize, p * this.pageSize);
+  }
   lessons = signal<any[]>([]);
   tags = signal<any[]>([]);
   message = signal('');
+  loaded = signal(false);
+  showForm = signal(false);
+  editing = signal<any>(null);
+  confirmDelete = signal<any>(null);
 
   search = '';
   filterLessonId: number | undefined = undefined;
   filterDifficulty = '';
+  filterType = '';
 
-  showForm = false;
-  editingId: number | null = null;
-  form: any = {};
+  readonly typeLabels: Record<string, string> = { MULTIPLE_CHOICE: 'ปรนัย', MATCHING: 'จับคู่', FILL_IN_BLANK: 'เติมคำ' };
 
   ngOnInit(): void {
     this.api.getAdminLessons().subscribe((res) => this.lessons.set(res.lessons || []));
@@ -37,73 +51,53 @@ export class AdminQuestionsComponent implements OnInit {
         search: this.search || undefined,
         lessonId: this.filterLessonId,
         difficulty: this.filterDifficulty || undefined,
+        type: this.filterType || undefined,
       })
-      .subscribe((res) => this.questions.set(res.questions || []));
+      .subscribe({
+        next: (res) => {
+          this.questions.set(res.questions || []);
+          this.page.set(1);
+          this.loaded.set(true);
+        },
+        error: () => this.loaded.set(true),
+      });
   }
 
   openNewForm(): void {
-    this.editingId = null;
-    this.form = {
-      lesson_id: this.lessons()[0]?.id || 1,
-      tagId: this.tags()[0]?.id || 1,
-      difficulty: 'MEDIUM',
-      quiz_scope: 'ALL',
-      question_text: '',
-      code_snippet: '',
-      explanation: '',
-      options: [
-        { option_key: 'A', option_text: '', is_correct: true },
-        { option_key: 'B', option_text: '', is_correct: false },
-        { option_key: 'C', option_text: '', is_correct: false },
-        { option_key: 'D', option_text: '', is_correct: false },
-      ],
-    };
-    this.showForm = true;
+    this.editing.set(null);
+    this.showForm.set(true);
+    window.scrollTo({ top: 0 });
   }
 
   editQuestion(q: any): void {
-    this.editingId = q.id;
-    this.form = {
-      lesson_id: q.lesson_id,
-      tagId: q.tag_relations?.[0]?.knowledge_tag_id || this.tags()[0]?.id,
-      difficulty: q.difficulty,
-      quiz_scope: q.quiz_scope,
-      question_text: q.question_text,
-      code_snippet: q.code_snippet || '',
-      explanation: q.explanation,
-      options: q.options.map((o: any) => ({ ...o })),
-    };
-    this.showForm = true;
+    this.editing.set(q);
+    this.showForm.set(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  setCorrect(key: string): void {
-    this.form.options.forEach((o: any) => (o.is_correct = o.option_key === key));
+  onSaved(): void {
+    this.showForm.set(false);
+    this.message.set('บันทึกข้อสอบเรียบร้อยแล้ว');
+    this.loadQuestions();
   }
 
-  saveQuestion(): void {
-    const payload = {
-      ...this.form,
-      tagIds: this.form.tagId ? [this.form.tagId] : [],
-    };
-    const obs$ = this.editingId
-      ? this.api.updateAdminQuestion(this.editingId, payload)
-      : this.api.createAdminQuestion(payload);
-
-    obs$.subscribe({
-      next: () => {
-        this.showForm = false;
-        this.message.set('บันทึกคำถามเรียบร้อยแล้ว');
-        this.loadQuestions();
-      },
-      error: (err) => this.message.set(err.error?.error || 'บันทึกไม่สำเร็จ'),
-    });
+  answerSummary(q: any): string {
+    if (q.question_type === 'MATCHING') return `${q.pairs?.length || 0} คู่`;
+    if (q.question_type === 'FILL_IN_BLANK') return (q.accepted_answers || []).join(' / ');
+    if (!q.correct_option) return '';
+    const opt = (q.options || []).find((o: any) => o.option_key === q.correct_option);
+    return `เฉลย ${q.correct_option}` + (opt?.option_text ? ` (${opt.option_text})` : '');
   }
 
-  deleteQuestion(id: number): void {
-    if (!confirm('ยืนยันลบคำถามนี้?')) return;
-    this.api.deleteAdminQuestion(id).subscribe({
+  hasHistory(q: any): boolean {
+    return (q.usage?.submissions || 0) > 0 || (q.usage?.rounds || 0) > 0;
+  }
+
+  deleteQuestion(q: any): void {
+    this.confirmDelete.set(null);
+    this.api.deleteAdminQuestion(q.id).subscribe({
       next: (res) => {
-        this.message.set(res.message);
+        this.message.set(res.message || 'ลบข้อสอบเรียบร้อยแล้ว');
         this.loadQuestions();
       },
       error: (err) => this.message.set(err.error?.error || 'ลบไม่สำเร็จ'),

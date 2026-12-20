@@ -1,2 +1,3 @@
-/* Shared styles in global src/theme-v5.css (Design v5) */
-.icon-sky { background-color: #DBEAFE; color: #1D4ED8; }
+/* Admin overview — shared admin styles (ad-*) live in src/theme-v5.css */
+.ad-cols { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 20px; align-items: start; }
+@media (max-width: 1199.98px) { .ad-cols { grid-template-columns: minmax(0, 1fr); } }

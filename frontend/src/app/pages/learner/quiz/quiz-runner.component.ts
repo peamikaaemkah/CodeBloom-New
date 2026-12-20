@@ -1,12 +1,14 @@
 import { Component, OnInit, OnDestroy, inject, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterModule } from '@angular/router';
+import { Observable, of } from 'rxjs';
 import { ApiService } from '../../../core/services/api.service';
+import { AnswerInputComponent } from '../../../shared/answer-input/answer-input.component';
 
 @Component({
   selector: 'app-quiz-runner',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, AnswerInputComponent],
   templateUrl: './quiz-runner.component.html',
   styleUrl: './quiz-runner.component.css',
 })
@@ -51,7 +53,7 @@ export class QuizRunnerComponent implements OnInit, OnDestroy {
   private timerHandle: any = null;
 
   currentQuestion = computed(() => this.questions()[this.currentIndex()] || null);
-  answeredCount = computed(() => this.questions().filter((q) => !!q.selected_option).length);
+  answeredCount = computed(() => this.questions().filter((q) => this.isAnswered(q)).length);
 
   formattedTime = computed(() => this.formatDuration(this.elapsedSeconds()));
 
@@ -138,7 +140,7 @@ export class QuizRunnerComponent implements OnInit, OnDestroy {
     obs$.subscribe({
       next: (res) => {
         this.sessionId.set(res.session_id || res.sessionId);
-        this.questions.set(res.questions || []);
+        this.questions.set((res.questions || []).map((q: any) => ({ ...q, answer: q.submitted_answer || null, complete: !!q.submitted_answer })));
         this.currentIndex.set(0);
         this.stage.set('ACTIVE');
         this.loading.set(false);
@@ -170,13 +172,56 @@ export class QuizRunnerComponent implements OnInit, OnDestroy {
     }
   }
 
+  /** Multiple choice: an option picked. Matching: every pair matched. Fill in: text typed. */
+  isAnswered(q: any): boolean {
+    if (!q) return false;
+    if (q.question_type === 'MATCHING' || q.question_type === 'FILL_IN_BLANK') return !!q.complete;
+    return !!q.selected_option;
+  }
+
+  /** Answer change from a matching / fill-in question */
+  onTypedAnswer(ev: { answer: any; complete: boolean }): void {
+    const q = this.currentQuestion();
+    if (!q || (this.quizMode === 'EXERCISE' && q.submitted)) return;
+    const updated = [...this.questions()];
+    updated[this.currentIndex()] = { ...q, answer: ev.answer, complete: ev.complete, dirty: true };
+    this.questions.set(updated);
+    // Tests save as they go; matching saves once every pair is matched, fill-in when the box loses focus
+    if (this.quizMode !== 'EXERCISE' && q.question_type === 'MATCHING' && ev.complete) this.saveTypedAnswer();
+  }
+
+  /** Save the current matching / fill-in answer of a test round (not Exercise: that is checked on demand) */
+  saveTypedAnswer(): void {
+    this.pendingSave().subscribe({ error: (err) => this.error.set(err.error?.error || 'บันทึกคำตอบไม่สำเร็จ') });
+  }
+
+  /** The save request for the current unsaved matching / fill-in answer, or an empty one */
+  private pendingSave(): Observable<any> {
+    const q = this.currentQuestion();
+    const sid = this.sessionId();
+    if (!q || !sid || this.quizMode === 'EXERCISE' || !q.complete || !q.dirty) return of(null);
+    const updated = [...this.questions()];
+    updated[this.currentIndex()] = { ...q, dirty: false };
+    this.questions.set(updated);
+    return this.api.submitSessionAnswer(sid, q.question_id || q.id, q.answer);
+  }
+
+  /** Text under an Exercise answer after it is checked */
+  feedbackText(q: any): string {
+    if (q.is_correct) return 'ถูกต้อง! บันทึกและปรับค่าความรู้สะสมรายหัวข้อแล้ว';
+    if (q.question_type === 'MATCHING') return `จับคู่ถูก ${q.correct_pairs ?? 0} จาก ${q.total_pairs ?? 0} คู่ (ได้คะแนนตามสัดส่วนคู่ที่ถูก)`;
+    if (q.question_type === 'FILL_IN_BLANK') return 'ไม่ถูกต้อง (ดูคำตอบที่ยอมรับด้านบน)';
+    return 'ไม่ถูกต้อง (เฉลย: ' + q.correct_option + ')';
+  }
+
   submitExerciseAnswer(): void {
     const q = this.currentQuestion();
     const sid = this.sessionId();
-    if (!q || !sid || !q.selected_option || q.submitted) return;
+    if (!q || !sid || !this.isAnswered(q) || q.submitted) return;
+    const payload = q.question_type === 'MATCHING' || q.question_type === 'FILL_IN_BLANK' ? q.answer : q.selected_option;
 
     this.submitting.set(true);
-    this.api.submitSessionAnswer(sid, q.question_id || q.id, q.selected_option).subscribe({
+    this.api.submitSessionAnswer(sid, q.question_id || q.id, payload).subscribe({
       next: (res) => {
         const updated = [...this.questions()];
         updated[this.currentIndex()] = {
@@ -184,6 +229,10 @@ export class QuizRunnerComponent implements OnInit, OnDestroy {
           submitted: true,
           is_correct: res.is_correct,
           correct_option: res.correct_option,
+          correct_matches: res.correct_matches,
+          correct_answers: res.correct_answers,
+          correct_pairs: res.correct_pairs,
+          total_pairs: res.total_pairs,
           explanation: res.explanation,
         };
         this.questions.set(updated);
@@ -208,6 +257,14 @@ export class QuizRunnerComponent implements OnInit, OnDestroy {
     }
 
     this.submitting.set(true);
+    // save a fill-in answer that is still in the box before submitting the round
+    this.pendingSave().subscribe({
+      next: () => this.completeRound(sid),
+      error: () => this.completeRound(sid),
+    });
+  }
+
+  private completeRound(sid: number): void {
     this.api.completeQuizSession(sid).subscribe({
       next: (res) => {
         this.stopTimer();
@@ -245,6 +302,7 @@ export class QuizRunnerComponent implements OnInit, OnDestroy {
   }
 
   prevQuestion(): void {
+    this.saveTypedAnswer();
     if (this.currentIndex() > 0) {
       this.currentIndex.update((i) => i - 1);
       this.aiHint.set('');
@@ -252,6 +310,7 @@ export class QuizRunnerComponent implements OnInit, OnDestroy {
   }
 
   nextQuestion(): void {
+    this.saveTypedAnswer();
     if (this.currentIndex() < this.questions().length - 1) {
       this.currentIndex.update((i) => i + 1);
       this.aiHint.set('');
@@ -259,6 +318,7 @@ export class QuizRunnerComponent implements OnInit, OnDestroy {
   }
 
   goToQuestion(idx: number): void {
+    this.saveTypedAnswer();
     this.currentIndex.set(idx);
     this.aiHint.set('');
   }

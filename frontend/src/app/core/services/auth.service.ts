@@ -98,6 +98,21 @@ export class AuthService {
     return this.http.post<any>(`${this.API_URL}/register`, payload);
   }
 
+  /** Forgot password, step 1: email a reset link (same answer whether or not the email exists). */
+  forgotPassword(email: string): Observable<any> {
+    return this.http.post<any>(`${this.API_URL}/forgot-password`, { email });
+  }
+
+  /** Check that a reset link is still valid before showing the form. */
+  verifyResetToken(token: string): Observable<any> {
+    return this.http.get<any>(`${this.API_URL}/reset-password/verify`, { params: { token } });
+  }
+
+  /** Forgot password, step 2: set the new password with the token from the email. */
+  resetPassword(token: string, password: string, confirmPassword: string): Observable<any> {
+    return this.http.post<any>(`${this.API_URL}/reset-password`, { token, password, confirmPassword });
+  }
+
   private saveSession(token: string, user: AuthUser, rememberMe: boolean): void {
     localStorage.removeItem('token');
     localStorage.removeItem('user');

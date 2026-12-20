@@ -1,0 +1,255 @@
+<div class="ad-card">
+  <div class="ad-card-head">
+    <div>
+      <h2>จัดการผู้เรียน</h2>
+      <p>เพิ่ม แก้ไข ระงับ ตั้งรหัสผ่านใหม่ ลบ และดูผลการเรียนรายคน (สงวนสิทธิ์การแก้ไขคะแนนสอบเพื่อความถูกต้องของข้อมูลวิจัย)</p>
+    </div>
+    <button *ngIf="!compact" (click)="openAdd()" class="btn btn-primary ad-add"><i class="fa-solid fa-user-plus me-2"></i>เพิ่มผู้เรียน</button>
+  </div>
+
+  <div *ngIf="message()" class="alert alert-info border-0 rounded-3 py-2 px-3 small mb-3 d-flex justify-content-between align-items-center">
+    <span>{{ message() }}</span>
+    <button type="button" class="btn-close btn-sm" (click)="message.set('')" aria-label="ปิด"></button>
+  </div>
+
+  <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+    <div class="ad-seg" role="tablist">
+      <button *ngFor="let t of statusTabs" type="button" [class.on]="status === t.id" (click)="setStatus(t.id)">
+        {{ t.label }} <span class="c">{{ counts()[t.count] ?? 0 }}</span>
+      </button>
+    </div>
+    <div class="ms-auto d-flex gap-2">
+      <input type="search" [(ngModel)]="search" (keyup.enter)="page.set(1); load()" (search)="page.set(1); load()"
+             class="form-control form-control-sm ad-search" placeholder="ค้นหาชื่อ ชื่อผู้ใช้ หรืออีเมล">
+      <button (click)="page.set(1); load()" class="btn btn-sm ad-search-btn">ค้นหา</button>
+    </div>
+  </div>
+
+  <div *ngIf="listError()" class="alert alert-danger py-2 small">{{ listError() }}</div>
+
+  <div class="table-responsive">
+    <table class="table ad-table align-middle mb-0">
+      <thead>
+        <tr>
+          <th>ผู้เรียน</th>
+          <th>อีเมล</th>
+          <th>Pre-test</th>
+          <th>ความก้าวหน้า</th>
+          <th>สถานะ</th>
+          <th *ngIf="!compact" class="text-end">จัดการ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let u of paged(students())" [class.sm-row-off]="u.status !== 'ACTIVE'">
+          <td>
+            <div class="d-flex align-items-center gap-2">
+              <span class="cb-avatar">{{ initial(u.name) }}</span>
+              <div class="min-w-0">
+                <div class="fw-semibold small text-dark">{{ u.name }}</div>
+                <div class="text-muted" style="font-size:0.75rem;">&#64;{{ u.username }}</div>
+              </div>
+            </div>
+          </td>
+          <td class="small">
+            <span *ngIf="u.has_real_email; else noMail">{{ u.email }}</span>
+            <ng-template #noMail><span class="text-muted">ยังไม่มีอีเมล</span></ng-template>
+          </td>
+          <td>
+            <span class="ad-pill" [ngClass]="u.has_pretest ? 'ok' : 'warn'">
+              {{ u.has_pretest ? 'ทำแล้ว' + (u.pretest_score !== null && u.pretest_score !== undefined ? ' (' + (u.pretest_score | number: '1.2-2') + '%)' : '') : 'ยังไม่ทำ' }}
+            </span>
+          </td>
+          <td class="ad-prog">
+            <div class="d-flex align-items-center gap-2">
+              <div class="ad-bar flex-grow-1"><i [style.width.%]="u.progress_pct"></i></div>
+              <span class="small fw-semibold text-dark">{{ u.progress_pct }}%</span>
+            </div>
+          </td>
+          <td><span class="ad-status" [ngClass]="u.status">{{ statusLabel(u.status) }}</span></td>
+          <td *ngIf="!compact" class="text-end text-nowrap">
+            <button (click)="openDetail(u)" class="ad-btn">ผลเรียน</button>
+            <ng-container *ngIf="u.status !== 'DELETED'; else deletedActions">
+              <button (click)="openEdit(u)" class="ad-btn">แก้ไข</button>
+              <button (click)="toggleActive(u)" class="ad-btn" [ngClass]="u.is_active ? 'warn' : 'ok'">{{ u.is_active ? 'ระงับ' : 'เปิดใช้' }}</button>
+              <button (click)="openDelete(u)" class="ad-btn danger">ลบ</button>
+            </ng-container>
+            <ng-template #deletedActions>
+              <button (click)="restore(u)" class="ad-btn ok">กู้คืน</button>
+            </ng-template>
+          </td>
+        </tr>
+        <tr *ngIf="loading() && students().length === 0" class="ad-loading-row"><td colspan="6"><span class="spinner-border spinner-border-sm me-2"></span>กำลังโหลดข้อมูล...</td></tr>
+        <tr *ngIf="!loading() && students().length === 0">
+          <td colspan="6" class="text-center text-muted small py-4">ไม่พบผู้เรียน</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <app-pager [total]="students().length" [page]="page()" [size]="pageSize" (pageChange)="page.set($event)"></app-pager>
+</div>
+
+<!-- ===== Modals ===== -->
+<div *ngIf="modal()" class="sm-overlay" (click)="close()">
+  <!-- Add / edit -->
+  <div *ngIf="modal() === 'form'" class="sm-dialog" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+    <div class="sm-head">
+      <h5>{{ target() ? 'แก้ไขข้อมูลผู้เรียน' : 'เพิ่มผู้เรียน' }}</h5>
+      <button type="button" class="btn-close" (click)="close()" aria-label="ปิด"></button>
+    </div>
+    <div class="row g-3">
+      <div class="col-6">
+        <label class="form-label small fw-bold">ชื่อ</label>
+        <input [(ngModel)]="f.firstName" class="form-control" maxlength="60">
+      </div>
+      <div class="col-6">
+        <label class="form-label small fw-bold">นามสกุล</label>
+        <input [(ngModel)]="f.lastName" class="form-control" maxlength="60">
+      </div>
+      <div class="col-6">
+        <label class="form-label small fw-bold">ชื่อผู้ใช้ (Username)</label>
+        <input [(ngModel)]="f.username" class="form-control" [readonly]="!!target()" [class.bg-light]="!!target()" autocomplete="off">
+        <div *ngIf="target()" class="form-text">ชื่อผู้ใช้เปลี่ยนไม่ได้</div>
+      </div>
+      <div class="col-6">
+        <label class="form-label small fw-bold">อีเมล</label>
+        <input [(ngModel)]="f.email" type="email" class="form-control" autocomplete="off">
+      </div>
+      <div *ngIf="target()" class="col-12">
+        <label class="form-label small fw-bold d-block">สถานะบัญชี</label>
+        <div class="sm-tabs">
+          <button type="button" class="sm-tab" [class.on]="f.isActive" (click)="f.isActive = true">ใช้งาน</button>
+          <button type="button" class="sm-tab" [class.on]="!f.isActive" (click)="f.isActive = false">ระงับการใช้งาน</button>
+        </div>
+        <div *ngIf="!f.isActive" class="form-text">บัญชีที่ถูกระงับจะเข้าสู่ระบบไม่ได้ ผลการเรียนยังอยู่ครบ</div>
+      </div>
+      <div class="col-12 pt-1">
+        <div class="small fw-bold">{{ target() ? 'ตั้งรหัสผ่านใหม่ (เว้นว่างถ้าไม่เปลี่ยน)' : 'รหัสผ่าน' }}</div>
+      </div>
+      <div class="col-6 mt-1">
+        <input [(ngModel)]="f.password" type="password" class="form-control" placeholder="อย่างน้อย 8 ตัวอักษร" autocomplete="new-password">
+      </div>
+      <div class="col-6 mt-1">
+        <input [(ngModel)]="f.confirm" type="password" class="form-control" placeholder="ยืนยันรหัสผ่าน" autocomplete="new-password">
+      </div>
+    </div>
+    <div *ngIf="formError()" class="alert alert-danger py-2 small mt-3 mb-0">{{ formError() }}</div>
+    <div class="d-flex justify-content-end gap-2 mt-4">
+      <button (click)="close()" class="btn btn-outline-secondary btn-sm">ยกเลิก</button>
+      <button (click)="save()" [disabled]="saving()" class="btn btn-primary btn-sm px-4">
+        <span *ngIf="saving()" class="spinner-border spinner-border-sm me-1"></span>บันทึก
+      </button>
+    </div>
+  </div>
+
+  <!-- Delete -->
+  <div *ngIf="modal() === 'delete'" class="sm-dialog sm-narrow" role="alertdialog" aria-modal="true" (click)="$event.stopPropagation()">
+    <div class="sm-head">
+      <h5 class="text-danger"><i class="fa-regular fa-trash-can me-2"></i>ลบบัญชีผู้เรียน</h5>
+      <button type="button" class="btn-close" (click)="close()" aria-label="ปิด"></button>
+    </div>
+    <div class="sm-who mb-3">
+      <span class="cb-avatar">{{ initial(target()?.name) }}</span>
+      <div>
+        <div class="fw-semibold">{{ target()?.name }}</div>
+        <div class="text-muted small">&#64;{{ target()?.username }} · {{ target()?.attempts }} รอบสอบ</div>
+      </div>
+    </div>
+    <p class="small mb-2">ผู้เรียนจะเข้าสู่ระบบไม่ได้และไม่แสดงในรายชื่อ แต่ผลสอบและคะแนนยังเก็บไว้ในรายงาน และกู้คืนได้จากแท็บ "ถูกลบ"</p>
+    <label class="form-label small">พิมพ์ชื่อผู้ใช้ <b>{{ target()?.username }}</b> เพื่อยืนยัน</label>
+    <input [(ngModel)]="confirmText" class="form-control" autocomplete="off" (keyup.enter)="doDelete()">
+    <div *ngIf="formError()" class="alert alert-danger py-2 small mt-3 mb-0">{{ formError() }}</div>
+    <div class="d-flex justify-content-end gap-2 mt-4">
+      <button (click)="close()" class="btn btn-outline-secondary btn-sm">ยกเลิก</button>
+      <button (click)="doDelete()" [disabled]="!confirmMatches() || saving()" class="btn btn-danger btn-sm px-4">ลบบัญชี</button>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <div *ngIf="modal() === 'detail'" class="sm-dialog rd-dialog" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+    <div class="rd-head">
+      <span class="cb-avatar rd-av">{{ initial(target()?.name) }}</span>
+      <div class="min-w-0">
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <h5 class="mb-0">{{ target()?.name }}</h5>
+          <span class="rd-state" [ngClass]="target()?.status"><i></i>{{ target()?.status === 'ACTIVE' ? 'กำลังใช้งาน' : statusLabel(target()?.status) }}</span>
+        </div>
+        <div class="rd-user">&#64;{{ target()?.username }}</div>
+      </div>
+      <button type="button" class="rd-x" (click)="close()" aria-label="ปิด"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="rd-body">
+      <div *ngIf="detailError()" class="alert alert-danger py-2 small">{{ detailError() }}</div>
+      <div *ngIf="!detail() && !detailError()" class="text-center text-muted small py-5"><span class="spinner-border spinner-border-sm me-2"></span>กำลังโหลด...</div>
+
+      <ng-container *ngIf="detail() as d">
+        <div class="rd-stats">
+          <div class="rd-stat">
+            <div class="k">Pre-test</div>
+            <div class="v">{{ d.pretest ? pct(d.pretest.score) : 'ยังไม่ทำ' }}</div>
+            <div *ngIf="d.pretest" class="rd-chips">
+              <span *ngFor="let c of d.pretest.chapters" [ngClass]="chipClass(c)">บท {{ c.order_index }}: {{ c.total ? (c.correct + '/' + c.total) : '-' }}</span>
+            </div>
+            <div *ngIf="!d.pretest" class="n">ผู้เรียนยังไม่ได้ทำแบบทดสอบก่อนเรียน</div>
+          </div>
+          <div class="rd-stat">
+            <div class="k">Post-test (ท้ายหลักสูตร)</div>
+            <div class="v">{{ d.final_test ? pct(d.final_test.score) : 'ยังไม่ทำ' }}</div>
+            <div *ngIf="d.final_test" class="rd-chips">
+              <span *ngFor="let c of d.final_test.chapters" [ngClass]="chipClass(c)">บท {{ c.order_index }}: {{ c.total ? (c.correct + '/' + c.total) : '-' }}</span>
+            </div>
+            <div *ngIf="!d.final_test" class="n">เปิดสอบเมื่อผ่านครบทุกบทเรียน</div>
+          </div>
+          <div class="rd-stat">
+            <div class="k">พัฒนาการ (Post - Pre)</div>
+            <div class="v" [class.up]="d.gain > 0" [class.down]="d.gain < 0">{{ d.gain === null ? '–' : (d.gain > 0 ? '+' : '') + d.gain + '%' }}</div>
+            <div class="n">ผ่านแล้ว {{ d.student.passed_lessons }} จาก {{ d.lessons.length }} บท</div>
+            <div class="rd-seg"><i *ngFor="let l of d.lessons" [class.on]="l.status === 'PASSED'"></i></div>
+          </div>
+        </div>
+
+        <div class="rd-sec">
+          <h6>ความก้าวหน้ารายบท</h6>
+          <div class="rd-tabs">
+            <ng-container *ngFor="let f of lessonFilters">
+              <button *ngIf="f.id === 'ALL' || lessonCount(d, f.id) > 0" type="button" [class.on]="lessonFilter() === f.id" (click)="lessonFilter.set(f.id)">
+                {{ f.label }} ({{ lessonCount(d, f.id) }})
+              </button>
+            </ng-container>
+          </div>
+        </div>
+
+        <div *ngFor="let l of filteredLessons(d)" class="rd-lesson" [ngClass]="l.status">
+          <div class="rd-lhead">
+            <span class="t">{{ l.title }}</span>
+            <span class="rd-lpill" [ngClass]="l.status">
+              <i *ngIf="l.status === 'LOCKED'" class="fa-solid fa-lock"></i>
+              <i *ngIf="l.status === 'PASSED'" class="fa-solid fa-check"></i>
+              {{ lessonStatus(l.status).label }}
+            </span>
+            <span class="m">
+              Quiz <b>{{ l.quiz_attempts }}</b> ครั้ง
+              <ng-container *ngIf="l.quiz_attempts"> · ดีที่สุด <b>{{ pct(l.quiz_best) }}</b> · ล่าสุด <b>{{ pct(l.quiz_last) }}</b></ng-container>
+              · แบบฝึกหัด <b>{{ l.exercise_rounds }}</b> รอบ
+            </span>
+          </div>
+          <div class="rd-topics">
+            <div *ngFor="let t of l.topics" class="rd-topic" [class.pass]="t.knowledge_level !== null && t.knowledge_level >= 50">
+              <div class="r">
+                <span class="nm" [title]="t.tag_name">{{ t.tag_name }}</span>
+                <span *ngIf="t.knowledge_level === null" class="na">ยังไม่ได้ทำ</span>
+                <span *ngIf="t.knowledge_level !== null" class="pc" [class.ok]="t.knowledge_level >= 50">{{ pct(t.knowledge_level) }}</span>
+              </div>
+              <div *ngIf="t.knowledge_level !== null" class="rd-bar"><i [style.width.%]="t.knowledge_level" [class.ok]="t.knowledge_level >= 50"></i></div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+
+    <div class="rd-foot">
+      <span><i class="fa-solid fa-circle-info me-1"></i>เกณฑ์: คะแนนรายบท ≥ 80% · ความรู้รายหัวข้อ ≥ 50%</span>
+      <button type="button" class="btn btn-sm ad-back" (click)="close()">ปิดหน้าต่าง</button>
+    </div>
+  </div>
+</div>

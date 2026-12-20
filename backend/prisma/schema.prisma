@@ -43,14 +43,33 @@ model User {
   name             String             @map("name") @db.VarChar(100)
   email            String             @unique @map("email") @db.VarChar(100)
   createdAt        DateTime           @default(now()) @map("created_at")
+  isActive         Boolean            @default(true) @map("is_active") // [ใหม่] false = ระงับบัญชี เข้าสู่ระบบไม่ได้
+  deletedAt        DateTime?          @map("deleted_at") // [ใหม่] Soft delete: ซ่อนบัญชีแต่เก็บผลการเรียนไว้
   role             Role               @relation(fields: [roleId], references: [roleId], onDelete: Restrict)
   submissions      Submission[]
   results          Result[]
   userMasteries    UserMastery[]
   learningProgress LearningProgress[]
+  subLessonProgress SubLessonProgress[]
   learningPath     LearningPath? // [ใหม่]
+  passwordResetTokens PasswordResetToken[]
 
   @@map("user")
+}
+
+// Password reset (forgot password). Only a SHA-256 hash of the token is stored;
+// a token is single-use (usedAt) and expires (expiresAt).
+model PasswordResetToken {
+  tokenId   Int       @id @default(autoincrement()) @map("token_id")
+  userId    Int       @map("user_id")
+  tokenHash String    @unique @map("token_hash") @db.VarChar(64)
+  expiresAt DateTime  @map("expires_at")
+  usedAt    DateTime? @map("used_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+  user      User      @relation(fields: [userId], references: [userId], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("password_reset_token")
 }
 
 model Lesson {
@@ -72,8 +91,8 @@ model Lesson {
 model KnowledgeTag {
   tagId         Int            @id @default(autoincrement()) @map("tag_id")
   tagName       String         @unique @map("tag_name") @db.VarChar(100)
+  description   String?        @map("description") // ขอบเขตเนื้อหาของหัวข้อ
   lessonTags    LessonTag[]
-  subLessonTags SubLessonTag[]
   questions     Question[]
   userMasteries UserMastery[]
 
@@ -97,25 +116,26 @@ model SubLesson {
   orderIndex    Int            @default(0) @map("order_index") // [ใหม่] ลำดับหัวข้อในบท
   subLessonName String         @map("sub_lesson_name") @db.VarChar(200)
   contentBody   String?        @map("content_body") // [ใหม่] เนื้อหาในตัว
-  contentUrl    String?        @map("content_url") @db.VarChar(255)
-  contentType   String?        @map("content_type") @db.VarChar(50)
   createdAt     DateTime       @default(now()) @map("created_at")
   updatedAt     DateTime       @default(now()) @updatedAt @map("updated_at")
   lesson        Lesson         @relation(fields: [lessonId], references: [lessonId], onDelete: Cascade)
-  subLessonTags SubLessonTag[]
+  readers       SubLessonProgress[]
 
   @@unique([lessonId, orderIndex]) // [ใหม่]
   @@map("sub_lesson")
 }
 
-model SubLessonTag {
-  subLessonId  Int          @map("sub_lesson_id")
-  tagId        Int          @map("tag_id")
-  subLesson    SubLesson    @relation(fields: [subLessonId], references: [subLessonId], onDelete: Cascade)
-  knowledgeTag KnowledgeTag @relation(fields: [tagId], references: [tagId], onDelete: Cascade)
+// [ใหม่] การอ่านเนื้อหารายหัวข้อย่อย: แบบฝึกหัดของบทเปิดเมื่ออ่านครบทุกหัวข้อย่อย
+model SubLessonProgress {
+  userId      Int       @map("user_id")
+  subLessonId Int       @map("sub_lesson_id")
+  isRead      Boolean   @default(false) @map("is_read")
+  readAt      DateTime? @map("read_at")
+  user        User      @relation(fields: [userId], references: [userId], onDelete: Cascade)
+  subLesson   SubLesson @relation(fields: [subLessonId], references: [subLessonId], onDelete: Cascade)
 
-  @@id([subLessonId, tagId])
-  @@map("sub_lesson_tag")
+  @@id([userId, subLessonId])
+  @@map("sub_lesson_progress")
 }
 
 model DifficultyLevel {
@@ -142,7 +162,6 @@ model Quiz {
   totalQuestion Int        @default(10) @map("total_question") // [ใหม่] จำนวนข้อที่สุ่มต่อรอบ
   quizType      QuizType?  @relation(fields: [typeId], references: [typeId], onDelete: SetNull)
   lesson        Lesson?    @relation(fields: [lessonId], references: [lessonId], onDelete: SetNull)
-  questions     Question[]
   results       Result[]
 
   @@map("quiz")
@@ -150,7 +169,6 @@ model Quiz {
 
 model Question {
   questionId      Int              @id @default(autoincrement()) @map("question_id")
-  quizId          Int?             @map("quiz_id")
   tagId           Int?             @map("tag_id")
   levelId         Int?             @map("level_id")
   questionText    String           @map("question_text")
@@ -160,7 +178,6 @@ model Question {
   explanation     String?          @map("explanation") // [ใหม่] คำอธิบายเฉลย
   createdAt       DateTime         @default(now()) @map("created_at") // [ใหม่]
   updatedAt       DateTime         @default(now()) @updatedAt @map("updated_at") // [ใหม่]
-  quiz            Quiz?            @relation(fields: [quizId], references: [quizId], onDelete: SetNull)
   knowledgeTag    KnowledgeTag?    @relation(fields: [tagId], references: [tagId], onDelete: SetNull)
   level           DifficultyLevel? @relation(fields: [levelId], references: [levelId], onDelete: SetNull)
   submissions     Submission[]
@@ -231,8 +248,8 @@ model UserMastery {
   userId       Int          @map("user_id")
   tagId        Int          @map("tag_id")
   masteryScore Float        @default(0) @map("mastery_score")
-  correctCount Int          @default(0) @map("correct_count")
-  wrongCount   Int          @default(0) @map("wrong_count")
+  correctCount Float        @default(0) @map("correct_count") // [ปรับ] Float: ข้อสอบจับคู่ได้คะแนนบางส่วน
+  wrongCount   Float        @default(0) @map("wrong_count")
   lastUpdated  DateTime     @default(now()) @updatedAt @map("last_updated")
   user         User         @relation(fields: [userId], references: [userId], onDelete: Cascade)
   knowledgeTag KnowledgeTag @relation(fields: [tagId], references: [tagId], onDelete: Cascade)

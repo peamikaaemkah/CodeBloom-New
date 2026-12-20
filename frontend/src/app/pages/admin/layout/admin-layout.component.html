@@ -2,32 +2,43 @@
   <!-- Glass navbar (Design v5, admin) -->
   <header class="v5-nav">
     <div class="v5-nav-in">
-      <a routerLink="/admin/dashboard" class="v5-logo">
+      <a routerLink="/admin/dashboard" class="v5-logo ad-logo">
         <span class="mark"><i class="fa-solid fa-cube"></i></span>
         <span class="word">OOP<b>Adaptive</b></span>
         <span class="v5-pill-admin">Admin</span>
       </a>
 
       <nav class="v5-menu">
-        <a routerLink="/admin/dashboard" routerLinkActive="active"><i class="fa-solid fa-chart-pie"></i>ภาพรวม</a>
-        <a routerLink="/admin/lessons" routerLinkActive="active"><i class="fa-solid fa-book-open"></i>บทเรียน</a>
-        <a routerLink="/admin/tags" routerLinkActive="active"><i class="fa-solid fa-tags"></i>Knowledge Tags</a>
-        <a routerLink="/admin/questions" routerLinkActive="active"><i class="fa-solid fa-list-check"></i>คลังข้อสอบ</a>
+        <a routerLink="/admin/dashboard" routerLinkActive="active"><svg class="ad-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>ภาพรวม</a>
+        <a routerLink="/admin/students" routerLinkActive="active"><svg class="ad-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>จัดการผู้เรียน</a>
+        <a routerLink="/admin/lessons" routerLinkActive="active"><svg class="ad-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>บทเรียน</a>
+        <a routerLink="/admin/tags" routerLinkActive="active"><svg class="ad-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>Knowledge Tags</a>
+        <a routerLink="/admin/questions" routerLinkActive="active"><svg class="ad-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>คลังข้อสอบ</a>
       </nav>
 
-      <div class="d-flex align-items-center gap-2">
-        <span class="v5-user" style="cursor:default;">
-          <span class="cb-avatar">{{ (auth.currentUser()?.fullName || auth.currentUser()?.name || auth.currentUser()?.username || 'A').charAt(0).toUpperCase() }}</span>
-          <span class="d-none d-sm-inline">{{ auth.currentUser()?.fullName || auth.currentUser()?.name || auth.currentUser()?.username }}</span>
-        </span>
-        <button (click)="auth.logout()" class="btn btn-outline-danger btn-sm px-3" title="ออกจากระบบ">
-          <i class="fa-solid fa-right-from-bracket me-1"></i><span class="d-none d-md-inline">ออกจากระบบ</span>
+      <!-- User dropdown (same pattern as the learner menu) -->
+      <div class="position-relative ad-usermenu">
+        <button (click)="dropdownOpen.set(!dropdownOpen())" class="v5-user" type="button" [attr.aria-expanded]="dropdownOpen()">
+          <span class="cb-avatar">{{ initial() }}</span>
+          <span class="d-none d-sm-inline">{{ displayName() }}</span>
+          <i class="fa-solid fa-chevron-down"></i>
         </button>
+
+        <ul *ngIf="dropdownOpen()"
+            class="dropdown-menu dropdown-menu-end show p-2 mt-2"
+            style="min-width: 200px; right: 0; left: auto; position: absolute;">
+          <li>
+            <button (click)="auth.logout()" class="dropdown-item py-2 text-danger">
+              <i class="fa-solid fa-right-from-bracket me-2"></i>ออกจากระบบ
+            </button>
+          </li>
+        </ul>
       </div>
     </div>
 
     <div class="v5-menu-mobile">
       <a routerLink="/admin/dashboard" routerLinkActive="active">ภาพรวม</a>
+      <a routerLink="/admin/students" routerLinkActive="active">จัดการผู้เรียน</a>
       <a routerLink="/admin/lessons" routerLinkActive="active">บทเรียน</a>
       <a routerLink="/admin/tags" routerLinkActive="active">Knowledge Tags</a>
       <a routerLink="/admin/questions" routerLinkActive="active">คลังข้อสอบ</a>

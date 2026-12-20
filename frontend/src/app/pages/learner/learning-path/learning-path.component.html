@@ -1,5 +1,5 @@
 <div>
-  <div class="v5-ph mx-auto" style="max-width: 880px;">
+  <div class="v5-ph">
     <h1>เส้นทางการเรียนรู้</h1>
     <p>ติดตามความก้าวหน้าและเรียนตามลำดับ: ก่อนเรียน → อ่านเนื้อหา → แบบฝึกหัด → หลังเรียน</p>
   </div>
@@ -8,7 +8,7 @@
     <div class="spinner-border"></div>
   </div>
 
-  <div *ngIf="!loading() && !learningPath()" class="cb-card p-5 text-center mx-auto" style="max-width:620px;">
+  <div *ngIf="!loading() && !learningPath()" class="cb-card p-5 text-center">
     <div class="kpi-icon-circle icon-purple mx-auto mb-3" style="width:56px;height:56px;">
       <i class="fa-solid fa-route fs-4"></i>
     </div>
@@ -19,7 +19,7 @@
     </a>
   </div>
 
-  <div *ngIf="!loading() && learningPath()" class="mx-auto" style="max-width: 880px;">
+  <div *ngIf="!loading() && learningPath()">
     <!-- Overall Progress Bar Card -->
     <div class="cb-card p-4 mb-4">
       <div class="d-flex justify-content-between align-items-center gap-3">
@@ -75,31 +75,32 @@
 
         <!-- Vertical Stepper Nodes inside Chapter -->
         <div class="p-4 lp-timeline">
-          <!-- Step 1: Sub-lessons -->
-          <div *ngFor="let sub of item.sub_lessons" class="lp-node" [class.done]="sub.completed">
+          <!-- Step 1: read the content of every sub-topic, in order -->
+          <div class="lp-node" [class.done]="(item.reading_done && item.status !== 'LOCKED')">
             <div class="d-flex align-items-center gap-3">
               <div class="lp-node-circle"
-                   [class.done]="sub.completed"
-                   [class.current]="!sub.completed && item.status !== 'LOCKED'"
+                   [class.done]="(item.reading_done && item.status !== 'LOCKED')"
+                   [class.current]="!(item.reading_done && item.status !== 'LOCKED') && item.status !== 'LOCKED'"
                    [class.locked]="item.status === 'LOCKED'">
-                <i *ngIf="sub.completed" class="fa-solid fa-check"></i>
-                <i *ngIf="!sub.completed && item.status !== 'LOCKED'" class="fa-solid fa-book-open"></i>
+                <i *ngIf="(item.reading_done && item.status !== 'LOCKED')" class="fa-solid fa-check"></i>
+                <i *ngIf="!(item.reading_done && item.status !== 'LOCKED') && item.status !== 'LOCKED'" class="fa-solid fa-book-open"></i>
                 <i *ngIf="item.status === 'LOCKED'" class="fa-solid fa-lock"></i>
               </div>
               <div>
                 <div class="fw-semibold" [class.text-dark]="item.status !== 'LOCKED'" [class.text-muted]="item.status === 'LOCKED'">
-                  {{ sub.title }}
-                  <span *ngIf="!sub.completed && item.status !== 'LOCKED'" class="pretest-pill pill-purple ms-2" >กำลังเรียน</span>
+                  อ่านเนื้อหา
+                  <span *ngIf="!(item.reading_done && item.status !== 'LOCKED') && item.status !== 'LOCKED'" class="pretest-pill pill-purple ms-2">กำลังเรียน</span>
                 </div>
-                <div class="small text-muted">{{ sub.type }} • {{ sub.duration }}</div>
+                <div class="small text-muted">
+                  <ng-container *ngIf="item.total_sub_lessons">อ่านแล้ว {{ item.read_count }}/{{ item.total_sub_lessons }} หัวข้อย่อย • ต้องอ่านครบก่อนทำแบบฝึกหัด</ng-container>
+                  <ng-container *ngIf="!item.total_sub_lessons">บทนี้ยังไม่มีเนื้อหาหัวข้อย่อย</ng-container>
+                </div>
               </div>
             </div>
-
             <div>
               <a *ngIf="item.status !== 'LOCKED'" [routerLink]="['/app/lessons', item.lesson_id]"
-                 class="btn btn-sm px-3"
-                 [ngClass]="sub.completed ? 'btn-outline-secondary' : 'btn-primary'">
-                {{ sub.completed ? 'ทบทวน' : 'เริ่มเรียน' }}
+                 class="btn btn-sm px-3" [ngClass]="(item.reading_done && item.status !== 'LOCKED') ? 'btn-outline-secondary' : 'btn-primary'">
+                {{ (item.reading_done && item.status !== 'LOCKED') ? 'ทบทวนเนื้อหา' : 'อ่านเนื้อหา' }}
               </a>
               <button *ngIf="item.status === 'LOCKED'" class="btn btn-light btn-sm text-muted" disabled>
                 <i class="fa-solid fa-lock me-1"></i>ล็อก
@@ -107,16 +108,30 @@
             </div>
           </div>
 
-          <!-- Step 2: Exercise -->
+          <!-- Sub-topics of the chapter (read / unread) -->
+          <div *ngIf="item.sub_lessons?.length" class="lp-subs">
+            <a *ngFor="let sub of item.sub_lessons; let si = index" class="lp-sub" [class.read]="sub.completed" [class.off]="item.status === 'LOCKED'"
+               [routerLink]="item.status !== 'LOCKED' ? ['/app/lessons', item.lesson_id] : null" [fragment]="'sub-' + sub.id">
+              <span class="lp-sub-n">
+                <i *ngIf="sub.completed" class="fa-solid fa-check"></i><ng-container *ngIf="!sub.completed">{{ si + 1 }}</ng-container>
+              </span>
+              <span class="flex-grow-1">{{ sub.title }}</span>
+              <span class="small text-muted d-none d-sm-inline">{{ sub.duration }}</span>
+              <span *ngIf="sub.completed" class="pretest-pill pill-green">อ่านแล้ว</span>
+              <span *ngIf="!sub.completed" class="pretest-pill pill-gray">ยังไม่อ่าน</span>
+            </a>
+          </div>
+
+          <!-- Step 2: Exercise (opens once every sub-topic is read) -->
           <div class="lp-node" [class.done]="item.exercise_done">
             <div class="d-flex align-items-center gap-3">
               <div class="lp-node-circle"
                    [class.done]="item.exercise_done"
                    [class.current]="!item.exercise_done && item.exercise_unlocked"
-                   [class.locked]="!item.exercise_unlocked">
+                   [class.locked]="!item.exercise_done && !item.exercise_unlocked">
                 <i *ngIf="item.exercise_done" class="fa-solid fa-check"></i>
                 <i *ngIf="!item.exercise_done && item.exercise_unlocked" class="fa-solid fa-code"></i>
-                <i *ngIf="!item.exercise_unlocked" class="fa-solid fa-lock"></i>
+                <i *ngIf="!item.exercise_done && !item.exercise_unlocked" class="fa-solid fa-lock"></i>
               </div>
               <div>
                 <div class="fw-semibold" [class.text-dark]="item.exercise_unlocked" [class.text-muted]="!item.exercise_unlocked">
@@ -124,7 +139,8 @@
                   <span *ngIf="item.exercise_unlocked && !item.exercise_done" class="pretest-pill pill-purple ms-2" >กำลังเรียน</span>
                 </div>
                 <div class="small text-muted">
-                  แบบฝึกหัดระหว่างเรียน {{ !item.exercise_unlocked ? '• (ปิดใช้งาน: บทนี้ยังล็อกอยู่)' : '• ตรวจคำตอบทันที + AI ผู้ช่วย' }}
+                  แบบฝึกหัดระหว่างเรียน •
+                  {{ item.status === 'LOCKED' ? '(ปิดใช้งาน: บทนี้ยังล็อกอยู่)' : (!item.exercise_unlocked ? 'อ่านเนื้อหาให้ครบทุกหัวข้อย่อยก่อน (เหลือ ' + (item.total_sub_lessons - item.read_count) + ' หัวข้อ)' : 'ตรวจคำตอบทันที + AI ผู้ช่วย') }}
                 </div>
               </div>
             </div>
@@ -135,8 +151,9 @@
                  [ngClass]="item.exercise_done ? 'btn-outline-secondary' : 'btn-primary'">
                 {{ item.exercise_done ? 'ทำอีกครั้ง' : 'เริ่มทำแบบฝึกหัด' }}
               </a>
-              <button *ngIf="!item.exercise_unlocked" class="btn btn-sm px-3 btn-step-disabled" disabled>
-                <i class="fa-solid fa-lock me-1"></i>ยังไม่ถึงขั้นตอน
+              <button *ngIf="!item.exercise_unlocked" class="btn btn-sm px-3 btn-step-disabled" disabled
+                      [title]="item.status === 'LOCKED' ? 'บทนี้ยังล็อกอยู่' : 'กรุณาอ่านเนื้อหาให้ครบทุกหัวข้อย่อยก่อนทำแบบฝึกหัด'">
+                <i class="fa-solid fa-lock me-1"></i>{{ item.status === 'LOCKED' ? 'ยังไม่ถึงขั้นตอน' : 'อ่านเนื้อหาให้ครบก่อน' }}
               </button>
             </div>
           </div>
@@ -174,6 +191,14 @@
               </button>
             </div>
           </div>
+        </div>
+
+        <!-- Extra practice in the question bank, filtered to this chapter -->
+        <div class="px-4 py-3 border-top d-flex flex-wrap justify-content-between align-items-center gap-2" style="background:var(--bg);border-color:#f1f5f9 !important;">
+          <span class="small text-muted"><i class="fa-solid fa-layer-group me-1 text-primary"></i>อยากฝึกเพิ่ม? ทำโจทย์ต่อเนื่องเฉพาะบทนี้ในคลังโจทย์</span>
+          <a [routerLink]="['/app/question-bank']" [queryParams]="{ lesson: item.lesson_id }" class="btn btn-sm btn-outline-primary px-3">
+            ฝึกเพิ่มในคลังโจทย์ <i class="fa-solid fa-arrow-right ms-1"></i>
+          </a>
         </div>
       </div>
     </div>

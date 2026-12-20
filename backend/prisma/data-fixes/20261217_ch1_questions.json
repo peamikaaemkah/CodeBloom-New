@@ -1,0 +1,1478 @@
+[
+ {
+  "src_line": 6,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "พื้นฐานและโครงสร้าง OOP",
+  "sub_tag": "ความหมาย OOP",
+  "difficulty": "EASY",
+  "question_text": "ข้อใดอธิบายแนวคิดของการเขียนโปรแกรมเชิงวัตถุ (OOP) ได้ “ครบถ้วน” มากที่สุด",
+  "code_snippet": null,
+  "choices": [
+   "การจัดโปรแกรมเป็นวัตถุที่รวมข้อมูลและพฤติกรรม",
+   "การเขียนโปรแกรมตามลำดับคำสั่ง",
+   "การใช้ฟังก์ชันเป็นหน่วยหลักของโปรแกรม",
+   "การใช้ตัวแปรร่วมกันทั้งโปรแกรม"
+  ],
+  "correctAnswer": "A",
+  "explanation": "OOP เน้นการรวมข้อมูลและพฤติกรรมในวัตถุ"
+ },
+ {
+  "src_line": 20,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "พื้นฐานและโครงสร้าง OOP",
+  "sub_tag": "ความหมาย OOP",
+  "difficulty": "EASY",
+  "question_text": "ในมุมมองของ OOP ระบบซอฟต์แวร์ควรถูกมองเป็นสิ่งใด",
+  "code_snippet": null,
+  "choices": [
+   "ชุดคำสั่งต่อเนื่อง",
+   "กลุ่มของวัตถุที่ทำงานร่วมกัน",
+   "ฟังก์ชันอิสระ",
+   "ตัวแปรที่ใช้ร่วมกัน"
+  ],
+  "correctAnswer": "B",
+  "explanation": "ระบบประกอบด้วยวัตถุที่มีปฏิสัมพันธ์กัน"
+ },
+ {
+  "src_line": 35,
+  "question_type": "MATCHING",
+  "tag": "พื้นฐานและโครงสร้าง OOP",
+  "sub_tag": "ความหมาย OOP",
+  "difficulty": "EASY",
+  "question_text": "จงจับคู่แนวคิดการโปรแกรมกับลักษณะเด่นให้ถูกต้อง",
+  "code_snippet": null,
+  "pairs": [
+   {
+    "left": "OOP",
+    "right": "แนวคิดที่จัดการระบบโดยมองทุกอย่างเป็นวัตถุที่มีหน้าที่เฉพาะตัว"
+   },
+   {
+    "left": "Procedural",
+    "right": "การเขียนโปรแกรมที่เน้นลำดับขั้นตอนคำสั่งเป็นหลัก"
+   },
+   {
+    "left": "Modularity",
+    "right": "การแบ่งโปรแกรมใหญ่ให้เป็นส่วนย่อย ๆ ที่อิสระต่อกัน"
+   },
+   {
+    "left": "Reusability",
+    "right": "การนำโค้ดที่เขียนเสร็จแล้วกลับมาใช้ซ้ำในส่วนอื่นได้ง่าย"
+   }
+  ],
+  "explanation": "วัดความสามารถในการจดจำและเข้าใจความหมายของแนวคิดพื้นฐาน"
+ },
+ {
+  "src_line": 62,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "พื้นฐานและโครงสร้าง OOP",
+  "sub_tag": "โครงสร้าง Class/Object",
+  "difficulty": "EASY",
+  "question_text": "“Class” ใน OOP มีบทบาทสำคัญอย่างไร",
+  "code_snippet": null,
+  "choices": [
+   "แบบแผนสำหรับสร้างวัตถุ",
+   "ฟังก์ชัน",
+   "ค่าของข้อมูล",
+   "ตัวแปร"
+  ],
+  "correctAnswer": "A",
+  "explanation": "Class คือ blueprint ของ Object"
+ },
+ {
+  "src_line": 76,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "พื้นฐานและโครงสร้าง OOP",
+  "sub_tag": "โครงสร้าง Class/Object",
+  "difficulty": "EASY",
+  "question_text": "จากตัวเลือกต่อไปนี้ ข้อใด “มีแนวโน้ม” เป็นชื่อ Class มากที่สุด",
+  "code_snippet": null,
+  "choices": [
+   "Car",
+   "myCar",
+   "car1",
+   "drive"
+  ],
+  "correctAnswer": "A",
+  "explanation": "Class มักเป็นชื่อประเภท"
+ },
+ {
+  "src_line": 91,
+  "question_type": "MATCHING",
+  "tag": "พื้นฐานและโครงสร้าง OOP",
+  "sub_tag": "โครงสร้าง Class/Object",
+  "difficulty": "EASY",
+  "question_text": "จงจับคู่คำศัพท์พื้นฐานใน OOP กับความหมายให้ถูกต้อง",
+  "code_snippet": null,
+  "pairs": [
+   {
+    "left": "Class",
+    "right": "แม่แบบสำหรับสร้างวัตถุ"
+   },
+   {
+    "left": "Object",
+    "right": "สิ่งที่ถูกสร้างขึ้นจาก Class"
+   },
+   {
+    "left": "Attribute",
+    "right": "ข้อมูลหรือคุณลักษณะของวัตถุ"
+   },
+   {
+    "left": "Method",
+    "right": "คำสั่งหรือการกระทำของวัตถุ"
+   }
+  ],
+  "explanation": "Class คือแม่แบบสำหรับสร้าง Object ส่วน Attribute ใช้เก็บข้อมูล และ Method ใช้กำหนดการทำงานของ Object"
+ },
+ {
+  "src_line": 114,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "พื้นฐานและโครงสร้าง OOP",
+  "sub_tag": "ความหมาย OOP",
+  "difficulty": "MEDIUM",
+  "question_text": "ระบบธนาคารออนไลน์ถูกออกแบบให้มี Account, Customer และ Transaction แต่ละส่วนมีข้อมูลและการทำงานของตัวเอง แนวคิดนี้สอดคล้องกับหลักการใดของ OOP มากที่สุด",
+  "code_snippet": null,
+  "choices": [
+   "การเขียนโค้ดให้สั้นที่สุด",
+   "การแบ่งระบบเป็นวัตถุที่รับผิดชอบงานของตัวเอง",
+   "การใช้ฟังก์ชันกลางควบคุมทุกอย่าง",
+   "การเก็บข้อมูลทั้งหมดในตัวแปรเดียว"
+  ],
+  "correctAnswer": "B",
+  "explanation": "OOP แบ่งระบบเป็น object ที่มีหน้าที่และข้อมูลเป็นของตัวเอง"
+ },
+ {
+  "src_line": 129,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "พื้นฐานและโครงสร้าง OOP",
+  "sub_tag": "ความหมาย OOP",
+  "difficulty": "MEDIUM",
+  "question_text": "นักเรียนคนหนึ่งบอกว่า \"โปรแกรมของฉันใช้ OOP เพราะมีหลายฟังก์ชัน\" ข้อใดอธิบายได้ว่าคำกล่าวนี้ถูกหรือผิดอย่างไร",
+  "code_snippet": null,
+  "choices": [
+   "ถูก เพราะ OOP หมายถึงการมีหลายฟังก์ชัน",
+   "ถูก เพราะฟังก์ชันคือหัวใจของ OOP",
+   "ผิด เพราะ OOP ต้องรวมข้อมูลและพฤติกรรมไว้ใน object ไม่ใช่แค่มีหลายฟังก์ชัน",
+   "ผิด เพราะ OOP ห้ามใช้ฟังก์ชัน"
+  ],
+  "correctAnswer": "C",
+  "explanation": "OOP ไม่ได้วัดจากจำนวนฟังก์ชัน แต่วัดจากการรวมข้อมูลและพฤติกรรมใน object"
+ },
+ {
+  "src_line": 146,
+  "question_type": "MATCHING",
+  "tag": "พื้นฐานและโครงสร้าง OOP",
+  "sub_tag": "ความหมาย OOP",
+  "difficulty": "MEDIUM",
+  "question_text": "ในระบบธนาคาร จงจับคู่หัวข้อกับบทบาทใน OOP ให้ถูกต้อง",
+  "code_snippet": null,
+  "pairs": [
+   {
+    "left": "ชื่อเจ้าของบัญชี และ ยอดเงินปัจจุบัน",
+    "right": "Attribute"
+   },
+   {
+    "left": "การฝากเงิน และ การตรวจสอบยอดคงเหลือ",
+    "right": "Method"
+   },
+   {
+    "left": "มาตรฐานใบคำขอเปิดบัญชีที่ระบุหัวข้อข้อมูล",
+    "right": "Class Structure"
+   },
+   {
+    "left": "บัญชีของคุณสมชาย ที่มีเงิน 500 บาท",
+    "right": "Object Instance"
+   }
+  ],
+  "explanation": "ข้อมูลคือ Attribute, การกระทำคือ Method, มาตรฐานคือ Class และข้อมูลจริงคือ Object"
+ },
+ {
+  "src_line": 169,
+  "question_type": "MATCHING",
+  "tag": "พื้นฐานและโครงสร้าง OOP",
+  "sub_tag": "ความหมาย OOP",
+  "difficulty": "MEDIUM",
+  "question_text": "จงจับคู่ \"ความรับผิดชอบ\" กับ \"องค์ประกอบ\"",
+  "code_snippet": null,
+  "pairs": [
+   {
+    "left": "รับผิดชอบในการบอกว่า \"ฉันคือใคร/เป็นอย่างไร\"",
+    "right": "Attribute"
+   },
+   {
+    "left": "รับผิดชอบในการบอกว่า \"ฉันทำอะไรได้บ้าง\"",
+    "right": "Method"
+   },
+   {
+    "left": "รับผิดชอบในการเป็นพิมพ์เขียวเริ่มต้น",
+    "right": "Class"
+   },
+   {
+    "left": "รับผิดชอบในการเป็นหน่วยที่ทำงานจริงใน RAM",
+    "right": "Object"
+   }
+  ],
+  "explanation": "Attribute เก็บข้อมูล (State), Method เก็บการทำงาน (Action), Class คือแผนผัง, Object คือผู้ลงมือ"
+ },
+ {
+  "src_line": 195,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "พื้นฐานและโครงสร้าง OOP",
+  "sub_tag": "โครงสร้าง Class/Object",
+  "difficulty": "MEDIUM",
+  "question_text": "พิจารณาโค้ด ข้อใดอธิบาย name และ age ได้ถูกต้อง",
+  "code_snippet": "class Animal {\n  String name;\n  int age;\n}",
+  "choices": [
+   "เป็น Method ของ Animal",
+   "เป็น Attribute ของ Animal",
+   "เป็น Object ของ Animal",
+   "เป็น Class ย่อยของ Animal"
+  ],
+  "correctAnswer": "B",
+  "explanation": "ตัวแปรที่ประกาศใน Class คือ Attribute ซึ่งเป็นข้อมูลของ Object"
+ },
+ {
+  "src_line": 213,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "พื้นฐานและโครงสร้าง OOP",
+  "sub_tag": "โครงสร้าง Class/Object",
+  "difficulty": "MEDIUM",
+  "question_text": "ข้อใดเปรียบ Class และ Object ได้เหมาะสมที่สุดในชีวิตจริง",
+  "code_snippet": null,
+  "choices": [
+   "Class คือขนมปัง Object คือสูตรทำขนมปัง",
+   "Class คือสูตรคุกกี้ Object คือคุกกี้ที่อบออกมาแต่ละชิ้น",
+   "Class คือนักเรียน Object คือโรงเรียน",
+   "Class และ Object คือสิ่งเดียวกัน"
+  ],
+  "correctAnswer": "B",
+  "explanation": "Class คือแบบแผน (สูตร) Object คือสิ่งที่ถูกสร้างจากแบบแผนนั้น เหมือนคุกกี้ที่อบจากสูตรเดียวกันได้หลายชิ้น"
+ },
+ {
+  "src_line": 229,
+  "question_type": "MATCHING",
+  "tag": "พื้นฐานและโครงสร้าง OOP",
+  "sub_tag": "โครงสร้าง Class/Object",
+  "difficulty": "MEDIUM",
+  "question_text": "หากเปรียบเทียบการสร้างบ้านกับการเขียนโปรแกรม OOP จงจับคู่คู่ขนานที่เหมาะสมที่สุด",
+  "code_snippet": null,
+  "pairs": [
+   {
+    "left": "แบบแปลนบ้าน",
+    "right": "Class"
+   },
+   {
+    "left": "บ้านที่สร้างเสร็จแล้ว",
+    "right": "Instance"
+   },
+   {
+    "left": "สีทาบ้าน",
+    "right": "Attribute"
+   },
+   {
+    "left": "การเปิดประตูบ้าน",
+    "right": "Method"
+   }
+  ],
+  "explanation": "แบบแปลนคือ Class และบ้านจริงคือ Instance ส่วนสีคือข้อมูลและพฤติกรรมคือ Method"
+ },
+ {
+  "src_line": 252,
+  "question_type": "MATCHING",
+  "tag": "พื้นฐานและโครงสร้าง OOP",
+  "sub_tag": "โครงสร้าง Class/Object",
+  "difficulty": "MEDIUM",
+  "question_text": "จงจับคู่แนวคิดเกี่ยวกับ Class และ Object กับตัวอย่างให้ถูกต้อง",
+  "code_snippet": null,
+  "pairs": [
+   {
+    "left": "Class",
+    "right": "แบบพิมพ์เขียวสำหรับสร้างรถยนต์"
+   },
+   {
+    "left": "Object",
+    "right": "รถยนต์คันสีแดงทะเบียน กข 1234"
+   },
+   {
+    "left": "Attribute",
+    "right": "สีของรถยนต์"
+   },
+   {
+    "left": "Method",
+    "right": "การสตาร์ทรถยนต์"
+   }
+  ],
+  "explanation": "Class เปรียบเสมือนแบบพิมพ์เขียว ส่วน Object คือรถยนต์ที่สร้างขึ้นจริง Attribute คือข้อมูล เช่น สีรถ และ Method คือการกระทำ เช่น การสตาร์ทรถ"
+ },
+ {
+  "src_line": 272,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "พื้นฐานและโครงสร้าง OOP",
+  "sub_tag": "ความหมาย OOP",
+  "difficulty": "HARD",
+  "question_text": "การออกแบบแบบ OOP ช่วยเรื่องใดมากที่สุด",
+  "code_snippet": null,
+  "choices": [
+   "ลดบรรทัดโค้ด",
+   "เพิ่มความเร็วเสมอ",
+   "ไม่ต้อง debug",
+   "จัดการระบบใหญ่ให้เข้าใจง่าย"
+  ],
+  "correctAnswer": "D",
+  "explanation": "จัดการ complexity"
+ },
+ {
+  "src_line": 287,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "พื้นฐานและโครงสร้าง OOP",
+  "sub_tag": "ความหมาย OOP",
+  "difficulty": "HARD",
+  "question_text": "โปรแกรมหนึ่งมีการแบ่งเป็นหลายส่วน โดยแต่ละส่วนมีข้อมูลของตัวเอง แต่ใช้ฟังก์ชันกลางในการประมวลผลทั้งหมด ข้อใดถูกต้อง",
+  "code_snippet": null,
+  "choices": [
+   "ไม่ใช่ OOP เพราะพฤติกรรมไม่ได้อยู่กับข้อมูล",
+   "เป็น OOP เพราะมีการแบ่งข้อมูล",
+   "เป็น OOP เพราะมีหลายส่วน",
+   "เป็น Functional Programming"
+  ],
+  "correctAnswer": "A",
+  "explanation": "OOP ต้องรวมข้อมูลและพฤติกรรมไว้ใน object"
+ },
+ {
+  "src_line": 303,
+  "question_type": "MATCHING",
+  "tag": "พื้นฐานและโครงสร้าง OOP",
+  "sub_tag": "ความหมาย OOP",
+  "difficulty": "HARD",
+  "question_text": "จากโค้ด จงจับคู่แนวคิด OOP",
+  "code_snippet": "class Product {\n  String name;\n  double price;\n\n  Product(String name, double price) {\n    this.name = name;\n    this.price = price;\n  }\n\n  double calculateDiscount() {\n    return price * 0.9;\n  }\n}",
+  "pairs": [
+   {
+    "left": "Object",
+    "right": "หน่วยที่มีข้อมูลและพฤติกรรมรวมกัน"
+   },
+   {
+    "left": "Data",
+    "right": "ค่า เช่น name และ price"
+   },
+   {
+    "left": "Behavior",
+    "right": "ฟังก์ชัน calculateDiscount()"
+   },
+   {
+    "left": "Class",
+    "right": "โครงสร้าง Product"
+   }
+  ],
+  "explanation": "เน้น Object = Data + Behavior"
+ },
+ {
+  "src_line": 335,
+  "question_type": "MATCHING",
+  "tag": "พื้นฐานและโครงสร้าง OOP",
+  "sub_tag": "ความหมาย OOP",
+  "difficulty": "HARD",
+  "question_text": "จงจับคู่ลักษณะของโค้ดจำลองกับความหมายที่เกี่ยวข้อง",
+  "code_snippet": null,
+  "pairs": [
+   {
+    "left": "class Car { ... }",
+    "right": "การกำหนด \"แม่แบบ\""
+   },
+   {
+    "left": "Car myCar = new Car();",
+    "right": "การสร้าง \"หน่วยข้อมูลจริง\""
+   },
+   {
+    "left": "int speed; string color;",
+    "right": "การกำหนด \"คุณลักษณะ\""
+   },
+   {
+    "left": "void drive() { ... }",
+    "right": "การกำหนด \"พฤติกรรม\""
+   }
+  ],
+  "explanation": "โครงสร้างคลาสคือแม่แบบ, คำสั่ง new คือการสร้าง Object, ตัวแปรคือ Attribute และฟังก์ชันภายในคือพฤติกรรม"
+ },
+ {
+  "src_line": 366,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "พื้นฐานและโครงสร้าง OOP",
+  "sub_tag": "โครงสร้าง Class/Object",
+  "difficulty": "HARD",
+  "question_text": "จากโค้ดข้างต้น ข้อใดอธิบายสถานะของหน่วยความจำได้ถูกต้องที่สุด",
+  "code_snippet": "class Car {\n  String color;\n}\nCar c1 = new Car();\nCar c2 = new Car();",
+  "choices": [
+   "มี 2 object แยกกันในหน่วยความจำ",
+   "มี object เดียว เพราะใช้ class เดียวกัน",
+   "ไม่มี object เพราะไม่ได้กำหนดค่า",
+   "Car เป็น object ที่ถูกสร้างขึ้น"
+  ],
+  "correctAnswer": "A",
+  "explanation": "new สร้าง object ใหม่"
+ },
+ {
+  "src_line": 387,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "พื้นฐานและโครงสร้าง OOP",
+  "sub_tag": "โครงสร้าง Class/Object",
+  "difficulty": "HARD",
+  "question_text": "ข้อใดอธิบายความสัมพันธ์ระหว่าง Class และ Object ได้ “แม่นยำที่สุด”",
+  "code_snippet": null,
+  "choices": [
+   "Object เป็นตัวกำหนดโครงสร้างของ Class",
+   "Class และ Object เป็นสิ่งเดียวกันในหน่วยความจำ",
+   "Class ใช้เป็นแบบแผนในการสร้าง Object",
+   "Class และ Object ไม่เกี่ยวข้องกันโดยตรง"
+  ],
+  "correctAnswer": "C",
+  "explanation": "Class → Object"
+ },
+ {
+  "src_line": 402,
+  "question_type": "MATCHING",
+  "tag": "พื้นฐานและโครงสร้าง OOP",
+  "sub_tag": "โครงสร้าง Class/Object",
+  "difficulty": "HARD",
+  "question_text": "พิจารณาโค้ดต่อไปนี้ แล้วจับคู่ให้ถูกต้อง",
+  "code_snippet": "class Car {\n  String color;\n  void drive() {}\n}\nCar c1 = new Car();",
+  "pairs": [
+   {
+    "left": "Car",
+    "right": "โครงสร้างต้นแบบสำหรับสร้างวัตถุ"
+   },
+   {
+    "left": "color",
+    "right": "ตัวแปรที่ใช้เก็บข้อมูลของวัตถุ"
+   },
+   {
+    "left": "drive()",
+    "right": "เมธอดที่กำหนดพฤติกรรมของวัตถุ"
+   },
+   {
+    "left": "c1",
+    "right": "วัตถุที่ถูกสร้างขึ้นจากคลาสเพื่อใช้งาน"
+   }
+  ],
+  "explanation": "วิเคราะห์โค้ดเพื่อแยก Class, Attribute, Method และ Object"
+ },
+ {
+  "src_line": 432,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Encapsulation",
+  "difficulty": "EASY",
+  "question_text": "ข้อใดอธิบายแนวคิดของ Encapsulation ได้ “ครบถ้วน” มากที่สุด",
+  "code_snippet": null,
+  "choices": [
+   "การรวมข้อมูลและเมธอดไว้ในคลาสเดียวกัน และซ่อนรายละเอียดภายใน",
+   "การสืบทอดคุณสมบัติจากคลาสแม่ไปยังคลาสลูก",
+   "การใช้เมธอดชื่อเดียวกันแต่ทำงานต่างกัน",
+   "การแยกโปรแกรมออกเป็นหลายไฟล์"
+  ],
+  "correctAnswer": "A",
+  "explanation": "Encapsulation คือการรวม data + method และซ่อนข้อมูลภายใน"
+ },
+ {
+  "src_line": 446,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Encapsulation",
+  "difficulty": "EASY",
+  "question_text": "หากต้องการให้ภายนอกสามารถอ่าน/แก้ไขข้อมูลได้ “อย่างควบคุมได้” ควรใช้วิธีใด",
+  "code_snippet": null,
+  "choices": [
+   "ใช้ constructor เท่านั้น",
+   "ใช้ getter และ setter",
+   "ใช้ main method",
+   "ใช้ recursive method"
+  ],
+  "correctAnswer": "B",
+  "explanation": "getter/setter ใช้ควบคุมการเข้าถึงข้อมูล"
+ },
+ {
+  "src_line": 460,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Encapsulation",
+  "difficulty": "EASY",
+  "question_text": "ข้อใดเป็น “ประโยชน์” ของ Encapsulation",
+  "code_snippet": null,
+  "choices": [
+   "ทำให้โค้ดปลอดภัยขึ้น",
+   "ทำให้โปรแกรมช้าลง",
+   "ทำให้ไม่มีตัวแปร",
+   "ทำให้ไม่ต้องใช้ class"
+  ],
+  "correctAnswer": "A",
+  "explanation": "Encapsulation ช่วยเพิ่มความปลอดภัยของข้อมูล"
+ },
+ {
+  "src_line": 479,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Inheritance",
+  "difficulty": "EASY",
+  "question_text": "ข้อใดอธิบายแนวคิดของ Inheritance ได้ “ครบถ้วน” มากที่สุด",
+  "code_snippet": null,
+  "choices": [
+   "การรวมข้อมูลและเมธอดไว้ในคลาสเดียวกัน",
+   "การถ่ายทอดคุณสมบัติและพฤติกรรมจากคลาสหนึ่งไปยังอีกคลาสหนึ่ง",
+   "การซ่อนข้อมูลจากการเข้าถึงภายนอก",
+   "การใช้ method เดิมซ้ำหลายครั้ง"
+  ],
+  "correctAnswer": "B",
+  "explanation": "Inheritance คือการถ่ายทอดคุณสมบัติจากคลาสแม่ไปยังคลาสลูก"
+ },
+ {
+  "src_line": 493,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Inheritance",
+  "difficulty": "EASY",
+  "question_text": "ในความสัมพันธ์แบบ Inheritance คลาสที่เป็น “ต้นทางของการสืบทอด” เรียกว่าอะไร",
+  "code_snippet": null,
+  "choices": [
+   "Child Class",
+   "Parent Class",
+   "Main Class",
+   "Static Class"
+  ],
+  "correctAnswer": "B",
+  "explanation": "คลาสต้นทางเรียกว่า Parent"
+ },
+ {
+  "src_line": 507,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Inheritance",
+  "difficulty": "EASY",
+  "question_text": "คลาสที่ “รับคุณสมบัติ” จากอีกคลาสหนึ่งใน Inheritance เรียกว่าอะไร",
+  "code_snippet": null,
+  "choices": [
+   "Parent Class",
+   "Super Class",
+   "Global Class",
+   "Child Class"
+  ],
+  "correctAnswer": "D",
+  "explanation": "คลาสที่สืบทอดเรียกว่า Child หรือ Subclass"
+ },
+ {
+  "src_line": 525,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Polymorphism",
+  "difficulty": "EASY",
+  "question_text": "Polymorphism คือแนวคิดเกี่ยวกับอะไร",
+  "code_snippet": null,
+  "choices": [
+   "การซ่อนข้อมูลในคลาส",
+   "การสืบทอดคลาส",
+   "การใช้ method เดียวกันได้หลายแบบ",
+   "การสร้างตัวแปร"
+  ],
+  "correctAnswer": "C",
+  "explanation": "Polymorphism คือการใช้ method ชื่อเดียวกัน แต่สามารถทำงานได้หลายแบบ"
+ },
+ {
+  "src_line": 540,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Polymorphism",
+  "difficulty": "EASY",
+  "question_text": "ข้อใดอธิบายแนวคิดของ Polymorphism ได้ “เหมาะสมที่สุด”",
+  "code_snippet": null,
+  "choices": [
+   "การซ่อนข้อมูลภายในคลาส",
+   "การสืบทอดคุณสมบัติจากคลาสอื่น",
+   "การสร้าง object หลายตัวจากคลาสเดียวกัน",
+   "การที่สิ่งเดียวกันสามารถแสดงพฤติกรรมได้หลายรูปแบบ"
+  ],
+  "correctAnswer": "D",
+  "explanation": "Polymorphism คือการที่ method หรือ object ทำงานได้หลายรูปแบบ"
+ },
+ {
+  "src_line": 554,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Abstraction",
+  "difficulty": "EASY",
+  "question_text": "คำว่า “poly” หมายถึงอะไร",
+  "code_snippet": null,
+  "choices": [
+   "หลาย",
+   "หนึ่ง",
+   "ไม่มี",
+   "สอง"
+  ],
+  "correctAnswer": "A",
+  "explanation": "poly = many (หลาย)"
+ },
+ {
+  "src_line": 572,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Abstraction",
+  "difficulty": "EASY",
+  "question_text": "ข้อใดอธิบายแนวคิดของ Abstraction ได้ “ครบถ้วน” มากที่สุด",
+  "code_snippet": null,
+  "choices": [
+   "การซ่อนรายละเอียดที่ไม่จำเป็น และแสดงเฉพาะสิ่งที่สำคัญ",
+   "การสืบทอดคุณสมบัติจากคลาสอื่น",
+   "การรวมข้อมูลและเมธอดไว้ด้วยกัน",
+   "การใช้ method เดิมซ้ำหลายครั้ง"
+  ],
+  "correctAnswer": "A",
+  "explanation": "Abstraction คือการเลือกแสดงเฉพาะสิ่งสำคัญ และซ่อนรายละเอียด"
+ },
+ {
+  "src_line": 587,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Abstraction",
+  "difficulty": "EASY",
+  "question_text": "จุดประสงค์สำคัญของ Abstraction ในการออกแบบโปรแกรมคือข้อใด",
+  "code_snippet": null,
+  "choices": [
+   "เพิ่มจำนวน class ในระบบ",
+   "ลดความซับซ้อนโดยซ่อนรายละเอียดที่ไม่จำเป็น",
+   "ทำให้โค้ดยาวและละเอียดมากขึ้น",
+   "เพิ่มความเร็วของโปรแกรมเสมอ"
+  ],
+  "correctAnswer": "B",
+  "explanation": "ช่วยให้เข้าใจระบบได้ง่ายขึ้น"
+ },
+ {
+  "src_line": 601,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Abstraction",
+  "difficulty": "EASY",
+  "question_text": "สถานการณ์ใด “สะท้อนแนวคิด Abstraction” ได้ชัดเจนที่สุดในชีวิตประจำวัน",
+  "code_snippet": null,
+  "choices": [
+   "การเปิด-ปิดสวิตช์ไฟโดยไม่ต้องรู้วงจรภายใน",
+   "การเขียนโค้ดเดิมซ้ำหลายครั้ง",
+   "การใช้ loop ควบคุมการทำงาน",
+   "การประกาศตัวแปรในโปรแกรม"
+  ],
+  "correctAnswer": "A",
+  "explanation": "ผู้ใช้ไม่ต้องรู้รายละเอียดภายใน"
+ },
+ {
+  "src_line": 619,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Encapsulation",
+  "difficulty": "MEDIUM",
+  "question_text": "หากต้องการ “จำกัดการเข้าถึงข้อมูลจากภายนอกคลาส” ควรใช้ keyword ใด",
+  "code_snippet": null,
+  "choices": [
+   "public",
+   "private",
+   "static",
+   "void"
+  ],
+  "correctAnswer": "B",
+  "explanation": "private ใช้จำกัดการเข้าถึงจากภายนอก"
+ },
+ {
+  "src_line": 633,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Encapsulation",
+  "difficulty": "MEDIUM",
+  "question_text": "ถ้าในโปรแกรมไม่มีการใช้ Encapsulation และเปิดให้ทุกส่วนของโปรแกรมเข้าถึงตัวแปรได้โดยตรง อาจส่งผลอย่างไรต่อระบบมากที่สุด",
+  "code_snippet": null,
+  "choices": [
+   "ระบบมีความปลอดภัยของข้อมูลเพิ่มขึ้น",
+   "ข้อมูลสามารถถูกเข้าถึงและแก้ไขได้โดยตรงง่ายขึ้น",
+   "ไม่จำเป็นต้องมี class ในโปรแกรม",
+   "โปรแกรมจะทำงานได้เร็วขึ้นโดยอัตโนมัติ"
+  ],
+  "correctAnswer": "B",
+  "explanation": "ไม่มี Encapsulation ทำให้ข้อมูลถูกเข้าถึงและแก้ไขได้โดยตรง"
+ },
+ {
+  "src_line": 648,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Encapsulation",
+  "difficulty": "MEDIUM",
+  "question_text": "ข้อใดเป็นตัวอย่างของการใช้ Encapsulation ได้เหมาะสมที่สุด",
+  "code_snippet": null,
+  "choices": [
+   "การเขียน method หลายชื่อในคลาสเดียว",
+   "การซ่อนตัวแปรและควบคุมการเข้าถึงผ่าน method",
+   "การใช้ loop เพื่อทำงานซ้ำ",
+   "การสร้าง class หลายคลาส"
+  ],
+  "correctAnswer": "B",
+  "explanation": "Encapsulation คือการซ่อนข้อมูล (Data Hiding) และควบคุมการเข้าถึงผ่าน method"
+ },
+ {
+  "src_line": 663,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Encapsulation",
+  "difficulty": "MEDIUM",
+  "question_text": "พิจารณาการออกแบบคลาสที่มีตัวแปรสำคัญ เช่น password หากต้องการป้องกันไม่ให้ข้อมูลถูกแก้ไขหรือเข้าถึงโดยตรง ควรออกแบบอย่างไร",
+  "code_snippet": null,
+  "choices": [
+   "ประกาศตัวแปรเป็น public",
+   "ประกาศตัวแปรเป็น private และควบคุมผ่าน method",
+   "ประกาศตัวแปรเป็น static",
+   "ไม่ต้องประกาศตัวแปร"
+  ],
+  "correctAnswer": "B",
+  "explanation": "การใช้ private และ method ควบคุมช่วยป้องกันการเข้าถึงโดยตรงและเพิ่มความปลอดภัยของข้อมูล"
+ },
+ {
+  "src_line": 680,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Inheritance",
+  "difficulty": "MEDIUM",
+  "question_text": "ข้อใดไม่ถูกต้องเกี่ยวกับ Inheritance",
+  "code_snippet": null,
+  "choices": [
+   "Child class สามารถสืบทอดคุณสมบัติจาก Parent class ได้",
+   "Inheritance ช่วยลดการเขียนโค้ดซ้ำ",
+   "Parent class สามารถสืบทอดจาก Child class ได้",
+   "Child class สามารถเพิ่ม method ของตัวเองได้"
+  ],
+  "correctAnswer": "C",
+  "explanation": "Inheritance คือ Parent → Child เท่านั้น ไม่ใช่ Child → Parent"
+ },
+ {
+  "src_line": 694,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Inheritance",
+  "difficulty": "MEDIUM",
+  "question_text": "หากต้องการให้คลาสหนึ่งสืบทอดจากอีกคลาสหนึ่งในภาษา Java ควรใช้ keyword ใด",
+  "code_snippet": null,
+  "choices": [
+   "extends",
+   "inherit",
+   "implement",
+   "super"
+  ],
+  "correctAnswer": "A",
+  "explanation": "ใช้ extends ในการสืบทอดคลาส"
+ },
+ {
+  "src_line": 709,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Inheritance",
+  "difficulty": "MEDIUM",
+  "question_text": "ใน Java หนึ่งคลาสลูกสามารถ extends คลาสแม่ได้กี่คลาสพร้อมกัน?",
+  "code_snippet": null,
+  "choices": [
+   "1 คลาส",
+   "2 คลาส",
+   "5 คลาส",
+   "ไม่จำกัดจำนวน"
+  ],
+  "correctAnswer": "A",
+  "explanation": "Java ไม่รองรับ Multiple Inheritance ผ่านคลาส"
+ },
+ {
+  "src_line": 723,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Inheritance",
+  "difficulty": "MEDIUM",
+  "question_text": "คำสั่ง super.method() ในคลาสลูกมีไว้เพื่ออะไร",
+  "code_snippet": null,
+  "choices": [
+   "สร้าง method ใหม่",
+   "เรียกใช้งาน method ของคลาสแม่",
+   "ลบ method เดิม",
+   "สร้าง object ใหม่"
+  ],
+  "correctAnswer": "B",
+  "explanation": "super ใช้เข้าถึงสมาชิกของคลาสแม่โดยตรง"
+ },
+ {
+  "src_line": 738,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Polymorphism",
+  "difficulty": "MEDIUM",
+  "question_text": "ข้อใดใกล้เคียงแนวคิด Polymorphism มากที่สุด",
+  "code_snippet": null,
+  "choices": [
+   "ปุ่มเดียวกดแล้วทำงานต่างกันได้",
+   "ตัวแปรเก็บข้อมูล",
+   "การประกาศ class",
+   "การเขียนโค้ดยาว"
+  ],
+  "correctAnswer": "A",
+  "explanation": "ปุ่มเดียวแต่ทำงานหลายแบบ เปรียบเหมือน Polymorphism"
+ },
+ {
+  "src_line": 754,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Polymorphism",
+  "difficulty": "MEDIUM",
+  "question_text": "จากโค้ด Animal a = new Dog(); ตัวแปร a มีชนิดข้อมูลเป็นอะไร",
+  "code_snippet": null,
+  "choices": [
+   "Dog",
+   "Animal",
+   "ทั้งสองอย่าง",
+   "ไม่มีชนิดข้อมูล"
+  ],
+  "correctAnswer": "B",
+  "explanation": "ตัวแปรมี type เป็น Animal แต่ object จริงเป็น Dog"
+ },
+ {
+  "src_line": 769,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Polymorphism",
+  "difficulty": "MEDIUM",
+  "question_text": "เงื่อนไขสำคัญที่สุดในการเกิด \"Method Overriding\" คืออะไร?",
+  "code_snippet": null,
+  "choices": [
+   "ต้องอยู่ในคลาสเดียวกันเท่านั้น",
+   "ต้องมีการสืบทอด (Inheritance) ระหว่างคลาส",
+   "ต้องมีจำนวน Parameter ที่ต่างกัน",
+   "ต้องใช้คีย์เวิร์ด static นำหน้า Method"
+  ],
+  "correctAnswer": "B",
+  "explanation": "Overriding คือการที่คลาสลูกเขียนทับ Method ของคลาสแม่ ดังนั้นจึงต้องมีการสืบทอดกันก่อนเสมอ"
+ },
+ {
+  "src_line": 784,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Polymorphism",
+  "difficulty": "MEDIUM",
+  "question_text": "ข้อใดคือประโยชน์สูงสุดของ Polymorphism ในการพัฒนาซอฟต์แวร์?",
+  "code_snippet": null,
+  "choices": [
+   "ช่วยให้โปรแกรมทำงานเร็วขึ้น (Performance)",
+   "ช่วยลดหน่วยความจำที่ใช้ในการสร้างออบเจกต์",
+   "ช่วยป้องกันไม่ให้คลาสอื่นเข้าถึงข้อมูลส่วนตัวได้",
+   "ช่วยให้โค้ดมีความยืดหยุ่นและรองรับการขยายตัว (Scalability) ได้ง่าย"
+  ],
+  "correctAnswer": "D",
+  "explanation": "ช่วยให้เราเขียนโค้ดที่จัดการกับกลุ่มออบเจกต์ต่างชนิดกันได้ด้วยคำสั่งเดียว ทำให้เมื่อเพิ่มคลาสใหม่ในอนาคตก็ไม่ต้องแก้โค้ดเดิมมากนัก"
+ },
+ {
+  "src_line": 802,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Abstraction",
+  "difficulty": "MEDIUM",
+  "question_text": "ข้อใดเป็นตัวอย่างของ Abstraction ที่ถูกต้อง",
+  "code_snippet": null,
+  "choices": [
+   "การเปิดเผยตัวแปรทั้งหมดเป็น public",
+   "การซ่อนรายละเอียดการทำงาน และให้ผู้ใช้เรียกใช้เฉพาะเมธอดที่จำเป็น",
+   "การรวมทุก method ไว้ในคลาสเดียว",
+   "การลบคลาสแม่ออกจากระบบ"
+  ],
+  "correctAnswer": "B",
+  "explanation": "Abstraction เน้นการซ่อน implementation และแสดงเฉพาะ interface"
+ },
+ {
+  "src_line": 816,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Abstraction",
+  "difficulty": "MEDIUM",
+  "question_text": "ข้อใดเป็นสิ่งที่ Abstraction ช่วยให้นักพัฒนาทำได้ดีขึ้นมากที่สุด",
+  "code_snippet": null,
+  "choices": [
+   "ทำให้โปรแกรมทำงานเร็วขึ้นเสมอ",
+   "ทำให้โค้ดสั้นลงเสมอ",
+   "โฟกัสเฉพาะสิ่งที่สำคัญ โดยไม่ต้องสนใจรายละเอียดที่ซับซ้อน",
+   "ทำให้ตัวแปรทุกตัวเป็น private อัตโนมัติ"
+  ],
+  "correctAnswer": "C",
+  "explanation": "Abstraction ช่วยให้ทำงานกับระบบซับซ้อนได้ง่ายขึ้น เพราะซ่อนรายละเอียดที่ไม่จำเป็นออกไป"
+ },
+ {
+  "src_line": 831,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Abstraction",
+  "difficulty": "MEDIUM",
+  "question_text": "ข้อใดเป็นตัวอย่างของ Abstraction?",
+  "code_snippet": null,
+  "choices": [
+   "การเปิดปุ่มสั่งอาหารโดยไม่รู้ระบบหลังบ้าน",
+   "การใช้ loop ในโปรแกรม",
+   "การประกาศตัวแปร",
+   "การเขียน method ซ้ำ"
+  ],
+  "correctAnswer": "A",
+  "explanation": "ผู้ใช้ไม่ต้องรู้การทำงานภายใน"
+ },
+ {
+  "src_line": 847,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Abstraction",
+  "difficulty": "MEDIUM",
+  "question_text": "การที่ผู้ใช้สามารถกดปุ่ม “Print” โดยไม่ต้องรู้ว่าภายในเครื่องพิมพ์ทำงานอย่างไร เป็นตัวอย่างของอะไร",
+  "code_snippet": null,
+  "choices": [
+   "Abstraction",
+   "Encapsulation",
+   "Inheritance",
+   "Loop"
+  ],
+  "correctAnswer": "A",
+  "explanation": "ซ่อนรายละเอียดการทำงานภายใน เหลือแค่การใช้งาน"
+ },
+ {
+  "src_line": 865,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Encapsulation",
+  "difficulty": "HARD",
+  "question_text": "ถ้าคลาสหนึ่งเปิดให้ตัวแปรทั้งหมดเป็น public จะส่งผลต่อระบบในระยะยาวอย่างไรมากที่สุด?",
+  "code_snippet": null,
+  "choices": [
+   "ทำให้ระบบเร็วขึ้น",
+   "ทำให้โค้ดอ่านง่ายขึ้น",
+   "ทำให้ข้อมูลถูกควบคุมไม่ได้และเกิด bug ง่าย",
+   "ทำให้ไม่สามารถสร้าง object ได้"
+  ],
+  "correctAnswer": "C",
+  "explanation": "การใช้ public ทำให้ทุกคลาสแก้ไขข้อมูลได้โดยตรง ไม่มีตัวกลางควบคุม → เสี่ยงข้อมูลพังและ debug ยาก"
+ },
+ {
+  "src_line": 881,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Encapsulation",
+  "difficulty": "HARD",
+  "question_text": "เหตุใดการใช้ private กับตัวแปรสำคัญจึงดีกว่า public?",
+  "code_snippet": null,
+  "choices": [
+   "เพราะทำให้รันเร็วขึ้น",
+   "เพราะบังคับให้เข้าถึงผ่าน method ที่ควบคุมได้",
+   "เพราะลดจำนวน class",
+   "เพราะทำให้ไม่ต้องสร้าง object"
+  ],
+  "correctAnswer": "B",
+  "explanation": "private บังคับให้เข้าผ่าน getter/setter → คุม logic ได้ เช่น validate ค่า"
+ },
+ {
+  "src_line": 897,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Encapsulation",
+  "difficulty": "HARD",
+  "question_text": "หากไม่มี Encapsulation ในระบบ อาจเกิดปัญหาใดมากที่สุด?",
+  "code_snippet": null,
+  "choices": [
+   "โค้ดทำงานเร็วขึ้น",
+   "ข้อมูลถูกแก้ไขโดยตรงจนควบคุมไม่ได้",
+   "ไม่สามารถสร้าง object ได้",
+   "ต้องใช้ loop เท่านั้น"
+  ],
+  "correctAnswer": "B",
+  "explanation": "ข้อมูลถูกเข้าถึงโดยตรง เสี่ยงต่อความผิดพลาด"
+ },
+ {
+  "src_line": 911,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Inheritance",
+  "difficulty": "HARD",
+  "question_text": "พิจารณาความสัมพันธ์ต่อไปนี้\nข้อใดอธิบายความสัมพันธ์นี้ได้ถูกต้อง",
+  "code_snippet": "class Vehicle {}\nclass Car extends Vehicle {}",
+  "choices": [
+   "Car has Vehicle",
+   "Car is a Vehicle",
+   "Vehicle is a Car",
+   "ไม่มีความสัมพันธ์"
+  ],
+  "correctAnswer": "B",
+  "explanation": "Inheritance ใช้ความสัมพันธ์แบบ “is-a”"
+ },
+ {
+  "src_line": 930,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Inheritance",
+  "difficulty": "HARD",
+  "question_text": "ถ้า class ลูก override method จาก class แม่ จะเกิดอะไรขึ้น?",
+  "code_snippet": null,
+  "choices": [
+   "method ของแม่หายไป",
+   "method ของลูกแทนที่การทำงานของแม่",
+   "compile error",
+   "ต้องใช้ static เท่านั้น"
+  ],
+  "correctAnswer": "B",
+  "explanation": "Overriding = เปลี่ยน behavior ของ method ใน subclass"
+ },
+ {
+  "src_line": 945,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Inheritance",
+  "difficulty": "HARD",
+  "question_text": "ข้อใดอธิบายความแตกต่างระหว่าง Inheritance และ Composition ได้ถูกต้อง?",
+  "code_snippet": null,
+  "choices": [
+   "เหมือนกัน",
+   "Inheritance = Is-A, Composition = Has-A",
+   "Composition ใช้แทน class ไม่ได้",
+   "Inheritance ใช้เฉพาะ interface"
+  ],
+  "correctAnswer": "B",
+  "explanation": "Inheritance = เป็นชนิดเดียวกัน\nComposition = มีส่วนประกอบอยู่ข้างใน"
+ },
+ {
+  "src_line": 961,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Polymorphism",
+  "difficulty": "HARD",
+  "question_text": "ข้อใดคือความแตกต่างระหว่าง Overloading และ Overriding",
+  "code_snippet": null,
+  "choices": [
+   "Overloading เกิดในคลาสเดียวกันโดยพารามิเตอร์ต้องต่างกัน, Overriding เกิดระหว่างคลาสแม่ลูก โดยพารามิเตอร์ต้องเหมือนกัน",
+   "Overloading ต้องมีชื่อต่างกัน, Overriding ต้องมีชื่อเหมือนกัน",
+   "Overloading เกิดขึ้นระหว่างคลาส, Overriding เกิดขึ้นในคลาสเดียว",
+   "Overloading เป็น Runtime, Overriding เป็น Compile-time"
+  ],
+  "correctAnswer": "A",
+  "explanation": "Overloading คือการสร้างเมธอดชื่อเดียวกันในคลาสเดียวแต่เปลี่ยน Signature (พารามิเตอร์ต่างกัน) ส่วน Overriding คือการที่คลาสลูกเขียนทับเมธอดของคลาสแม่ โดยมีชื่อเมธอดและพารามิเตอร์เหมือนกันทุกประการ"
+ },
+ {
+  "src_line": 978,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Polymorphism",
+  "difficulty": "HARD",
+  "question_text": "ผลลัพธ์ของโค้ดนี้คืออะไร?",
+  "code_snippet": "Animal a = new Dog();\na.sound();",
+  "choices": [
+   "เรียก method ของ Animal",
+   "เรียก method ของ Dog",
+   "compile error",
+   "runtime error"
+  ],
+  "correctAnswer": "B",
+  "explanation": "เรียกตาม object จริง (Dog) ไม่ใช่ reference (Animal)"
+ },
+ {
+  "src_line": 995,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Polymorphism",
+  "difficulty": "HARD",
+  "question_text": "ข้อใดถูกต้องเกี่ยวกับ Method Overloading?",
+  "code_snippet": null,
+  "choices": [
+   "ชื่อเหมือนกัน + parameter ต่างกัน",
+   "ชื่อเหมือนกัน + return type ต่างกัน",
+   "ต้องใช้ inheritance เท่านั้น",
+   "ใช้ runtime binding"
+  ],
+  "correctAnswer": "A",
+  "explanation": "Overloading แยกกันที่ parameter ไม่ใช่ return type"
+ },
+ {
+  "src_line": 1010,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Abstraction",
+  "difficulty": "HARD",
+  "question_text": "ถ้าโปรแกรมเขียนให้ “เรียกใช้งานผ่าน interface” แทนการเรียกคลาสตรง ๆ จะมีผลดีอย่างไร?",
+  "code_snippet": null,
+  "choices": [
+   "ทำให้โค้ดยาวขึ้น แต่เร็วขึ้น",
+   "ทำให้สามารถเปลี่ยนคลาสที่ทำงานข้างในได้ โดยไม่ต้องแก้โค้ดที่เรียกใช้งาน",
+   "ทำให้ไม่ต้องสร้าง object อีกต่อไป",
+   "ทำให้โปรแกรมทำงานแบบอัตโนมัติ"
+  ],
+  "correctAnswer": "B",
+  "explanation": "Interface ทำให้ “คนใช้โค้ดไม่ต้องรู้ว่าข้างในทำงานยังไง” สามารถเปลี่ยน implementation ได้โดยไม่กระทบส่วนอื่น"
+ },
+ {
+  "src_line": 1025,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Abstraction",
+  "difficulty": "HARD",
+  "question_text": "ถ้าโปรแกรมออกแบบให้ผู้ใช้ “เรียกใช้ method ได้ แต่ไม่รู้ว่าข้างในทำงานยังไง” แนวคิดนี้คืออะไร?",
+  "code_snippet": null,
+  "choices": [
+   "Encapsulation",
+   "Abstraction",
+   "Inheritance",
+   "Overloading"
+  ],
+  "correctAnswer": "B",
+  "explanation": "Abstraction คือการ “ซ่อนรายละเอียดการทำงาน” และเปิดเฉพาะสิ่งที่จำเป็นให้ผู้ใช้"
+ },
+ {
+  "src_line": 1041,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "หลักการสำคัญของ OOP",
+  "sub_tag": "Abstraction",
+  "difficulty": "HARD",
+  "question_text": "ข้อใดเป็นเหตุผลที่ “ระบบใหญ่” มักใช้ Interface เป็นหลักในการออกแบบ?",
+  "code_snippet": null,
+  "choices": [
+   "เพราะ Interface ทำให้โค้ดสั้นที่สุด",
+   "เพราะช่วยให้เปลี่ยน implementation ได้โดยไม่กระทบส่วนที่เรียกใช้งาน",
+   "เพราะ Interface แทน Class ได้ทุกอย่าง",
+   "เพราะ Interface ไม่ต้องสร้าง object"
+  ],
+  "correctAnswer": "B",
+  "explanation": "Abstraction ผ่าน interface ทำให้ “ผู้ใช้ไม่ผูกกับวิธีทำงานจริง”"
+ },
+ {
+  "src_line": 1060,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "การเปรียบเทียบและประยุกต์ใช้ OOP",
+  "sub_tag": "การเปรียบเทียบ OOP กับ Procedural Programming",
+  "difficulty": "EASY",
+  "question_text": "การเขียนโปรแกรมแบบ Procedural Programming มักจะเน้นความสำคัญที่สิ่งใดเป็นหลัก?",
+  "code_snippet": null,
+  "choices": [
+   "ข้อมูล (Data)",
+   "วัตถุ (Object)",
+   "ขั้นตอนการทำงาน (Procedure/Function)",
+   "การซ่อนข้อมูล (Encapsulation)"
+  ],
+  "correctAnswer": "C",
+  "explanation": "Procedural เน้นลำดับก่อน-หลัง และการทำงานของฟังก์ชันจากบนลงล่าง"
+ },
+ {
+  "src_line": 1074,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "การเปรียบเทียบและประยุกต์ใช้ OOP",
+  "sub_tag": "การเปรียบเทียบ OOP กับ Procedural Programming",
+  "difficulty": "EASY",
+  "question_text": "Procedural Programming ให้ความสำคัญกับสิ่งใดเป็นอันดับแรก?",
+  "code_snippet": null,
+  "choices": [
+   "วัตถุและความสัมพันธ์ระหว่างวัตถุ",
+   "ลำดับขั้นตอนการทำงาน (Algorithm)",
+   "การซ่อนรายละเอียดข้อมูล",
+   "การสร้างแม่แบบ (Class)"
+  ],
+  "correctAnswer": "B",
+  "explanation": "Procedural เน้นที่ \"กระบวนการ\" หรือ \"ขั้นตอน\" เพื่อให้ได้ผลลัพธ์ตามที่ต้องการ"
+ },
+ {
+  "src_line": 1089,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "การเปรียบเทียบและประยุกต์ใช้ OOP",
+  "sub_tag": "การเปรียบเทียบ OOP กับ Procedural Programming",
+  "difficulty": "EASY",
+  "question_text": "ข้อใดเป็นลักษณะของ Procedural Programming",
+  "code_snippet": null,
+  "choices": [
+   "ใช้ object เป็นศูนย์กลางของระบบ",
+   "ใช้ class และ inheritance เป็นหลัก",
+   "ใช้ polymorphism เพื่อเปลี่ยนพฤติกรรม",
+   "ทำงานตามลำดับขั้นตอนของคำสั่งในโปรแกรม"
+  ],
+  "correctAnswer": "D",
+  "explanation": "Procedural ทำงานเป็นลำดับขั้นตอน"
+ },
+ {
+  "src_line": 1108,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "การเปรียบเทียบและประยุกต์ใช้ OOP",
+  "sub_tag": "การนำ OOP ไปใช้จริง",
+  "difficulty": "EASY",
+  "question_text": "หากคุณต้องการสร้างระบบ \"ห้องสมุด\" สิ่งใดต่อไปนี้ควรถูกออกแบบให้เป็น Object (วัตถุ) มากที่สุด?",
+  "code_snippet": null,
+  "choices": [
+   "การเดินไปที่ชั้นหนังสือ",
+   "หนังสือแต่ละเล่ม",
+   "ความเงียบในห้องสมุด",
+   "เวลาเปิด-ปิดของห้องสมุด"
+  ],
+  "correctAnswer": "B",
+  "explanation": "ใน OOP เราจะมองสิ่งที่มีตัวตนและข้อมูล (เช่น ชื่อหนังสือ, ผู้แต่ง) ให้เป็นวัตถุ เพื่อจัดการข้อมูลได้ง่าย"
+ },
+ {
+  "src_line": 1124,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "การเปรียบเทียบและประยุกต์ใช้ OOP",
+  "sub_tag": "การนำ OOP ไปใช้จริง",
+  "difficulty": "EASY",
+  "question_text": "ถ้า \"แม่พิมพ์ขนมครก\" คือ Class ข้อใดคือ Object?",
+  "code_snippet": null,
+  "choices": [
+   "เตาแก๊ส",
+   "วิธีการแคะขนม",
+   "ขนมครกแต่ละชิ้นที่แคะออกมา",
+   "คนขายขนมครก"
+  ],
+  "correctAnswer": "C",
+  "explanation": "Class คือแม่แบบ (แม่พิมพ์) ส่วน Object คือสิ่งที่ถูกสร้างออกมาจากแม่แบบนั้น (ชิ้นขนม)"
+ },
+ {
+  "src_line": 1138,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "การเปรียบเทียบและประยุกต์ใช้ OOP",
+  "sub_tag": "การนำ OOP ไปใช้จริง",
+  "difficulty": "EASY",
+  "question_text": "หากวัตถุคือ \"โทรศัพท์มือถือ\" สิ่งใดต่อไปนี้คือ Method (พฤติกรรม)?",
+  "code_snippet": null,
+  "choices": [
+   "ขนาดหน้าจอ",
+   "ความจุแบตเตอรี่",
+   "การโทรออก (Call)",
+   "รุ่นโทรศัพท์"
+  ],
+  "correctAnswer": "C",
+  "explanation": "Method คือสิ่งที่วัตถุสามารถ \"ทำได้\" หรือพฤติกรรมของมัน (เช่น โทรออก, ส่งข้อความ)"
+ },
+ {
+  "src_line": 1154,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "การเปรียบเทียบและประยุกต์ใช้ OOP",
+  "sub_tag": "การเปรียบเทียบ OOP กับ Procedural Programming",
+  "difficulty": "MEDIUM",
+  "question_text": "ข้อใดคือความแตกต่างหลักในการจัดการข้อมูล (Data) ระหว่าง Procedural และ OOP?",
+  "code_snippet": null,
+  "choices": [
+   "Procedural มักใช้ Global Data ที่เข้าถึงได้จากทุกที่ ส่วน OOP เน้นจำกัดการเข้าถึงในวัตถุ",
+   "Procedural เน้นซ่อนข้อมูล แต่ OOP เปิดเผยข้อมูลทั้งหมด",
+   "Procedural ใช้ข้อมูลได้เฉพาะตัวเลข ส่วน OOP ใช้ได้ทุกอย่าง",
+   "ไม่มีความแตกต่างกันเลย"
+  ],
+  "correctAnswer": "A",
+  "explanation": "OOP เน้นเรื่องความปลอดภัยของข้อมูล (Encapsulation) มากกว่าแบบ Procedural"
+ },
+ {
+  "src_line": 1168,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "การเปรียบเทียบและประยุกต์ใช้ OOP",
+  "sub_tag": "การเปรียบเทียบ OOP กับ Procedural Programming",
+  "difficulty": "MEDIUM",
+  "question_text": "ข้อใดอธิบายความแตกต่างระหว่าง OOP และ Procedural ได้ถูกต้องที่สุด?",
+  "code_snippet": null,
+  "choices": [
+   "OOP เน้นขั้นตอน ส่วน Procedural เน้นวัตถุ",
+   "OOP เน้นการรวมข้อมูลและพฤติกรรมไว้ใน Object ส่วน Procedural เน้นลำดับการทำงานผ่าน Function",
+   "Procedural ใช้ข้อมูลได้มากกว่า OOP",
+   "OOP ไม่มีการใช้ Function"
+  ],
+  "correctAnswer": "B",
+  "explanation": "OOP มองระบบเป็นกลุ่มของวัตถุ ส่วน Procedural มองเป็นลำดับของกระบวนการ"
+ },
+ {
+  "src_line": 1184,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "การเปรียบเทียบและประยุกต์ใช้ OOP",
+  "sub_tag": "การเปรียบเทียบ OOP กับ Procedural Programming",
+  "difficulty": "MEDIUM",
+  "question_text": "พิจารณาสถานการณ์ต่อไปนี้\nระบบมีหลายโมดูล มีผู้พัฒนาหลายคน ต้องแก้ไขและเพิ่มฟีเจอร์เป็นประจำ แนวทางใดเหมาะสมที่สุด?",
+  "code_snippet": null,
+  "choices": [
+   "Procedural เพราะเขียนง่ายกว่า",
+   "Procedural เพราะใช้ Function ได้มากกว่า",
+   "OOP เพราะช่วยแบ่งความรับผิดชอบของระบบได้ชัดเจน",
+   "ไม่มีแนวทางใดเหมาะสม"
+  ],
+  "correctAnswer": "C",
+  "explanation": "ระบบขนาดใหญ่ที่มีการเปลี่ยนแปลงบ่อยเหมาะกับ OOP มากกว่า"
+ },
+ {
+  "src_line": 1199,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "การเปรียบเทียบและประยุกต์ใช้ OOP",
+  "sub_tag": "การเปรียบเทียบ OOP กับ Procedural Programming",
+  "difficulty": "MEDIUM",
+  "question_text": "หากต้องพัฒนาระบบเครื่องคิดเลขที่มีเพียงการรับตัวเลข คำนวณ และแสดงผลตามลำดับขั้นตอนโดยแทบไม่มีการขยายระบบในอนาคต แนวทางใดเหมาะสมที่สุด?",
+  "code_snippet": null,
+  "choices": [
+   "OOP เพราะต้องสร้าง Class เสมอ",
+   "Procedural เพราะลำดับการทำงานชัดเจนและไม่ซับซ้อน",
+   "OOP เพราะมี Encapsulation",
+   "ทั้งสองแบบใช้ไม่ได้"
+  ],
+  "correctAnswer": "B",
+  "explanation": "งานที่มีขั้นตอนการทำงานตรงไปตรงมาและไม่ซับซ้อน มักเหมาะกับ Procedural มากกว่า"
+ },
+ {
+  "src_line": 1217,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "การเปรียบเทียบและประยุกต์ใช้ OOP",
+  "sub_tag": "การนำ OOP ไปใช้จริง",
+  "difficulty": "MEDIUM",
+  "question_text": "ระบบร้านค้าออนไลน์มี Class Product หากมีสินค้า 100 รายการ สิ่งใดถูกต้อง?",
+  "code_snippet": null,
+  "choices": [
+   "ต้องสร้าง Product 100 Class",
+   "Product คือ Object และสินค้าแต่ละชิ้นคือ Class",
+   "Product คือ Class และสินค้าแต่ละรายการคือ Object",
+   "Product เป็น Method"
+  ],
+  "correctAnswer": "C",
+  "explanation": "Class เป็นแม่แบบ ส่วน Object เป็นสิ่งที่ถูกสร้างจากแม่แบบนั้น"
+ },
+ {
+  "src_line": 1232,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "การเปรียบเทียบและประยุกต์ใช้ OOP",
+  "sub_tag": "การนำ OOP ไปใช้จริง",
+  "difficulty": "MEDIUM",
+  "question_text": "ระบบ Food Delivery มี Rider, Customer และ Restaurant การแยกเป็นหลาย Class มีข้อดีสำคัญอย่างไร?",
+  "code_snippet": null,
+  "choices": [
+   "ทำให้ข้อมูลทุกอย่างรวมอยู่ในตัวแปรเดียว",
+   "ช่วยแบ่งความรับผิดชอบของแต่ละส่วนอย่างชัดเจน",
+   "ทำให้ไม่ต้องสร้าง Object",
+   "ช่วยลดจำนวน Method ให้เหลือศูนย์"
+  ],
+  "correctAnswer": "B",
+  "explanation": "แต่ละ Class มีหน้าที่เฉพาะของตนเอง ทำให้ระบบเข้าใจและดูแลรักษาได้ง่าย"
+ },
+ {
+  "src_line": 1247,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "การเปรียบเทียบและประยุกต์ใช้ OOP",
+  "sub_tag": "การนำ OOP ไปใช้จริง",
+  "difficulty": "MEDIUM",
+  "question_text": "บริษัทกำลังพัฒนาระบบบริหารโรงพยาบาล โดยมีข้อมูลของผู้ป่วย แพทย์ ห้องตรวจ และการนัดหมายจำนวนมาก เหตุผลใดทำให้ OOP เหมาะสมกว่าการเขียนแบบ Procedural?",
+  "code_snippet": null,
+  "choices": [
+   "เพราะ OOP ไม่ใช้ตัวแปร",
+   "เพราะ OOP ช่วยแบ่งระบบออกเป็นส่วนย่อยที่มีความรับผิดชอบชัดเจนและขยายต่อได้ง่าย",
+   "เพราะ OOP ไม่ต้องใช้ Function",
+   "เพราะ OOP ทำงานเร็วกว่าเสมอ"
+  ],
+  "correctAnswer": "B",
+  "explanation": "ระบบขนาดใหญ่ที่มีหลาย Entity และความสัมพันธ์ซับซ้อน เหมาะกับ OOP เพราะช่วยจัดโครงสร้างและดูแลรักษาระบบได้ง่ายกว่าในระยะยาว."
+ },
+ {
+  "src_line": 1263,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "การเปรียบเทียบและประยุกต์ใช้ OOP",
+  "sub_tag": "การนำ OOP ไปใช้จริง",
+  "difficulty": "MEDIUM",
+  "question_text": "ระบบเช่ารถต้องจัดเก็บข้อมูล เช่น ยี่ห้อ รุ่น สี และทะเบียนรถ พร้อมทั้งสามารถสตาร์ทรถหรือหยุดรถได้ การออกแบบใดเหมาะสมที่สุดตามแนวคิด OOP?",
+  "code_snippet": null,
+  "choices": [
+   "เก็บข้อมูลทั้งหมดไว้ใน Global Variable",
+   "สร้าง Class Car เพื่อเก็บข้อมูลและพฤติกรรมของรถไว้ด้วยกัน",
+   "สร้าง Function เพียงตัวเดียวจัดการทุกอย่าง",
+   "เก็บข้อมูลรถทั้งหมดใน Array เดียว"
+  ],
+  "correctAnswer": "B",
+  "explanation": "OOP เน้นการรวมข้อมูล (Attribute) และพฤติกรรม (Method) ที่เกี่ยวข้องไว้ใน Class เดียวกัน"
+ },
+ {
+  "src_line": 1281,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "การเปรียบเทียบและประยุกต์ใช้ OOP",
+  "sub_tag": "การเปรียบเทียบ OOP กับ Procedural Programming",
+  "difficulty": "HARD",
+  "question_text": "หากระบบมีความต้องการเปลี่ยนแปลงบ่อยและเพิ่มประเภทข้อมูลใหม่ทุกภาคการศึกษา แนวทางใดเหมาะสมกว่า",
+  "code_snippet": null,
+  "choices": [
+   "Procedural เพราะใช้ Function เป็นหลัก",
+   "OOP เพราะรองรับการขยายระบบได้ดีกว่า",
+   "Procedural เพราะไม่ต้องสร้าง Class",
+   "ทั้งสองไม่มีความแตกต่าง"
+  ],
+  "correctAnswer": "B",
+  "explanation": "OOP เหมาะกับระบบที่มีการเปลี่ยนแปลงและขยายตัวในอนาคต"
+ },
+ {
+  "src_line": 1297,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "การเปรียบเทียบและประยุกต์ใช้ OOP",
+  "sub_tag": "การเปรียบเทียบ OOP กับ Procedural Programming",
+  "difficulty": "HARD",
+  "question_text": "ทีมพัฒนาพบว่าการแก้ไขฟังก์ชันหนึ่งในระบบ Procedural ส่งผลกระทบต่อหลายส่วนโดยไม่คาดคิด สาเหตุที่เป็นไปได้มากที่สุดคือข้อใด",
+  "code_snippet": null,
+  "choices": [
+   "Logic หลายส่วนพึ่งพาฟังก์ชันเดียวกันมากเกินไป",
+   "มี Class มากเกินไป",
+   "มี Object มากเกินไป",
+   "ใช้ Inheritance มากเกินไป"
+  ],
+  "correctAnswer": "A",
+  "explanation": "Procedural มักเกิดการพึ่งพากันสูงเมื่อระบบขยายตัว"
+ },
+ {
+  "src_line": 1313,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "การเปรียบเทียบและประยุกต์ใช้ OOP",
+  "sub_tag": "การเปรียบเทียบ OOP กับ Procedural Programming",
+  "difficulty": "HARD",
+  "question_text": "ระบบหนึ่งมีการเพิ่มประเภทผู้ใช้งานใหม่ทุกปี หากใช้ Procedural อาจต้องแก้ไขหลายฟังก์ชัน แต่หากใช้ OOP สามารถเพิ่ม Class ใหม่ได้ ข้อใดอธิบายความแตกต่างนี้ได้ดีที่สุด",
+  "code_snippet": null,
+  "choices": [
+   "OOP ทำให้ใช้หน่วยความจำน้อยกว่า",
+   "OOP รองรับการขยายระบบได้ง่ายกว่า",
+   "OOP ไม่ต้องใช้ Method",
+   "Procedural ไม่สามารถเพิ่มฟีเจอร์ได้"
+  ],
+  "correctAnswer": "B",
+  "explanation": "OOP ออกแบบมาเพื่อรองรับการเปลี่ยนแปลงในอนาคต"
+ },
+ {
+  "src_line": 1331,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "การเปรียบเทียบและประยุกต์ใช้ OOP",
+  "sub_tag": "การนำ OOP ไปใช้จริง",
+  "difficulty": "HARD",
+  "question_text": "ระบบร้านอาหารมีเมนูอาหารหลายประเภท เช่น อาหารจานหลัก เครื่องดื่ม และของหวาน โดยทุกประเภทต้องมีชื่อและราคา แต่มีวิธีคำนวณโปรโมชั่นต่างกัน แนวทางใดเหมาะสมที่สุด",
+  "code_snippet": null,
+  "choices": [
+   "ใช้ฟังก์ชันเดียวคำนวณทุกประเภท",
+   "ใช้ if-else แยกตามประเภทเมนู",
+   "สร้างคลาส Menu เป็นคลาสแม่ และให้แต่ละประเภท Override วิธีคำนวณโปรโมชั่น",
+   "ใช้ Global Variable เก็บโปรโมชั่นทั้งหมด"
+  ],
+  "correctAnswer": "C",
+  "explanation": "ข้อมูลร่วมอยู่ในคลาสแม่ ส่วนพฤติกรรมที่ต่างกันใช้ Polymorphism"
+ },
+ {
+  "src_line": 1347,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "การเปรียบเทียบและประยุกต์ใช้ OOP",
+  "sub_tag": "การนำ OOP ไปใช้จริง",
+  "difficulty": "HARD",
+  "question_text": "ระบบจัดส่งสินค้าเดิมรองรับเฉพาะ Truck แต่ในอนาคตต้องรองรับ Ship และ Airplane ด้วย หากต้องการลดการแก้ไขโค้ดเดิม ควรออกแบบอย่างไร",
+  "code_snippet": null,
+  "choices": [
+   "เพิ่ม if-else ทุกครั้งที่มียานพาหนะใหม่",
+   "สร้างคลาส Vehicle และให้ Truck, Ship, Airplane สืบทอด",
+   "ใช้ตัวแปร String เก็บประเภทการขนส่ง",
+   "สร้างฟังก์ชันใหม่ทุกครั้ง"
+  ],
+  "correctAnswer": "B",
+  "explanation": "การสืบทอดช่วยให้เพิ่มประเภทใหม่ได้ง่าย"
+ },
+ {
+  "src_line": 1364,
+  "question_type": "MULTIPLE_CHOICE",
+  "tag": "การเปรียบเทียบและประยุกต์ใช้ OOP",
+  "sub_tag": "การนำ OOP ไปใช้จริง",
+  "difficulty": "HARD",
+  "question_text": "ระบบจัดการพนักงานต้องการให้ข้อมูลเงินเดือนสามารถแก้ไขได้เฉพาะฝ่าย HR เท่านั้น การออกแบบแบบใดเหมาะสมที่สุด",
+  "code_snippet": null,
+  "choices": [
+   "กำหนดเงินเดือนเป็น Public Variable",
+   "ให้ทุกคลาสเข้าถึงข้อมูลได้โดยตรง",
+   "ซ่อนข้อมูลเงินเดือนและกำหนด Method สำหรับแก้ไข",
+   "ใช้ Global Variable เก็บเงินเดือน"
+  ],
+  "correctAnswer": "C",
+  "explanation": "Encapsulation ช่วยควบคุมสิทธิ์การเข้าถึงข้อมูล"
+ }
+]

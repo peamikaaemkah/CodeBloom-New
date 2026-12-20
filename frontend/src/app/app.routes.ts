@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { Home } from './pages/home/home';
+import { ResetPassword } from './pages/auth/reset-password/reset-password';
 import { authGuard } from './core/guards/auth.guard';
 import { LearnerLayoutComponent } from './pages/learner/layout/learner-layout.component';
 import { LearnerDashboardComponent } from './pages/learner/dashboard/learner-dashboard.component';
@@ -15,6 +16,7 @@ import { AdminDashboardComponent } from './pages/admin/dashboard/admin-dashboard
 import { AdminLessonsComponent } from './pages/admin/lessons/admin-lessons.component';
 import { AdminTagsComponent } from './pages/admin/tags/admin-tags.component';
 import { AdminQuestionsComponent } from './pages/admin/questions/admin-questions.component';
+import { AdminStudentsPageComponent } from './pages/admin/students/admin-students-page.component';
 
 export const routes: Routes = [
   {
@@ -25,6 +27,10 @@ export const routes: Routes = [
   {
     path: 'home',
     component: Home
+  },
+  {
+    path: 'reset-password',
+    component: ResetPassword
   },
   {
     path: 'app',
@@ -54,6 +60,7 @@ export const routes: Routes = [
     children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       { path: 'dashboard', component: AdminDashboardComponent },
+      { path: 'students', component: AdminStudentsPageComponent },
       { path: 'lessons', component: AdminLessonsComponent },
       { path: 'tags', component: AdminTagsComponent },
       { path: 'questions', component: AdminQuestionsComponent },

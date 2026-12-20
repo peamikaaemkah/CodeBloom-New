@@ -135,22 +135,17 @@ async function seedContent() {
   if (!pretest) {
     await prisma.quiz.create({ data: { typeId: types.PRETEST, lessonId: null, quizName: "แบบทดสอบก่อนเรียน (Pre-test)" } });
   }
-  const exerciseQuizByLesson = new Map();
   for (const [orderIndex, lessonId] of lessonIdByOrder) {
     let quiz = await prisma.quiz.findFirst({ where: { typeId: types.EXERCISE, lessonId }, orderBy: { quizId: "asc" } });
     quizN.hit(!quiz);
     if (!quiz) {
       quiz = await prisma.quiz.create({ data: { typeId: types.EXERCISE, lessonId, quizName: `แบบฝึกหัด บทที่ ${orderIndex}` } });
     }
-    exerciseQuizByLesson.set(lessonId, quiz.quizId);
   }
 
   // Questions (matched by questionData.legacyQuestionId)
   const levels = Object.fromEntries(
     (await prisma.difficultyLevel.findMany()).map((l) => [l.levelName, l.levelId])
-  );
-  const lessonOfTag = new Map(
-    (await prisma.lessonTag.findMany()).map((lt) => [lt.tagId, lt.lessonId])
   );
   const qN = counter();
   for (const q of content.questions) {
@@ -176,7 +171,6 @@ async function seedContent() {
         explanation: q.explanation,
         tagId,
         levelId: levels[q.level] ?? levels.MEDIUM,
-        quizId: tagId ? exerciseQuizByLesson.get(lessonOfTag.get(tagId)) ?? null : null,
       },
     });
   }

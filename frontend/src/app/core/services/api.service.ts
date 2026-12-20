@@ -70,9 +70,10 @@ export class ApiService {
     return this.cachedGet(`lesson:${id}`, `${this.BASE}/learner/lessons/${id}`);
   }
 
-  completeLessonReading(id: number): Observable<any> {
+  /** Marks one sub-topic of a chapter as read (the chapter Exercise opens once all are read). */
+  markSubLessonRead(lessonId: number, subLessonId: number): Observable<any> {
     return this.http
-      .post(`${this.BASE}/learner/lessons/${id}/complete-reading`, {}, { headers: this.auth.getAuthHeaders() })
+      .post(`${this.BASE}/learner/lessons/${lessonId}/sub-lessons/${subLessonId}/read`, {}, { headers: this.auth.getAuthHeaders() })
       .pipe(tap(() => this.invalidateCache()));
   }
 
@@ -98,10 +99,11 @@ export class ApiService {
     return this.http.post(`${this.BASE}/quiz/final-test/start`, {}, { headers: this.auth.getAuthHeaders() });
   }
 
-  submitSessionAnswer(sessionId: number, questionId: number, selectedOption: string): Observable<any> {
+  /** answer: an option key (multiple choice) or {matches} / {answerText} for the other formats */
+  submitSessionAnswer(sessionId: number, questionId: number, answer: string | any): Observable<any> {
     return this.http.post(
       `${this.BASE}/quiz/sessions/${sessionId}/answer`,
-      { questionId, selectedOption },
+      { questionId, ...this.answerBody(answer) },
       { headers: this.auth.getAuthHeaders() }
     );
   }
@@ -127,11 +129,19 @@ export class ApiService {
     return this.cachedGet(key, `${this.BASE}/quiz/question-bank`, params);
   }
 
-  submitQuestionBankAnswer(questionId: number, selectedOption: string): Observable<any> {
+  /** Request body for an answer: {selectedOption} | {matches} | {answerText} */
+  answerBody(answer: string | any): any {
+    if (typeof answer === 'string') return { selectedOption: answer };
+    if (answer?.matches) return { matches: answer.matches };
+    if (answer && 'answer_text' in answer) return { answerText: answer.answer_text };
+    return {};
+  }
+
+  submitQuestionBankAnswer(questionId: number, answer: string | any): Observable<any> {
     return this.http
       .post(
         `${this.BASE}/quiz/question-bank/${questionId}/submit`,
-        { selectedOption },
+        this.answerBody(answer),
         { headers: this.auth.getAuthHeaders() }
       )
       .pipe(tap(() => this.invalidateCache()));
@@ -152,12 +162,6 @@ export class ApiService {
 
   getAdminLessons(): Observable<any> {
     return this.cachedGet('admin-lessons', `${this.BASE}/admin/lessons`);
-  }
-
-  createAdminLesson(payload: any): Observable<any> {
-    return this.http
-      .post(`${this.BASE}/admin/lessons`, payload, { headers: this.auth.getAuthHeaders() })
-      .pipe(tap(() => this.invalidateCache()));
   }
 
   updateAdminLesson(id: number, payload: any): Observable<any> {
@@ -182,6 +186,12 @@ export class ApiService {
       .pipe(tap(() => this.invalidateCache()));
   }
 
+  updateAdminTag(id: number, payload: any): Observable<any> {
+    return this.http
+      .put(`${this.BASE}/admin/tags/${id}`, payload, { headers: this.auth.getAuthHeaders() })
+      .pipe(tap(() => this.invalidateCache()));
+  }
+
   deleteAdminTag(id: number): Observable<any> {
     return this.http
       .delete(`${this.BASE}/admin/tags/${id}`, { headers: this.auth.getAuthHeaders() })
@@ -194,6 +204,7 @@ export class ApiService {
     if (filters.tagId) params = params.set('tagId', String(filters.tagId));
     if (filters.difficulty) params = params.set('difficulty', filters.difficulty);
     if (filters.search) params = params.set('search', filters.search);
+    if (filters.type) params = params.set('type', filters.type);
 
     const key = `admin-questions:${params.toString()}`;
     return this.cachedGet(key, `${this.BASE}/admin/questions`, params);
@@ -214,6 +225,46 @@ export class ApiService {
   deleteAdminQuestion(id: number): Observable<any> {
     return this.http
       .delete(`${this.BASE}/admin/questions/${id}`, { headers: this.auth.getAuthHeaders() })
+      .pipe(tap(() => this.invalidateCache()));
+  }
+
+  /* ---------- Admin: learner accounts ---------- */
+  getAdminStudents(filters: { search?: string; status?: string } = {}): Observable<any> {
+    let params = new HttpParams();
+    if (filters.search) params = params.set('search', filters.search);
+    if (filters.status) params = params.set('status', filters.status);
+    return this.http.get(`${this.BASE}/admin/students`, { headers: this.auth.getAuthHeaders(), params });
+  }
+
+  getAdminStudent(id: number): Observable<any> {
+    return this.http.get(`${this.BASE}/admin/students/${id}`, { headers: this.auth.getAuthHeaders() });
+  }
+
+  createAdminStudent(payload: any): Observable<any> {
+    return this.http
+      .post(`${this.BASE}/admin/students`, payload, { headers: this.auth.getAuthHeaders() })
+      .pipe(tap(() => this.invalidateCache()));
+  }
+
+  updateAdminStudent(id: number, payload: any): Observable<any> {
+    return this.http
+      .put(`${this.BASE}/admin/students/${id}`, payload, { headers: this.auth.getAuthHeaders() })
+      .pipe(tap(() => this.invalidateCache()));
+  }
+
+  /** Soft delete. The admin types the learner's username to confirm. */
+  deleteAdminStudent(id: number, confirmUsername: string): Observable<any> {
+    return this.http
+      .request('DELETE', `${this.BASE}/admin/students/${id}`, {
+        headers: this.auth.getAuthHeaders(),
+        body: { confirmUsername },
+      })
+      .pipe(tap(() => this.invalidateCache()));
+  }
+
+  restoreAdminStudent(id: number): Observable<any> {
+    return this.http
+      .post(`${this.BASE}/admin/students/${id}/restore`, {}, { headers: this.auth.getAuthHeaders() })
       .pipe(tap(() => this.invalidateCache()));
   }
 }
