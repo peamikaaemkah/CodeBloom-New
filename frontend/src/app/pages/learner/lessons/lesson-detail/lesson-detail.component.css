@@ -1,21 +1,63 @@
-.lesson-body-text {
-  white-space: pre-line;
-  line-height: 1.75;
+.lesson-body-text { white-space: pre-line; line-height: 1.75; }
+
+/* Lesson reader (from the CodeBloom lesson page design): stepper on the left, one sub-lesson on the right */
+.rd { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 28px; align-items: start; margin: 4px 0 48px; }
+.rd-side { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px 20px; position: sticky; top: 84px; }
+.rd-unit { font-size: 13px; color: #2563eb; font-weight: 600; margin-bottom: 4px; }
+.rd-ctitle { font-weight: 600; font-size: 16px; line-height: 1.55; margin-bottom: 18px; color: #0f172a; }
+.rd-ctitle span { display: block; font-weight: 400; font-size: 13px; color: #64748b; }
+.rd-steps { position: relative; display: flex; flex-direction: column; gap: 4px; }
+.rd-step { position: relative; border: 0; background: transparent; border-radius: 10px; padding: 9px 10px; text-align: left; font: inherit; font-size: 13.5px; display: flex; align-items: center; gap: 12px; cursor: pointer; color: #334155; line-height: 1.45; transition: background .15s ease, color .15s ease; }
+.rd-step:hover { background: #f8fafc; }
+.rd-step.active { background: #eff6ff; color: #2563eb; font-weight: 600; }
+.rd-step:not(:last-child)::before { content: ""; position: absolute; left: 23px; top: 36px; bottom: -10px; width: 0; border-left: 1.5px dashed #cbd5e1; z-index: 1; }
+.rd-step.done:not(:last-child)::before { border-left-color: #63b846; }
+.rd-node { position: relative; z-index: 2; width: 28px; height: 28px; flex-shrink: 0; display: grid; place-items: center; background: #fff; border-radius: 50%; }
+.rd-node svg { width: 28px; height: 28px; display: block; }
+.rd-node .ring-bg { fill: #fff; stroke: #cbd5e1; stroke-width: 1.5; }
+.rd-step.active .ring-bg { stroke: #2563eb; stroke-width: 2.2; }
+.rd-node .chev { fill: none; stroke: #63b846; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.rd-step.active .chev { opacity: 0; }
+.rd-node .check { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: scale(.7); transform-origin: 50% 50%; transition: opacity .2s ease, transform .25s cubic-bezier(.34,1.56,.64,1); }
+.rd-step.done .ring-bg { fill: #63b846; stroke: #63b846; }
+.rd-step.done .check { opacity: 1; transform: scale(1); }
+.rd-step.done .chev { opacity: 0; }
+.rd-node .ring-prog { fill: none; stroke: #63b846; stroke-width: 2.4; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dashoffset .15s linear; }
+.rd-step.done .ring-prog { opacity: 0; }
+.rd-step.in-progress .chev { opacity: 0; }
+
+/* Reading progress bar on top + back-to-top button */
+.rd-topbar { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: #2563eb; z-index: 1100; transition: width .12s linear; pointer-events: none; }
+.rd-totop { position: fixed; right: 24px; bottom: 24px; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: #1e293b; border: 1px solid #cbd5e1; font-size: 18px; font-weight: 500; cursor: pointer; box-shadow: 0 2px 8px rgba(15, 23, 42, .08); opacity: 0; pointer-events: none; transform: translateY(10px); transition: opacity .2s ease, transform .2s ease; z-index: 1050; }
+.rd-totop.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.rd-totop:hover { border-color: #2563eb; color: #2563eb; }
+@media (prefers-reduced-motion: reduce) { .rd-topbar, .rd-totop, .rd-node .ring-prog { transition: none; } }
+.rd-prog { margin-top: 18px; padding-top: 14px; border-top: 1px solid #e2e8f0; }
+.rd-bar { height: 6px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-bottom: 8px; }
+.rd-bar i { display: block; height: 100%; background: #63b846; transition: width .3s ease; }
+.rd-muted { color: #64748b; font-size: 12.5px; }
+.rd-back { display: block; text-align: center; margin-top: 14px; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 9px 12px; color: #475569; font-size: 13.5px; font-weight: 500; text-decoration: none; transition: border-color .15s, color .15s, background .15s; }
+.rd-back:hover { border-color: #2563eb; color: #2563eb; background: #eff6ff; }
+
+.rd-main { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 40px 48px; min-height: 640px; min-width: 0; }
+.rd-crumb { color: #64748b; font-size: 13px; margin-bottom: 10px; }
+.rd-crumb a { color: inherit; text-decoration: none; }
+.rd-crumb a:hover { color: #2563eb; text-decoration: underline; }
+.rd-eyebrow { font-size: 13px; color: #2563eb; font-weight: 600; }
+.rd-main h1 { font-size: 25px; font-weight: 600; margin: 4px 0 6px; line-height: 1.45; color: #0f172a; }
+.rd-subtitle { color: #64748b; font-size: 14px; margin: 0 0 20px; }
+.rd-rule { border: 0; border-top: 1px solid #e2e8f0; margin: 20px 0 28px; opacity: 1; }
+.rd-actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 36px; padding-top: 20px; border-top: 1px solid #e2e8f0; }
+.rd-btn { border: 0; border-radius: 10px; padding: 11px 20px; font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; transition: background .15s ease; }
+.rd-btn.primary { background: #2563eb; color: #fff; }
+.rd-btn.primary:hover:not(:disabled) { background: #1d4ed8; }
+.rd-btn.secondary { background: #f1f5f9; color: #334155; }
+.rd-btn.secondary:hover:not(:disabled) { background: #e2e8f0; }
+.rd-btn:disabled { opacity: .45; cursor: not-allowed; }
+.rd-next { margin-top: 22px; padding: 18px 20px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; }
+
+@media (max-width: 991.98px) {
+  .rd { grid-template-columns: 1fr; }
+  .rd-side { position: static; }
+  .rd-main { padding: 28px 22px; }
 }
-
-/* Study steps (read -> Exercise -> Quiz) */
-.ld-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-@media (max-width: 767.98px) { .ld-steps { grid-template-columns: 1fr; } }
-.ld-step { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
-.ld-step b { display: block; font-family: var(--font-head); font-size: 14.5px; color: var(--ink); }
-.ld-step small { display: block; font-size: 12.5px; color: var(--t3); }
-.ld-step .n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; background: var(--blue); color: #fff; font-weight: 700; font-size: 13px; }
-.ld-step.done { border-color: var(--ok-b); background: #F0FDF4; }
-.ld-step.done .n { background: var(--ok-5); }
-.ld-step.locked .n { background: var(--line-2); color: var(--t4); border: 1px solid var(--line); }
-.ld-step.locked b { color: var(--t3); }
-
-.ld-toc { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: #fff; font-family: var(--font-body); font-size: 14px; color: var(--ink-8); cursor: pointer; transition: border-color .15s, background .15s; }
-.ld-toc:hover { border-color: var(--blue-3); background: var(--blue-f); }
-.ld-toc-n { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--line-2); color: var(--t2); font-size: 12px; font-weight: 700; flex-shrink: 0; }
-.ld-toc.read .ld-toc-n { background: var(--ok-5); color: #fff; }

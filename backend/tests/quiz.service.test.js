@@ -1,6 +1,13 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { resolveCorrectKey, formatOptions, isValidOptionKey } = require("../src/services/quiz.service");
+const {
+  resolveCorrectKey,
+  formatOptions,
+  isValidOptionKey,
+  pickBalancedByTag,
+  QUESTIONS_PER_ROUND,
+  EXERCISE_HINT_LIMIT,
+} = require("../src/services/quiz.service");
 
 const q = (correctAnswer, choices = ["public", "private", "protected", "static"]) => ({
   questionData: { choices },
@@ -51,4 +58,32 @@ test("formatOptions and isValidOptionKey follow the choices", () => {
   assert.equal(isValidOptionKey(question, "b"), true);
   assert.equal(isValidOptionKey(question, "C"), false);
   assert.equal(isValidOptionKey(question, 1), false);
+});
+
+// n questions of one tag, ids start at `from`
+const tagPool = (tagId, from, n) => Array.from({ length: n }, (_, i) => ({ questionId: from + i, tagId }));
+const countIn = (ids, from, n) => ids.filter((id) => id >= from && id < from + n).length;
+
+test("round rules: 40 / 10 / 20 / 40 questions and 3 AI hints per Exercise", () => {
+  assert.deepEqual(QUESTIONS_PER_ROUND, { PRETEST: 40, EXERCISE: 10, POSTTEST: 20, FINAL: 40 });
+  assert.equal(EXERCISE_HINT_LIMIT, 3);
+});
+
+test("pickBalancedByTag: spreads the round evenly over the tags, no repeats", () => {
+  const ids = pickBalancedByTag([...tagPool(1, 100, 40), ...tagPool(2, 200, 20), ...tagPool(3, 300, 20)], 20);
+  assert.equal(new Set(ids).size, 20);
+  for (const from of [100, 200, 300]) assert.ok([6, 7].includes(countIn(ids, from, 40)));
+});
+
+test("pickBalancedByTag: a short tag is fully used and topped up from the others", () => {
+  const ids = pickBalancedByTag([...tagPool(1, 100, 30), ...tagPool(2, 200, 3)], 20);
+  assert.equal(ids.length, 20);
+  assert.equal(countIn(ids, 200, 3), 3);
+});
+
+test("pickBalancedByTag: unseen questions first, seen ones only when needed", () => {
+  const seen = new Set([100, 101, 102]);
+  const pool = tagPool(1, 100, 6);
+  assert.deepEqual(pickBalancedByTag(pool, 3, seen).sort(), [103, 104, 105]);
+  assert.equal(pickBalancedByTag(pool, 20, seen).length, 6);
 });

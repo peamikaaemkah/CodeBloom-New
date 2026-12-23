@@ -1,0 +1,2253 @@
+[
+ {
+  "src_line": 5,
+  "tag": "พื้นฐานตัวแปรและชนิดข้อมูล",
+  "sub_tag": "ความหมายของตัวแปร",
+  "difficulty": "EASY",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "ข้อใดอธิบายความหมายของ “ตัวแปร ” ในการเขียนโปรแกรมได้ถูกต้องที่สุด",
+  "code_snippet": null,
+  "explanation": "ตัวแปรคือพื้นที่ในหน่วยความจำที่ใช้เก็บข้อมูล",
+  "choices": [
+   "พื้นที่สำหรับเก็บข้อมูลในหน่วยความจำ",
+   "คำสั่งที่ใช้แสดงผลข้อมูลออกทางหน้าจอ",
+   "เครื่องมือสำหรับคำนวณตัวเลขโดยอัตโนมัติ",
+   "โปรแกรมย่อยที่ใช้แก้ปัญหา"
+  ],
+  "correctAnswer": "A"
+ },
+ {
+  "src_line": 19,
+  "tag": "พื้นฐานตัวแปรและชนิดข้อมูล",
+  "sub_tag": "ความหมายของตัวแปร",
+  "difficulty": "EASY",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "ข้อใดเป็นการตั้งชื่อตัวแปรที่ถูกต้องตามหลักการตั้งชื่อในภาษาโปรแกรม",
+  "code_snippet": null,
+  "explanation": "ชื่อตัวแปรต้องไม่ขึ้นต้นด้วยตัวเลข และห้ามมีช่องว่าง",
+  "choices": [
+   "2score",
+   "score-total",
+   "score_total",
+   "score total"
+  ],
+  "correctAnswer": "C"
+ },
+ {
+  "src_line": 34,
+  "tag": "พื้นฐานตัวแปรและชนิดข้อมูล",
+  "sub_tag": "ความหมายของตัวแปร",
+  "difficulty": "EASY",
+  "question_type": "FILL_IN_BLANK",
+  "question_text": "ชื่อของตัวแปรใช้สำหรับ ______ ข้อมูลในโปรแกรม",
+  "code_snippet": null,
+  "explanation": "ชื่อตัวแปรใช้สำหรับอ้างอิงและเรียกใช้ข้อมูล",
+  "word_bank": [
+   "ลบ",
+   "เรียกใช้งาน",
+   "คัดลอก",
+   "เขียนทับ"
+  ],
+  "answers": [
+   "เรียกใช้งาน"
+  ]
+ },
+ {
+  "src_line": 52,
+  "tag": "พื้นฐานตัวแปรและชนิดข้อมูล",
+  "sub_tag": "ชนิดข้อมูลพื้นฐาน",
+  "difficulty": "EASY",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "หากต้องการเก็บ “อายุของนักเรียน” ซึ่งเป็นจำนวนเต็ม ควรเลือกใช้ชนิดข้อมูลใด",
+  "code_snippet": null,
+  "explanation": "int ใช้เก็บจำนวนเต็ม",
+  "choices": [
+   "float",
+   "string",
+   "int",
+   "boolean"
+  ],
+  "correctAnswer": "C"
+ },
+ {
+  "src_line": 66,
+  "tag": "พื้นฐานตัวแปรและชนิดข้อมูล",
+  "sub_tag": "ชนิดข้อมูลพื้นฐาน",
+  "difficulty": "EASY",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "ข้อใดเป็นค่าที่เหมาะสมสำหรับเก็บในตัวแปรชนิด float",
+  "code_snippet": null,
+  "explanation": "float ใช้เก็บค่าทศนิยม",
+  "choices": [
+   "25",
+   "\"25.5\"",
+   "25.5",
+   "true"
+  ],
+  "correctAnswer": "C"
+ },
+ {
+  "src_line": 81,
+  "tag": "พื้นฐานตัวแปรและชนิดข้อมูล",
+  "sub_tag": "ชนิดข้อมูลพื้นฐาน",
+  "difficulty": "EASY",
+  "question_type": "FILL_IN_BLANK",
+  "question_text": "ชนิดข้อมูล ______ ใช้เก็บค่าที่มีได้เพียง 2 ค่า คือ true หรือ false",
+  "code_snippet": null,
+  "explanation": null,
+  "word_bank": [
+   "boolean",
+   "int",
+   "char",
+   "double"
+  ],
+  "answers": [
+   "boolean"
+  ]
+ },
+ {
+  "src_line": 92,
+  "tag": "พื้นฐานตัวแปรและชนิดข้อมูล",
+  "sub_tag": "โครงสร้างข้อมูลแบบ Array",
+  "difficulty": "EASY",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "Array คือโครงสร้างข้อมูลที่มีลักษณะอย่างไร",
+  "code_snippet": null,
+  "explanation": "Array เก็บข้อมูลหลายค่าในตัวแปรเดียว",
+  "choices": [
+   "เก็บข้อมูลได้เพียงค่าเดียว",
+   "ใช้สำหรับแสดงผลข้อมูล",
+   "เก็บข้อมูลหลายค่าในตัวแปรเดียวกัน",
+   "ใช้คำนวณตัวเลขเท่านั้น"
+  ],
+  "correctAnswer": "C"
+ },
+ {
+  "src_line": 106,
+  "tag": "พื้นฐานตัวแปรและชนิดข้อมูล",
+  "sub_tag": "โครงสร้างข้อมูลแบบ Array",
+  "difficulty": "EASY",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "ข้อใดเป็นตัวอย่างของ Array อย่างถูกต้อง",
+  "code_snippet": null,
+  "explanation": "Array ต้องเก็บหลายค่าในตัวแปรเดียว",
+  "choices": [
+   "int a = 5",
+   "int score[3] = {10, 20, 30}",
+   "float x = 5.5",
+   "string name = \"A\""
+  ],
+  "correctAnswer": "B"
+ },
+ {
+  "src_line": 121,
+  "tag": "พื้นฐานตัวแปรและชนิดข้อมูล",
+  "sub_tag": "โครงสร้างข้อมูลแบบ Array",
+  "difficulty": "EASY",
+  "question_type": "FILL_IN_BLANK",
+  "question_text": "Index ของ Array เริ่มต้นที่ ______",
+  "code_snippet": null,
+  "explanation": "Array ในภาษาโปรแกรมส่วนใหญ่เริ่มที่ index 0",
+  "word_bank": [
+   "1",
+   "0",
+   "-1",
+   "2"
+  ],
+  "answers": [
+   "0"
+  ]
+ },
+ {
+  "src_line": 134,
+  "tag": "พื้นฐานตัวแปรและชนิดข้อมูล",
+  "sub_tag": "ความหมายของตัวแปร",
+  "difficulty": "MEDIUM",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "พิจารณาโค้ดต่อไปนี้\nค่าของตัวแปร x หลังจากทำงานจะเป็นค่าใด",
+  "code_snippet": "int x = 10;\nx = x + 5;",
+  "explanation": "ค่า x ถูกนำมาบวก 5 ทำให้เป็น 15",
+  "choices": [
+   "10",
+   "5",
+   "15",
+   "50"
+  ],
+  "correctAnswer": "C"
+ },
+ {
+  "src_line": 151,
+  "tag": "พื้นฐานตัวแปรและชนิดข้อมูล",
+  "sub_tag": "ความหมายของตัวแปร",
+  "difficulty": "MEDIUM",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "พิจารณาโค้ด\nข้อใดกล่าวถูกต้องเกี่ยวกับตัวแปร y",
+  "code_snippet": "int x = 10;\nint y = x;",
+  "explanation": "y ได้รับค่าจาก x ในขณะนั้น แต่เป็นคนละตัวแปร",
+  "choices": [
+   "y เก็บค่าที่คัดลอกจาก x",
+   "y จะเปลี่ยนค่าตาม x ตลอดเวลา",
+   "y เป็นตัวแปรเดียวกับ x",
+   "y ไม่สามารถใช้งานได้"
+  ],
+  "correctAnswer": "A"
+ },
+ {
+  "src_line": 170,
+  "tag": "พื้นฐานตัวแปรและชนิดข้อมูล",
+  "sub_tag": "ความหมายของตัวแปร",
+  "difficulty": "MEDIUM",
+  "question_type": "FILL_IN_BLANK",
+  "question_text": "ตัวแปร x ทำหน้าที่เก็บ ______ ที่สามารถเปลี่ยนค่าได้",
+  "code_snippet": "int x = 10;\nx = x + 5;",
+  "explanation": "ตัวแปรใช้เก็บข้อมูลที่สามารถเปลี่ยนแปลงได้",
+  "word_bank": [
+   "ข้อมูล",
+   "คำสั่ง",
+   "ฟังก์ชัน",
+   "คลาส"
+  ],
+  "answers": [
+   "ข้อมูล"
+  ]
+ },
+ {
+  "src_line": 182,
+  "tag": "พื้นฐานตัวแปรและชนิดข้อมูล",
+  "sub_tag": "ความหมายของตัวแปร",
+  "difficulty": "MEDIUM",
+  "question_type": "FILL_IN_BLANK",
+  "question_text": "จากตัวอย่าง ตัวแปร totalPrice ทำหน้าที่จัดเก็บ __________ ที่ได้จากการนำจำนวนสินค้ามาคูณกับราคาต่อหน่วย",
+  "code_snippet": "int quantity = 10;\ndouble price = 25.50;\ndouble totalPrice = quantity * price;",
+  "explanation": "ตัวแปรสามารถใช้จัดเก็บผลลัพธ์ที่ได้จากนิพจน์หรือการคำนวณได้ โดย totalPrice จะเก็บผลลัพธ์จาก quantity * price",
+  "word_bank": [
+   "ชนิดข้อมูล",
+   "ผลลัพธ์จากการคำนวณ",
+   "คำสั่งการทำงาน",
+   "ชื่อตัวแปร"
+  ],
+  "answers": [
+   "ผลลัพธ์จากการคำนวณ"
+  ]
+ },
+ {
+  "src_line": 201,
+  "tag": "พื้นฐานตัวแปรและชนิดข้อมูล",
+  "sub_tag": "ชนิดข้อมูลพื้นฐาน",
+  "difficulty": "MEDIUM",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "พิจารณาข้อมูลต่อไปนี้\n• ชื่อสินค้า = \"Notebook\"\n• จำนวนสินค้า = 25\n• ราคาต่อชิ้น = 35.50\nข้อใดเลือกชนิดข้อมูลได้เหมาะสมที่สุด",
+  "code_snippet": null,
+  "explanation": "ชื่อสินค้าเป็นข้อความใช้ String, จำนวนสินค้าเป็นจำนวนเต็มใช้ int และราคามีทศนิยมใช้ float",
+  "choices": [
+   "int, int, int",
+   "String, int, float",
+   "char, int, float",
+   "String, boolean, float"
+  ],
+  "correctAnswer": "B"
+ },
+ {
+  "src_line": 220,
+  "tag": "พื้นฐานตัวแปรและชนิดข้อมูล",
+  "sub_tag": "ชนิดข้อมูลพื้นฐาน",
+  "difficulty": "MEDIUM",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "พิจารณาโค้ด\nจะเกิดปัญหาใด",
+  "code_snippet": "String name = \"Somchai\";\n// หากเปลี่ยนเป็น\nString name = 100;",
+  "explanation": "String ใช้เก็บข้อความ ไม่ใช่ค่าตัวเลขโดยตรง",
+  "choices": [
+   "ไม่มีปัญหา",
+   "ผิด เพราะ String ต้องเก็บข้อความ",
+   "ผิด เพราะ String ต้องเก็บ true หรือ false",
+   "ผิด เพราะ String ต้องเก็บตัวอักษร 1 ตัวเท่านั้น"
+  ],
+  "correctAnswer": "B"
+ },
+ {
+  "src_line": 241,
+  "tag": "พื้นฐานตัวแปรและชนิดข้อมูล",
+  "sub_tag": "ชนิดข้อมูลพื้นฐาน",
+  "difficulty": "MEDIUM",
+  "question_type": "FILL_IN_BLANK",
+  "question_text": "โค้ดนี้ผิดเพราะ String ไม่สามารถแปลงเป็น ______ โดยตรง",
+  "code_snippet": "String s = \"10\";\nint x = s;",
+  "explanation": "ต้องใช้การ parse เช่น Integer.parseInt()",
+  "word_bank": [
+   "int",
+   "float",
+   "boolean",
+   "char"
+  ],
+  "answers": [
+   "int"
+  ]
+ },
+ {
+  "src_line": 253,
+  "tag": "พื้นฐานตัวแปรและชนิดข้อมูล",
+  "sub_tag": "ชนิดข้อมูลพื้นฐาน",
+  "difficulty": "MEDIUM",
+  "question_type": "FILL_IN_BLANK",
+  "question_text": "จากตัวอย่าง แม้หมายเลขโทรศัพท์จะประกอบด้วยตัวเลข แต่ควรจัดเก็บด้วยชนิดข้อมูล __________ เนื่องจากหมายเลขโทรศัพท์ไม่ได้ใช้สำหรับการคำนวณทางคณิตศาสตร์ และอาจมีเลขศูนย์นำหน้า",
+  "code_snippet": "String phoneNumber = \"0812345678\";\nint age = 20;",
+  "explanation": "หมายเลขโทรศัพท์เป็นข้อมูลที่ใช้ระบุตัวตน ไม่ใช่ค่าตัวเลขสำหรับคำนวณ การใช้ String ช่วยรักษาเลขศูนย์ที่อยู่ด้านหน้าได้",
+  "word_bank": [
+   "int",
+   "double",
+   "String",
+   "boolean"
+  ],
+  "answers": [
+   "String"
+  ]
+ },
+ {
+  "src_line": 270,
+  "tag": "พื้นฐานตัวแปรและชนิดข้อมูล",
+  "sub_tag": "โครงสร้างข้อมูลแบบ Array",
+  "difficulty": "MEDIUM",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "พิจารณาโค้ดต่อไปนี้\nหลังจากโปรแกรมทำงานเสร็จ ค่าใน Array จะเป็นข้อใด",
+  "code_snippet": "int score[] = {10, 20, 30};\nscore[1] = score[0];",
+  "explanation": "score[0] มีค่า 10 และถูกนำไปเก็บใน score[1] ทำให้ Array กลายเป็น {10, 10, 30}",
+  "choices": [
+   "{10, 20, 30}",
+   "{10, 10, 30}",
+   "{20, 20, 30}",
+   "{10, 30, 30}"
+  ],
+  "correctAnswer": "B"
+ },
+ {
+  "src_line": 288,
+  "tag": "พื้นฐานตัวแปรและชนิดข้อมูล",
+  "sub_tag": "โครงสร้างข้อมูลแบบ Array",
+  "difficulty": "MEDIUM",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "พิจารณาโค้ด\nหลังจากโปรแกรมทำงาน ค่าแรกของ Array จะเป็นเท่าใด",
+  "code_snippet": "int score[] = {50, 60, 70};\nscore[0] = 100;",
+  "explanation": "มีการเปลี่ยนค่าที่ตำแหน่ง 0 เป็น 100",
+  "choices": [
+   "50",
+   "60",
+   "70",
+   "100"
+  ],
+  "correctAnswer": "D"
+ },
+ {
+  "src_line": 307,
+  "tag": "พื้นฐานตัวแปรและชนิดข้อมูล",
+  "sub_tag": "โครงสร้างข้อมูลแบบ Array",
+  "difficulty": "MEDIUM",
+  "question_type": "FILL_IN_BLANK",
+  "question_text": "ค่าของ x คือ ______",
+  "code_snippet": "int[] a = {1, 2, 3};\nint x = a[a[0]];",
+  "explanation": "a[0]=1 → a[1]=2",
+  "word_bank": [
+   "1",
+   "2",
+   "3",
+   "error"
+  ],
+  "answers": [
+   "2"
+  ]
+ },
+ {
+  "src_line": 319,
+  "tag": "พื้นฐานตัวแปรและชนิดข้อมูล",
+  "sub_tag": "โครงสร้างข้อมูลแบบ Array",
+  "difficulty": "MEDIUM",
+  "question_type": "FILL_IN_BLANK",
+  "question_text": "ค่าของ x คือ ______",
+  "code_snippet": "int[] a = {4, 8, 12};\nint x = a[0] + a[1] + a[2];",
+  "explanation": "4+8+12 = 24",
+  "word_bank": [
+   "20",
+   "22",
+   "24",
+   "26"
+  ],
+  "answers": [
+   "24"
+  ]
+ },
+ {
+  "src_line": 336,
+  "tag": "พื้นฐานตัวแปรและชนิดข้อมูล",
+  "sub_tag": "ความหมายของตัวแปร",
+  "difficulty": "HARD",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "พิจารณาข้อความต่อไปนี้เกี่ยวกับตัวแปร\n1. ตัวแปรใช้เก็บข้อมูลในหน่วยความจำ\n2. ตัวแปรสามารถเปลี่ยนค่าได้ระหว่างการทำงานของโปรแกรม\n3. ตัวแปรต้องมีค่าคงที่เสมอ\nข้อใดถูกต้องที่สุด",
+  "code_snippet": null,
+  "explanation": "ตัวแปรเก็บข้อมูลและเปลี่ยนค่าได้ แต่ไม่จำเป็นต้องคงที่",
+  "choices": [
+   "ข้อ 1 เท่านั้น",
+   "ข้อ 1 และ 2",
+   "ข้อ 2 และ 3",
+   "ถูกทุกข้อ"
+  ],
+  "correctAnswer": "B"
+ },
+ {
+  "src_line": 355,
+  "tag": "พื้นฐานตัวแปรและชนิดข้อมูล",
+  "sub_tag": "ความหมายของตัวแปร",
+  "difficulty": "HARD",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "พิจารณาข้อความต่อไปนี้เกี่ยวกับความแตกต่างระหว่างตัวแปรและค่าคงที่\n1. ตัวแปรสามารถเปลี่ยนแปลงค่าได้ระหว่างการทำงานของโปรแกรม\n2. ค่าคงที่เป็นข้อมูลที่ไม่อนุญาตให้เปลี่ยนแปลงค่าหลังจากกำหนดแล้ว\n3. ตัวแปรและค่าคงที่มีหน้าที่จัดเก็บข้อมูลเหมือนกันทุกประการ\n4. การใช้ค่าคงที่ช่วยป้องกันการเปลี่ยนแปลงข้อมูลที่ไม่ต้องการ\nข้อใดถูกต้องที่สุด",
+  "code_snippet": null,
+  "explanation": "ตัวแปรสามารถเปลี่ยนค่าได้ ส่วนค่าคงที่ใช้กำหนดข้อมูลที่ไม่ต้องการให้เปลี่ยนแปลง การใช้ค่าคงที่จึงช่วยลดความผิดพลาดจากการแก้ไขข้อมูลโดยไม่ตั้งใจ",
+  "choices": [
+   "ข้อ 1 และ 2",
+   "ข้อ 1, 2 และ 4",
+   "ข้อ 2 และ 3",
+   "ถูกทุกข้อ"
+  ],
+  "correctAnswer": "B"
+ },
+ {
+  "src_line": 377,
+  "tag": "พื้นฐานตัวแปรและชนิดข้อมูล",
+  "sub_tag": "ความหมายของตัวแปร",
+  "difficulty": "HARD",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "พิจารณาสถานการณ์การพัฒนาระบบร้านค้าออนไลน์\nนักพัฒนาต้องสร้างระบบตะกร้าสินค้า ซึ่งลูกค้าสามารถเพิ่มหรือลบสินค้าได้ตลอดเวลา หากกำหนดจำนวนสินค้าไว้เป็นค่าตายตัวในโปรแกรม จะทำให้ระบบไม่สามารถปรับข้อมูลตามการใช้งานของลูกค้าได้ดังนั้นควรใช้ __________ เพื่อให้ระบบสามารถจัดเก็บและปรับปรุงข้อมูลตามสถานการณ์ได้",
+  "code_snippet": null,
+  "explanation": "ตัวแปรเหมาะสำหรับจัดเก็บข้อมูลที่เปลี่ยนแปลงได้ เช่น จำนวนสินค้าในตะกร้า ส่วนค่าคงที่ใช้เก็บข้อมูลที่ไม่ต้องการให้เปลี่ยนแปลง ชนิดข้อมูลใช้กำหนดรูปแบบข้อมูล และเมธอดใช้กำหนดการทำงาน",
+  "choices": [
+   "ค่าคงที่ (Constant) เพื่อกำหนดข้อมูลเริ่มต้นและป้องกันการเปลี่ยนแปลง",
+   "ตัวแปร (Variable) เพื่อจัดเก็บข้อมูลที่สามารถเปลี่ยนแปลงระหว่างการทำงาน",
+   "ชนิดข้อมูล (Data Type) เพื่อกำหนดรูปแบบของข้อมูลที่ระบบสามารถจัดเก็บ",
+   "เมธอด (Method) เพื่อกำหนดขั้นตอนการเพิ่มและลบสินค้า"
+  ],
+  "correctAnswer": "B"
+ },
+ {
+  "src_line": 398,
+  "tag": "พื้นฐานตัวแปรและชนิดข้อมูล",
+  "sub_tag": "ชนิดข้อมูลพื้นฐาน",
+  "difficulty": "HARD",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "พิจารณาโค้ด\nค่าของ result คือข้อใด",
+  "code_snippet": "char grade = 'A';\nString result = grade + \"BC\";",
+  "explanation": "เมื่อนำ char มาต่อกับ String จะได้ข้อความรวมกันเป็น \"ABC\"",
+  "choices": [
+   "ABC",
+   "A + BC",
+   "65BC",
+   "error"
+  ],
+  "correctAnswer": "A"
+ },
+ {
+  "src_line": 415,
+  "tag": "พื้นฐานตัวแปรและชนิดข้อมูล",
+  "sub_tag": "ชนิดข้อมูลพื้นฐาน",
+  "difficulty": "HARD",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "พิจารณาโค้ด\nค่าของ total คือข้อใด",
+  "code_snippet": "float score = 80.5f;\nint total = (int) score;",
+  "explanation": "การแปลงจาก float เป็น int จะตัดส่วนทศนิยมออก",
+  "choices": [
+   "80",
+   "80.5",
+   "81",
+   "error"
+  ],
+  "correctAnswer": "A"
+ },
+ {
+  "src_line": 433,
+  "tag": "พื้นฐานตัวแปรและชนิดข้อมูล",
+  "sub_tag": "ชนิดข้อมูลพื้นฐาน",
+  "difficulty": "HARD",
+  "question_type": "FILL_IN_BLANK",
+  "question_text": "ชนิดข้อมูลของ y คือ ______",
+  "code_snippet": "double x = 10;\nint y = (int)x;",
+  "explanation": "การ cast ทำให้ double → int",
+  "word_bank": [
+   "int",
+   "double",
+   "float",
+   "char"
+  ],
+  "answers": [
+   "int"
+  ]
+ },
+ {
+  "src_line": 447,
+  "tag": "พื้นฐานตัวแปรและชนิดข้อมูล",
+  "sub_tag": "โครงสร้างข้อมูลแบบ Array",
+  "difficulty": "HARD",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "พิจารณาโค้ดต่อไปนี้\nค่าของตัวแปร result คือข้อใด",
+  "code_snippet": "int num[] = {2, 4, 6};\nint result = num[0] + num[2];",
+  "explanation": "num[0] มีค่า 2 และ num[2] มีค่า 6 เมื่อนำมาบวกกันได้ 8",
+  "choices": [
+   "6",
+   "8",
+   "10",
+   "12"
+  ],
+  "correctAnswer": "B"
+ },
+ {
+  "src_line": 464,
+  "tag": "พื้นฐานตัวแปรและชนิดข้อมูล",
+  "sub_tag": "โครงสร้างข้อมูลแบบ Array",
+  "difficulty": "HARD",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "พิจารณาโค้ด\nค่าของ arr คือข้อใด",
+  "code_snippet": "int arr[3] = {2, 4, 6};\narr[0] = arr[1];\narr[1] = arr[2];\narr[2] = arr[0];",
+  "explanation": "arr[0]=4 → arr[1]=6 → arr[2]=4",
+  "choices": [
+   "{2, 4, 6}",
+   "{4, 6, 4}",
+   "{4, 6, 2}",
+   "{6, 4, 2}"
+  ],
+  "correctAnswer": "B"
+ },
+ {
+  "src_line": 484,
+  "tag": "พื้นฐานตัวแปรและชนิดข้อมูล",
+  "sub_tag": "โครงสร้างข้อมูลแบบ Array",
+  "difficulty": "HARD",
+  "question_type": "FILL_IN_BLANK",
+  "question_text": "ค่าของ x คือ ______",
+  "code_snippet": "int[] a = {10, 20, 30};\nint i = 0;\nint x = a[i] + a[i + 2];",
+  "explanation": "a[0]=10, a[2]=30 → 10+30=40",
+  "word_bank": [
+   "30",
+   "40",
+   "50",
+   "60"
+  ],
+  "answers": [
+   "40"
+  ]
+ },
+ {
+  "src_line": 500,
+  "tag": "การประกาศ กำหนดค่า และใช้งานตัวแปร",
+  "sub_tag": "Variable Declaration (การประกาศตัวแปร)",
+  "difficulty": "EASY",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "ข้อใดคือการประกาศตัวแปรในภาษาโปรแกรม",
+  "code_snippet": null,
+  "explanation": "การประกาศตัวแปรคือการกำหนดชนิดข้อมูลและชื่อตัวแปร",
+  "choices": [
+   "int x;",
+   "x = 10;",
+   "print(x);",
+   "x + 5;"
+  ],
+  "correctAnswer": "A"
+ },
+ {
+  "src_line": 514,
+  "tag": "การประกาศ กำหนดค่า และใช้งานตัวแปร",
+  "sub_tag": "Variable Declaration (การประกาศตัวแปร)",
+  "difficulty": "EASY",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "ข้อใด “ผิด” ตามหลักการตั้งชื่อตัวแปร",
+  "code_snippet": null,
+  "explanation": "ชื่อตัวแปรห้ามใช้เครื่องหมาย - เพราะระบบมองเป็นเครื่องหมายลบ",
+  "choices": [
+   "int totalScore;",
+   "int student1;",
+   "int my_score;",
+   "int user-name;"
+  ],
+  "correctAnswer": "D"
+ },
+ {
+  "src_line": 528,
+  "tag": "การประกาศ กำหนดค่า และใช้งานตัวแปร",
+  "sub_tag": "Variable Declaration (การประกาศตัวแปร)",
+  "difficulty": "EASY",
+  "question_type": "FILL_IN_BLANK",
+  "question_text": "การตั้งชื่อตัวแปรที่ดีควรสื่อความหมาย และมีกฎสำคัญคือ \"ห้ามขึ้นต้นด้วย __________\"",
+  "code_snippet": null,
+  "explanation": "เป็นกฎสากลทางไวยากรณ์ของภาษาโปรแกรมส่วนใหญ่ เพื่อไม่ให้ตัวแปลภาษา (Compiler) สับสนระหว่างชื่อตัวแปรกับค่าคงที่ของตัวเลข",
+  "word_bank": [
+   "ตัวอักษรพิมพ์ใหญ่",
+   "เครื่องหมาย _",
+   "ตัวเลข",
+   "ตัวอักษรพิมพ์เล็ก"
+  ],
+  "answers": [
+   "ตัวเลข"
+  ]
+ },
+ {
+  "src_line": 541,
+  "tag": "การประกาศ กำหนดค่า และใช้งานตัวแปร",
+  "sub_tag": "Variable Assignment (การกำหนดค่าตัวแปร)",
+  "difficulty": "EASY",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "ข้อใดคือการกำหนดค่าให้ตัวแปร",
+  "code_snippet": null,
+  "explanation": "การ Assignment คือการนำค่าไปใส่ให้ตัวแปร",
+  "choices": [
+   "int x;",
+   "x = 20;",
+   "float;",
+   "print();"
+  ],
+  "correctAnswer": "B"
+ },
+ {
+  "src_line": 555,
+  "tag": "การประกาศ กำหนดค่า และใช้งานตัวแปร",
+  "sub_tag": "Variable Assignment (การกำหนดค่าตัวแปร)",
+  "difficulty": "EASY",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "หากมีตัวแปร String city; ข้อใดคือการกำหนดค่าอย่างถูกต้อง",
+  "code_snippet": null,
+  "explanation": "ข้อความต้องอยู่ภายในเครื่องหมาย \" \"",
+  "choices": [
+   "city = Bangkok;",
+   "city == \"Bangkok\";",
+   "city = \"Bangkok\";",
+   "\"Bangkok\" = city;"
+  ],
+  "correctAnswer": "C"
+ },
+ {
+  "src_line": 570,
+  "tag": "การประกาศ กำหนดค่า และใช้งานตัวแปร",
+  "sub_tag": "Variable Assignment (การกำหนดค่าตัวแปร)",
+  "difficulty": "EASY",
+  "question_type": "FILL_IN_BLANK",
+  "question_text": "สัญลักษณ์พื้นฐานที่ใช้ในการกำหนดค่า (Assignment) ข้อมูลลงในตัวแปรคือ __________",
+  "code_snippet": null,
+  "explanation": "ในทางโปรแกรมมิ่ง เครื่องหมาย = ไม่ใช่การเปรียบเทียบว่าเท่ากัน แต่คือคำสั่งให้นำค่าทางขวาไปใส่ไว้ในตัวแปรทางซ้าย",
+  "word_bank": [
+   "==",
+   "=",
+   "!=",
+   "+"
+  ],
+  "answers": [
+   "="
+  ]
+ },
+ {
+  "src_line": 583,
+  "tag": "การประกาศ กำหนดค่า และใช้งานตัวแปร",
+  "sub_tag": "Variable Usage (การใช้งานตัวแปร)",
+  "difficulty": "EASY",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "ข้อใดคือการนำตัวแปรไปใช้งาน",
+  "code_snippet": null,
+  "explanation": "เป็นการเรียกใช้ค่าของตัวแปรเพื่อแสดงผล",
+  "choices": [
+   "int a;",
+   "a = 5;",
+   "print(a);",
+   "float b;"
+  ],
+  "correctAnswer": "C"
+ },
+ {
+  "src_line": 597,
+  "tag": "การประกาศ กำหนดค่า และใช้งานตัวแปร",
+  "sub_tag": "Variable Usage (การใช้งานตัวแปร)",
+  "difficulty": "EASY",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "กำหนดให้ int score = 50; ข้อใดเป็นการนำตัวแปร score ไปใช้งาน",
+  "code_snippet": null,
+  "explanation": "score ถูกนำไปใช้ในนิพจน์ทางคณิตศาสตร์",
+  "choices": [
+   "int score;",
+   "score = 50;",
+   "score + 10;",
+   "int = score;"
+  ],
+  "correctAnswer": "C"
+ },
+ {
+  "src_line": 612,
+  "tag": "การประกาศ กำหนดค่า และใช้งานตัวแปร",
+  "sub_tag": "Variable Usage (การใช้งานตัวแปร)",
+  "difficulty": "EASY",
+  "question_type": "FILL_IN_BLANK",
+  "question_text": "หากต้องการนำค่าที่เก็บอยู่ในตัวแปร name มาแสดงผลบนหน้าจอ ควรใช้คำสั่ง __________",
+  "code_snippet": null,
+  "explanation": "เป็นการนำค่าจากตัวแปร name มาแสดงผลบนหน้าจอ",
+  "word_bank": [
+   "System.out.println(name);",
+   "name = \"Somchai\";",
+   "String name;",
+   "name == \"Somchai\";"
+  ],
+  "answers": [
+   "System.out.println(name);",
+   "System.out.println(name)"
+  ]
+ },
+ {
+  "src_line": 626,
+  "tag": "การประกาศ กำหนดค่า และใช้งานตัวแปร",
+  "sub_tag": "Variable Declaration (การประกาศตัวแปร)",
+  "difficulty": "MEDIUM",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "พิจารณาโค้ดต่อไปนี้\nข้อใดอธิบายได้ถูกต้องที่สุด",
+  "code_snippet": "double height = 170;",
+  "explanation": "จำนวนเต็มสามารถแปลงเป็น double ได้อัตโนมัติ",
+  "choices": [
+   "เกิดข้อผิดพลาด เพราะ double ห้ามเก็บจำนวนเต็ม",
+   "จำนวนเต็ม 170 ถูกแปลงเป็น double อัตโนมัติ",
+   "ต้องใช้ String เท่านั้น",
+   "double ใช้เก็บข้อความ"
+  ],
+  "correctAnswer": "B"
+ },
+ {
+  "src_line": 641,
+  "tag": "การประกาศ กำหนดค่า และใช้งานตัวแปร",
+  "sub_tag": "Variable Declaration (การประกาศตัวแปร)",
+  "difficulty": "MEDIUM",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "ข้อใดเป็นการประกาศตัวแปรที่ถูกต้องทั้งหมด",
+  "code_snippet": null,
+  "explanation": "การประกาศตัวแปรต้องเขียนชนิดข้อมูลก่อนชื่อตัวแปร",
+  "choices": [
+   "int score; และ float price;",
+   "score int; และ price float;",
+   "int = score; และ float = price;",
+   "declare score; และ declare price;"
+  ],
+  "correctAnswer": "A"
+ },
+ {
+  "src_line": 656,
+  "tag": "การประกาศ กำหนดค่า และใช้งานตัวแปร",
+  "sub_tag": "Variable Declaration (การประกาศตัวแปร)",
+  "difficulty": "MEDIUM",
+  "question_type": "FILL_IN_BLANK",
+  "question_text": "การประกาศตัวแปรหลายตัวที่มีชนิดข้อมูลเดียวกันในบรรทัดเดียว เช่น int x, y, z; ต้องใช้เครื่องหมาย __________ คั่นระหว่างชื่อ",
+  "code_snippet": null,
+  "explanation": "เครื่องหมายจุลภาค (Comma) ช่วยให้โค้ดกระชับขึ้นโดยอนุญาตให้ประกาศชื่อตัวแปรประเภทเดียวกันต่อกันได้",
+  "word_bank": [
+   "จุด (.)",
+   "จุลภาค (,)",
+   "ขีดกลาง (-)",
+   "ทับ (/)"
+  ],
+  "answers": [
+   "จุลภาค (,)",
+   "จุลภาค",
+   ","
+  ]
+ },
+ {
+  "src_line": 670,
+  "tag": "การประกาศ กำหนดค่า และใช้งานตัวแปร",
+  "sub_tag": "Variable Assignment (การกำหนดค่าตัวแปร)",
+  "difficulty": "MEDIUM",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "นักศึกษากำลังเขียนโปรแกรมเก็บชื่อของตนเอง โดยประกาศตัวแปร name ไว้แล้ว และต้องการกำหนดค่า \"Somchai\" ให้กับตัวแปรดังกล่าว ควรใช้คำสั่งใด?",
+  "code_snippet": null,
+  "explanation": "เครื่องหมาย = ใช้สำหรับกำหนดค่าให้กับตัวแปร ในข้อนี้ตัวแปร name ถูกประกาศไว้แล้ว จึงสามารถกำหนดค่า \"Somchai\" ให้ได้ทันที",
+  "choices": [
+   "name == \"Somchai\";",
+   "name = \"Somchai\";",
+   "String name;",
+   "System.out.println(\"Somchai\");"
+  ],
+  "correctAnswer": "B"
+ },
+ {
+  "src_line": 686,
+  "tag": "การประกาศ กำหนดค่า และใช้งานตัวแปร",
+  "sub_tag": "Variable Assignment (การกำหนดค่าตัวแปร)",
+  "difficulty": "MEDIUM",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "พิจารณาคำสั่งต่อไปนี้\nหลังจากทำงานครบทั้งสองคำสั่ง ตัวแปร score จะมีค่าเท่าใด?",
+  "code_snippet": "int score = 50;\nscore = 80;",
+  "explanation": "ตัวแปรสามารถรับค่าใหม่ได้ เมื่อมีการกำหนดค่าใหม่ ค่าล่าสุดจะถูกนำมาใช้แทนค่าเดิม",
+  "choices": [
+   "50 เพราะเป็นค่าที่กำหนดให้ครั้งแรก",
+   "80 เพราะมีการกำหนดค่าใหม่ให้ตัวแปร",
+   "130 เพราะนำค่าเดิมมารวมกับค่าใหม่",
+   "เกิดข้อผิดพลาด เพราะไม่สามารถกำหนดค่าให้ตัวแปรซ้ำได้"
+  ],
+  "correctAnswer": "B"
+ },
+ {
+  "src_line": 704,
+  "tag": "การประกาศ กำหนดค่า และใช้งานตัวแปร",
+  "sub_tag": "Variable Assignment (การกำหนดค่าตัวแปร)",
+  "difficulty": "MEDIUM",
+  "question_type": "FILL_IN_BLANK",
+  "question_text": "คำสั่งที่ใช้ในการสลับสถานะของตัวแปรประเภท boolean (Toggle) จาก true เป็น false หรือ false เป็น true คือ status = __________status;",
+  "code_snippet": null,
+  "explanation": "เครื่องหมาย ! จะทำการกลับค่าทางตรรกศาสตร์ (Invert) จากจริงเป็นเท็จ และจากเท็จเป็นจริง",
+  "word_bank": [
+   "+",
+   "-",
+   "!",
+   "*"
+  ],
+  "answers": [
+   "!"
+  ]
+ },
+ {
+  "src_line": 716,
+  "tag": "การประกาศ กำหนดค่า และใช้งานตัวแปร",
+  "sub_tag": "Variable Assignment (การกำหนดค่าตัวแปร)",
+  "difficulty": "MEDIUM",
+  "question_type": "FILL_IN_BLANK",
+  "question_text": "หากต้องการเพิ่มค่าในตัวแปร count ขึ้นอีก 1 จากค่าเดิม (State Update) รูปแบบคำสั่งที่สั้นที่สุดคือ __________;",
+  "code_snippet": null,
+  "explanation": "ตัวดำเนินการ ++ (Increment) เป็นการสั่งให้ดึงค่าเดิมมาบวกหนึ่งแล้วเก็บกลับลงไปในตัวแปรเดิมทันที",
+  "word_bank": [
+   "count + 1",
+   "count = 1",
+   "count++",
+   "count == 1"
+  ],
+  "answers": [
+   "count++",
+   "count++;"
+  ]
+ },
+ {
+  "src_line": 731,
+  "tag": "การประกาศ กำหนดค่า และใช้งานตัวแปร",
+  "sub_tag": "Variable Usage (การใช้งานตัวแปร)",
+  "difficulty": "MEDIUM",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "พิจารณาโค้ด\nตัวแปร name ถูกใช้งานในลักษณะใด",
+  "code_snippet": "String name = \"Anna\";\nprint(\"Hello \" + name);",
+  "explanation": "name ถูกนำไปเชื่อมกับข้อความ",
+  "choices": [
+   "ใช้เก็บจำนวนเต็ม",
+   "ใช้สร้างเงื่อนไข",
+   "ใช้ต่อข้อความเพื่อแสดงผล",
+   "ใช้สร้างฟังก์ชัน"
+  ],
+  "correctAnswer": "C"
+ },
+ {
+  "src_line": 751,
+  "tag": "การประกาศ กำหนดค่า และใช้งานตัวแปร",
+  "sub_tag": "Variable Usage (การใช้งานตัวแปร)",
+  "difficulty": "MEDIUM",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "พิจารณาโค้ด\nตัวแปร temperature ถูกใช้งานในบทบาทใด",
+  "code_snippet": "int temperature = 35;\nif(temperature > 30){\n    print(\"Hot\");\n}",
+  "explanation": "temperature ถูกใช้ตรวจสอบเงื่อนไขมากกว่า 30",
+  "choices": [
+   "ใช้สร้างอาร์เรย์",
+   "ใช้เก็บข้อความ",
+   "ใช้เปรียบเทียบในเงื่อนไข",
+   "ใช้สร้างเมธอด"
+  ],
+  "correctAnswer": "C"
+ },
+ {
+  "src_line": 772,
+  "tag": "การประกาศ กำหนดค่า และใช้งานตัวแปร",
+  "sub_tag": "Variable Usage (การใช้งานตัวแปร)",
+  "difficulty": "MEDIUM",
+  "question_type": "FILL_IN_BLANK",
+  "question_text": "พิจารณาโค้ดต่อไปนี้ ตัวแปร score มีค่าสุดท้ายเท่าใด? ______",
+  "code_snippet": "int score = 70;\nscore = score + 10;\nscore = score - 5;",
+  "explanation": "เริ่มจาก 70 เพิ่มขึ้น 10 เป็น 80 จากนั้นลดลง 5 จึงเหลือ 75",
+  "word_bank": [
+   "65",
+   "70",
+   "75",
+   "80"
+  ],
+  "answers": [
+   "75"
+  ]
+ },
+ {
+  "src_line": 789,
+  "tag": "การประกาศ กำหนดค่า และใช้งานตัวแปร",
+  "sub_tag": "Variable Usage (การใช้งานตัวแปร)",
+  "difficulty": "MEDIUM",
+  "question_type": "FILL_IN_BLANK",
+  "question_text": "พิจารณาคำสั่งต่อไปนี้ โปรแกรมจะแสดงผลลัพธ์ใด? ______",
+  "code_snippet": "int a = 5;\nint b = 3;\nint c = a + b;\nSystem.out.println(c);",
+  "explanation": "โปรแกรมนำค่าของ a และ b มาบวกกัน แล้วเก็บผลลัพธ์ไว้ใน c",
+  "word_bank": [
+   "5",
+   "3",
+   "8",
+   "15"
+  ],
+  "answers": [
+   "8"
+  ]
+ },
+ {
+  "src_line": 803,
+  "tag": "การประกาศ กำหนดค่า และใช้งานตัวแปร",
+  "sub_tag": "Variable Declaration (การประกาศตัวแปร)",
+  "difficulty": "HARD",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "พิจารณาคำสั่งต่อไปนี้\nนักศึกษาคนหนึ่งกล่าวว่าโค้ดนี้ยังไม่ถือว่าเป็นการประกาศตัวแปร เพราะยังไม่ได้กำหนดค่าให้ตัวแปร ข้อใดวิเคราะห์ได้ถูกต้องที่สุด",
+  "code_snippet": "int studentAge;\nString studentName;\nboolean isRegistered;",
+  "explanation": "การประกาศตัวแปรสามารถทำได้โดยระบุชนิดข้อมูลและชื่อ แม้ยังไม่ได้กำหนดค่าเริ่มต้น",
+  "choices": [
+   "ถูกต้อง เพราะการประกาศตัวแปรต้องกำหนดค่าเริ่มต้นเสมอ",
+   "ไม่ถูกต้อง เพราะการระบุชนิดข้อมูลและชื่อตัวแปรถือเป็นการประกาศแล้ว",
+   "ถูกต้อง เพราะตัวแปรทุกตัวต้องรับค่าจากผู้ใช้ก่อน",
+   "ไม่ถูกต้อง เพราะการประกาศตัวแปรไม่จำเป็นต้องระบุชนิดข้อมูล"
+  ],
+  "correctAnswer": "B"
+ },
+ {
+  "src_line": 825,
+  "tag": "การประกาศ กำหนดค่า และใช้งานตัวแปร",
+  "sub_tag": "Variable Declaration (การประกาศตัวแปร)",
+  "difficulty": "HARD",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "นักศึกษาต้องออกแบบโปรแกรมจัดเก็บข้อมูลรถยนต์ โดยมีข้อมูลทะเบียนรถ จำนวนที่นั่ง และสถานะการใช้งาน ข้อใดเป็นการประกาศตัวแปรที่เหมาะสมที่สุด",
+  "code_snippet": null,
+  "explanation": "ทะเบียนรถเป็นข้อมูลระบุตัวตนจึงเหมาะกับ String จำนวนที่นั่งเป็นจำนวนเต็มจึงใช้ int และสถานะการใช้งานที่มีสองสถานะเหมาะกับ boolean",
+  "choices": [
+   "int licensePlate;\nString seatCount;\nString isAvailable;",
+   "String licensePlate;\nint seatCount;\nboolean isAvailable;",
+   "boolean licensePlate;\ndouble seatCount;\nint isAvailable;",
+   "String licensePlate;\nboolean seatCount;\ndouble isAvailable;"
+  ],
+  "correctAnswer": "B"
+ },
+ {
+  "src_line": 854,
+  "tag": "การประกาศ กำหนดค่า และใช้งานตัวแปร",
+  "sub_tag": "Variable Declaration (การประกาศตัวแปร)",
+  "difficulty": "HARD",
+  "question_type": "FILL_IN_BLANK",
+  "question_text": "พิจารณาโค้ดภาษา Java ต่อไปนี้\nจากโค้ด หากต้องการประกาศตัวแปร name โดยยังไม่กำหนดค่าเริ่มต้น และต้องการให้ตัวแปรสามารถเก็บข้อความได้ ควรใช้คำสั่ง __________",
+  "code_snippet": "public class Student {\n    public void displayInfo() {\n        int age = 20;\n        String name;\n        name = \"Somchai\";\n    }\n}",
+  "explanation": "การประกาศตัวแปรต้องระบุชนิดข้อมูลและชื่อตัวแปร โดย String เป็นชนิดข้อมูลสำหรับเก็บข้อความ ส่วน name เป็นชื่อตัวแปร เครื่องหมาย ; ใช้สิ้นสุดคำสั่ง การประกาศตัวแปรสามารถทำได้โดยยังไม่กำหนดค่าเริ่มต้นได้ (ภายในเมธอดจะต้องกำหนดค่าก่อนนำไปใช้งาน)",
+  "word_bank": [
+   "String name;",
+   "String name = \"\";",
+   "int name;",
+   "name = String;"
+  ],
+  "answers": [
+   "String name;",
+   "String name"
+  ]
+ },
+ {
+  "src_line": 880,
+  "tag": "การประกาศ กำหนดค่า และใช้งานตัวแปร",
+  "sub_tag": "Variable Assignment (การกำหนดค่าตัวแปร)",
+  "difficulty": "HARD",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "นักศึกษาต้องการกำหนดชื่อผู้ใช้งานใหม่ให้กับตัวแปร username ซึ่งประกาศไว้แล้ว แต่เขียนโปรแกรมดังนี้\nข้อใดวิเคราะห์ข้อผิดพลาดได้ถูกต้องที่สุด?",
+  "code_snippet": "String username = \"student01\";\nusername == \"student02\";",
+  "explanation": "เครื่องหมาย == ใช้เปรียบเทียบค่า ส่วนเครื่องหมาย = ใช้กำหนดค่าใหม่ให้ตัวแปร",
+  "choices": [
+   "โปรแกรมถูกต้อง เพราะ == ใช้กำหนดค่าใหม่ให้ตัวแปร",
+   "โปรแกรมไม่สามารถเปลี่ยนชื่อได้ เพราะตัวแปร String ไม่สามารถเปลี่ยนค่าได้",
+   "ใช้ == เป็นการเปรียบเทียบค่า ไม่ใช่การกำหนดค่าใหม่",
+   "ต้องประกาศตัวแปร username ใหม่ทุกครั้งที่ต้องการเปลี่ยนชื่อ"
+  ],
+  "correctAnswer": "C"
+ },
+ {
+  "src_line": 897,
+  "tag": "การประกาศ กำหนดค่า และใช้งานตัวแปร",
+  "sub_tag": "Variable Assignment (การกำหนดค่าตัวแปร)",
+  "difficulty": "HARD",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "พิจารณาข้อความต่อไปนี้เกี่ยวกับการกำหนดค่าตัวแปรในภาษา Java\n1. คำสั่ง x = y; เป็นการนำค่าปัจจุบันของ y ไปกำหนดให้ x\n2. เมื่อกำหนดค่าใหม่ให้ y แล้ว ค่าเดิมของ x จะเปลี่ยนตามเสมอ\n3. ตัวแปรเดียวกันสามารถถูกกำหนดค่าใหม่ได้หลายครั้ง\n4. คำสั่ง x == y; มีความหมายเหมือนกับ x = y;\nข้อใดกล่าวถูกต้องทั้งหมด?",
+  "code_snippet": null,
+  "explanation": "• ข้อ 1 ถูกต้อง เพราะเป็นการคัดลอกค่าจาก y ไปเก็บใน x\n• ข้อ 2 ผิด เพราะการเปลี่ยนค่า y ไม่ได้ทำให้ x เปลี่ยนตาม\n• ข้อ 3 ถูกต้อง เพราะตัวแปรสามารถรับค่าใหม่ได้หลายครั้ง\n• ข้อ 4 ผิด เพราะ == ใช้เปรียบเทียบค่า ส่วน = ใช้กำหนดค่า",
+  "choices": [
+   "ข้อ 1 และ 2 เท่านั้น",
+   "ข้อ 1 และ 3 เท่านั้น",
+   "ข้อ 2 และ 4 เท่านั้น",
+   "ข้อ 1, 3 และ 4"
+  ],
+  "correctAnswer": "B"
+ },
+ {
+  "src_line": 921,
+  "tag": "การประกาศ กำหนดค่า และใช้งานตัวแปร",
+  "sub_tag": "Variable Assignment (การกำหนดค่าตัวแปร)",
+  "difficulty": "HARD",
+  "question_type": "FILL_IN_BLANK",
+  "question_text": "พิจารณาโค้ด\nค่าสุดท้ายของตัวแปร score คือ _______",
+  "code_snippet": "int score = 100;\nint bonus = 50;\nscore = score * (bonus - (10 * 5));",
+  "explanation": "ลอจิกในวงเล็บ 50 - 50 ได้ผลลัพธ์เป็น 0 เมื่อนำไปคูณกับ score ไม่ว่าค่าตั้งต้นจะเป็นเท่าใด ผลลัพธ์สุดท้ายจะกลายเป็น 0 ทันที",
+  "word_bank": [
+   "0",
+   "50",
+   "100",
+   "5000"
+  ],
+  "answers": [
+   "0"
+  ]
+ },
+ {
+  "src_line": 939,
+  "tag": "การประกาศ กำหนดค่า และใช้งานตัวแปร",
+  "sub_tag": "Variable Usage (การใช้งานตัวแปร)",
+  "difficulty": "HARD",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "พิจารณาโค้ดต่อไปนี้\nข้อใดอธิบายผลลัพธ์ได้ถูกต้องที่สุด?",
+  "code_snippet": "int age = 18;\nint oldAge = age;\nage = 20;\nSystem.out.println(oldAge);",
+  "explanation": "เมื่อกำหนด oldAge = age ค่าปัจจุบันของ age คือ 18 จะถูกนำไปเก็บใน oldAge เมื่อเปลี่ยน age เป็น 20 จึงไม่ทำให้ค่าใน oldAge เปลี่ยนตาม",
+  "choices": [
+   "แสดงผล 20 เพราะตัวแปร age เปลี่ยนค่าแล้ว",
+   "แสดงผล 18 เพราะ oldAge ได้รับค่าจาก age ในขณะที่ age มีค่า 18",
+   "แสดงผล 18 และ 20 เพราะตัวแปรทั้งสองเกี่ยวข้องกัน",
+   "เกิดข้อผิดพลาด เพราะไม่สามารถกำหนดค่าจากตัวแปรหนึ่งไปยังอีกตัวแปรหนึ่งได้"
+  ],
+  "correctAnswer": "B"
+ },
+ {
+  "src_line": 960,
+  "tag": "การประกาศ กำหนดค่า และใช้งานตัวแปร",
+  "sub_tag": "Variable Usage (การใช้งานตัวแปร)",
+  "difficulty": "HARD",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "พิจารณาโค้ดภาษา Java ต่อไปนี้\nพิจารณาข้อความต่อไปนี้เกี่ยวกับการใช้งานตัวแปร\n1. ตัวแปร total มีค่าเท่ากับ 80 หลังจากคำสั่งกำหนดค่าเริ่มต้น\n2. เมื่อเปลี่ยนค่า score เป็น 85 ตัวแปร total จะเปลี่ยนเป็น 90 โดยอัตโนมัติ\n3. ตัวแปร score สามารถนำไปใช้ในการคำนวณร่วมกับตัวแปร bonus ได้\n4. การเปลี่ยนค่า bonus เป็น 5 ส่งผลให้ค่าปัจจุบันของ total เปลี่ยนตามทันที\nข้อใดกล่าวถูกต้องทั้งหมด?",
+  "code_snippet": "int score = 70;\nint bonus = 10;\nint total = score + bonus;\nscore = 85;\nbonus = 5;",
+  "explanation": "• ข้อ 1 ถูกต้อง เพราะ total ได้รับค่าจาก score + bonus ซึ่งเท่ากับ 80 ในขณะที่กำหนดค่า\n• ข้อ 2 ผิด เพราะ total ไม่ได้คำนวณใหม่โดยอัตโนมัติเมื่อ score เปลี่ยนค่า\n• ข้อ 3 ถูกต้อง เพราะตัวแปรสามารถนำมาใช้ร่วมกันในการคำนวณได้\n• ข้อ 4 ผิด เพราะการเปลี่ยนค่า bonus ไม่ส่งผลต่อค่าที่เก็บไว้ใน total โดยอัตโนมัติ",
+  "choices": [
+   "ข้อ 1 และ 2 เท่านั้น",
+   "ข้อ 1 และ 3 เท่านั้น",
+   "ข้อ 2 และ 4 เท่านั้น",
+   "ข้อ 1, 3 และ 4"
+  ],
+  "correctAnswer": "B"
+ },
+ {
+  "src_line": 992,
+  "tag": "การประกาศ กำหนดค่า และใช้งานตัวแปร",
+  "sub_tag": "Variable Usage (การใช้งานตัวแปร)",
+  "difficulty": "HARD",
+  "question_type": "FILL_IN_BLANK",
+  "question_text": "พิจารณาโค้ดภาษา Java ต่อไปนี้\nหลังจากคำสั่งทั้งหมดทำงานเสร็จสิ้น ค่าของตัวแปร original, current และ backup ตามลำดับ คือ\n__________",
+  "code_snippet": "int original = 100;\nint current = original;\nint backup = current;\ncurrent = current + 50;\noriginal = current - backup;\nbackup = original + current;\ncurrent = backup - original;",
+  "explanation": "ต้องพิจารณาค่าปัจจุบันของตัวแปรในแต่ละคำสั่ง โดย current เริ่มต้นจากการคัดลอกค่า original และ backup เก็บค่าเดิมไว้ จากนั้นแต่ละคำสั่งจะเปลี่ยนค่าตัวแปรตามลำดับ",
+  "word_bank": [
+   "50, 150, 200",
+   "50, 150, 100",
+   "150, 200, 250",
+   "100, 150, 200"
+  ],
+  "answers": [
+   "50, 150, 200",
+   "50,150,200"
+  ]
+ },
+ {
+  "src_line": 1016,
+  "tag": "การตรวจสอบและควบคุมการเข้าถึงตัวแปร",
+  "sub_tag": "Validation",
+  "difficulty": "EASY",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "การควบคุมตัวแปรในโปรแกรมมีจุดประสงค์หลักคืออะไร",
+  "code_snippet": null,
+  "explanation": "ช่วยป้องกันการเข้าถึงและแก้ไขค่าผิด",
+  "choices": [
+   "ทำให้โค้ดสั้นลง",
+   "ป้องกันการแก้ไขค่าที่ไม่ถูกต้อง",
+   "เพิ่มความเร็วโปรแกรม",
+   "ใช้หน่วยความจำมากขึ้น"
+  ],
+  "correctAnswer": "B"
+ },
+ {
+  "src_line": 1031,
+  "tag": "การตรวจสอบและควบคุมการเข้าถึงตัวแปร",
+  "sub_tag": "Validation",
+  "difficulty": "EASY",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "หากต้องการตรวจสอบว่าตัวแปร age มีค่ามากกว่าหรือเท่ากับ 18 ก่อนนำไปใช้งาน ควรใช้เงื่อนไขใดในภาษา Java?",
+  "code_snippet": null,
+  "explanation": "เครื่องหมาย >= ใช้ตรวจสอบว่าค่าของตัวแปรมากกว่าหรือเท่ากับค่าที่กำหนดหรือไม่ หาก age มีค่าตั้งแต่ 18 ขึ้นไป เงื่อนไขจะเป็นจริง เหมาะสำหรับตรวจสอบอายุขั้นต่ำก่อนดำเนินการต่อ",
+  "choices": [
+   "age = 18",
+   "age >= 18",
+   "age <= 18",
+   "age != 18"
+  ],
+  "correctAnswer": "B"
+ },
+ {
+  "src_line": 1048,
+  "tag": "การตรวจสอบและควบคุมการเข้าถึงตัวแปร",
+  "sub_tag": "Validation",
+  "difficulty": "EASY",
+  "question_type": "MATCHING",
+  "question_text": "จงจับคู่ตัวอย่างการตรวจสอบกับผลลัพธ์",
+  "code_snippet": null,
+  "explanation": "Validation ใช้ควบคุมค่าที่รับเข้ามาให้เหมาะสม",
+  "pairs": [
+   {
+    "left": "age > 0",
+    "right": "ตรวจสอบอายุไม่ติดลบ"
+   },
+   {
+    "left": "password length",
+    "right": "ตรวจสอบความยาวรหัสผ่าน"
+   },
+   {
+    "left": "email format",
+    "right": "ตรวจสอบอีเมลถูกต้อง"
+   },
+   {
+    "left": "score ≤ 100",
+    "right": "ตรวจสอบคะแนนไม่เกินขอบเขต"
+   }
+  ]
+ },
+ {
+  "src_line": 1069,
+  "tag": "การตรวจสอบและควบคุมการเข้าถึงตัวแปร",
+  "sub_tag": "Getter/Setter",
+  "difficulty": "EASY",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "การเข้าถึงตัวแปรผ่าน method ดีกว่าเข้าถึงโดยตรงเพราะอะไร",
+  "code_snippet": null,
+  "explanation": "สามารถควบคุมและตรวจสอบข้อมูลได้",
+  "choices": [
+   "ทำให้โค้ดสั้นลง",
+   "ควบคุมการใช้งานได้",
+   "เพิ่มจำนวนตัวแปร",
+   "ใช้หน่วยความจำมากขึ้น"
+  ],
+  "correctAnswer": "B"
+ },
+ {
+  "src_line": 1085,
+  "tag": "การตรวจสอบและควบคุมการเข้าถึงตัวแปร",
+  "sub_tag": "Getter/Setter",
+  "difficulty": "EASY",
+  "question_type": "MATCHING",
+  "question_text": "จงจับคู่บทบาทของ Getter/Setter ในการจัดการข้อมูล",
+  "code_snippet": null,
+  "explanation": "Getter ใช้อ่าน Setter ใช้เขียนหรือแก้ไขค่า",
+  "pairs": [
+   {
+    "left": "getValue()",
+    "right": "ส่งค่าข้อมูลออกไป"
+   },
+   {
+    "left": "setValue()",
+    "right": "รับค่าเข้ามาและกำหนดให้ตัวแปร"
+   },
+   {
+    "left": "read-only",
+    "right": "อ่านได้อย่างเดียว"
+   },
+   {
+    "left": "write access",
+    "right": "สามารถเปลี่ยนค่าได้"
+   }
+  ]
+ },
+ {
+  "src_line": 1109,
+  "tag": "การตรวจสอบและควบคุมการเข้าถึงตัวแปร",
+  "sub_tag": "Access Control",
+  "difficulty": "EASY",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "ข้อใดอธิบายความแตกต่างของ private และ public ในการกำหนดสิทธิ์การเข้าถึงตัวแปรได้ถูกต้อง",
+  "code_snippet": null,
+  "explanation": "private จำกัดการเข้าถึงไว้ภายใน class ที่ประกาศตัวแปร ส่วน public อนุญาตให้เข้าถึงได้จากภายนอก class ด้วย ภายใต้เงื่อนไขการเข้าถึงที่เหมาะสม",
+  "choices": [
+   "private เข้าถึงได้เฉพาะภายใน class ส่วน public สามารถเข้าถึงได้จากทุกที่ที่มีสิทธิ์อ้างอิงถึง class นั้น",
+   "private เข้าถึงได้ทุก class ส่วน public เข้าถึงได้เฉพาะ class ที่ประกาศตัวแปร",
+   "private ใช้สำหรับตัวแปรที่ไม่สามารถเปลี่ยนค่าได้ ส่วน public ใช้สำหรับตัวแปรที่เปลี่ยนค่าได้",
+   "private และ public มีสิทธิ์การเข้าถึงเหมือนกัน แต่แตกต่างกันที่ชนิดข้อมูลของตัวแปร"
+  ],
+  "correctAnswer": "A"
+ },
+ {
+  "src_line": 1127,
+  "tag": "การตรวจสอบและควบคุมการเข้าถึงตัวแปร",
+  "sub_tag": "Access Control",
+  "difficulty": "EASY",
+  "question_type": "MATCHING",
+  "question_text": "จงจับคู่ keyword กับระดับการเข้าถึง",
+  "code_snippet": null,
+  "explanation": "แต่ละ access modifier มีระดับการเข้าถึงต่างกัน",
+  "pairs": [
+   {
+    "left": "private",
+    "right": "จำกัดการเข้าถึงสูงสุด"
+   },
+   {
+    "left": "public",
+    "right": "เปิดให้เข้าถึงได้ทั้งหมด"
+   },
+   {
+    "left": "protected",
+    "right": "เข้าถึงได้ในคลาสและคลาสลูก"
+   },
+   {
+    "left": "default",
+    "right": "เข้าถึงได้ใน package เดียวกัน"
+   }
+  ]
+ },
+ {
+  "src_line": 1149,
+  "tag": "การตรวจสอบและควบคุมการเข้าถึงตัวแปร",
+  "sub_tag": "Logic Condition",
+  "difficulty": "EASY",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "กำหนดให้ score = 75 หากต้องการให้โปรแกรมแสดงข้อความ \"Pass\" เมื่อคะแนนตั้งแต่ 50 คะแนนขึ้นไป ควรใช้เงื่อนไขใด",
+  "code_snippet": null,
+  "explanation": "เงื่อนไข score >= 50 หมายถึง คะแนนต้องมากกว่าหรือเท่ากับ 50 จึงจะผ่านเงื่อนไข",
+  "choices": [
+   "score < 50",
+   "score == 50",
+   "score >= 50",
+   "score != 50"
+  ],
+  "correctAnswer": "C"
+ },
+ {
+  "src_line": 1164,
+  "tag": "การตรวจสอบและควบคุมการเข้าถึงตัวแปร",
+  "sub_tag": "Logic Condition",
+  "difficulty": "MEDIUM",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "ข้อใดเป็นการใช้ Logic Condition ในชีวิตจริง",
+  "code_snippet": null,
+  "explanation": "ใช้เงื่อนไขในการตัดสินใจ",
+  "choices": [
+   "บันทึกข้อมูล",
+   "ตรวจสอบว่าอุณหภูมิสูงเกิน 37 หรือไม่",
+   "ลบตัวแปร",
+   "เพิ่มค่าคงที่"
+  ],
+  "correctAnswer": "B"
+ },
+ {
+  "src_line": 1180,
+  "tag": "การตรวจสอบและควบคุมการเข้าถึงตัวแปร",
+  "sub_tag": "Logic Condition",
+  "difficulty": "EASY",
+  "question_type": "MATCHING",
+  "question_text": "จงจับคู่ logical operator กับความหมาย",
+  "code_snippet": null,
+  "explanation": "logical operator ใช้รวมเงื่อนไขหลายตัว",
+  "pairs": [
+   {
+    "left": "AND (&&)",
+    "right": "ต้องเป็นจริงทั้งสองเงื่อนไข"
+   },
+   {
+    "left": "OR ( || )",
+    "right": "เป็นจริงอย่างน้อยหนึ่งเงื่อนไข"
+   },
+   {
+    "left": "NOT (!)",
+    "right": "กลับค่าความจริง"
+   },
+   {
+    "left": "condition",
+    "right": "เงื่อนไขในการตัดสินใจ"
+   }
+  ]
+ },
+ {
+  "src_line": 1202,
+  "tag": "การตรวจสอบและควบคุมการเข้าถึงตัวแปร",
+  "sub_tag": "Validation",
+  "difficulty": "MEDIUM",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "นักศึกษาคนหนึ่งกล่าวว่า\n\"ถ้าใช้ private แล้ว ไม่จำเป็นต้องทำ Validation\"\nข้อใดถูกต้องที่สุด",
+  "code_snippet": null,
+  "explanation": "private ช่วยจำกัดการเข้าถึง แต่ไม่ได้ตรวจสอบความถูกต้องของข้อมูล",
+  "choices": [
+   "ถูก เพราะ private ป้องกันข้อมูลผิดพลาดได้ทั้งหมด",
+   "ถูก เพราะ private ตรวจสอบข้อมูลให้อัตโนมัติ",
+   "ไม่ถูก เพราะข้อมูลที่ส่งเข้ามายังอาจไม่ถูกต้อง",
+   "ไม่ถูก เพราะ private ใช้ไม่ได้กับตัวแปร"
+  ],
+  "correctAnswer": "C"
+ },
+ {
+  "src_line": 1219,
+  "tag": "การตรวจสอบและควบคุมการเข้าถึงตัวแปร",
+  "sub_tag": "Validation",
+  "difficulty": "MEDIUM",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "ระบบสมัครสมาชิกกำหนดให้ผู้ใช้ต้องกรอกอีเมลก่อนดำเนินการต่อ หากต้องการตรวจสอบว่าผู้ใช้ไม่ได้เว้นช่องอีเมลว่าง ควรใช้แนวทางใด?",
+  "code_snippet": null,
+  "explanation": "การตรวจสอบค่า null และข้อความว่างช่วยป้องกันไม่ให้ผู้ใช้ส่งข้อมูลโดยไม่กรอกอีเมล ซึ่งเป็นการตรวจสอบความถูกต้องเบื้องต้นของข้อมูล",
+  "choices": [
+   "ตรวจสอบว่าอีเมลมีค่าตรงกับชื่อผู้ใช้หรือไม่",
+   "ตรวจสอบว่าอีเมลมีค่าเป็น null หรือเป็นข้อความว่างหรือไม่",
+   "กำหนดให้อีเมลมีค่าเป็นข้อความใดก็ได้โดยไม่ต้องตรวจสอบ",
+   "ตรวจสอบว่าอีเมลมีความยาวมากกว่าชื่อผู้ใช้หรือไม่"
+  ],
+  "correctAnswer": "B"
+ },
+ {
+  "src_line": 1236,
+  "tag": "การตรวจสอบและควบคุมการเข้าถึงตัวแปร",
+  "sub_tag": "Validation",
+  "difficulty": "MEDIUM",
+  "question_type": "MATCHING",
+  "question_text": "จงจับคู่โค้ดจำลองกับพฤติกรรม Validation",
+  "code_snippet": null,
+  "explanation": "Validation ใช้ตรรกะตรวจสอบ input ก่อนใช้งานจริงเพื่อป้องกัน error",
+  "pairs": [
+   {
+    "left": "if (input == null) error",
+    "right": "ตรวจค่าว่างหรือไม่มีค่า"
+   },
+   {
+    "left": "if (input.length < 6) error",
+    "right": "ตรวจความยาวข้อมูล"
+   },
+   {
+    "left": "if (!isNumber(input)) error",
+    "right": "ตรวจชนิดข้อมูล"
+   },
+   {
+    "left": "if (input > maxValue) error",
+    "right": "ตรวจค่ามากเกินกำหนด"
+   }
+  ]
+ },
+ {
+  "src_line": 1258,
+  "tag": "การตรวจสอบและควบคุมการเข้าถึงตัวแปร",
+  "sub_tag": "Getter/Setter",
+  "difficulty": "MEDIUM",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "พิจารณา\nข้อใดเป็นผลลัพธ์ที่ถูกต้อง",
+  "code_snippet": "private int age;\npublic int getAge() {\n   return age;\n}",
+  "explanation": "มีแค่ getter จึงอ่านค่าได้อย่างเดียว",
+  "choices": [
+   "อ่านและแก้ไขได้",
+   "อ่านได้อย่างเดียว",
+   "แก้ไขได้อย่างเดียว",
+   "ใช้ไม่ได้"
+  ],
+  "correctAnswer": "B"
+ },
+ {
+  "src_line": 1278,
+  "tag": "การตรวจสอบและควบคุมการเข้าถึงตัวแปร",
+  "sub_tag": "Getter/Setter",
+  "difficulty": "MEDIUM",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "หากคลาสมี Setter แต่ไม่มี Getter ผลที่เกิดขึ้นคือข้อใด",
+  "code_snippet": null,
+  "explanation": "Setter ใช้สำหรับกำหนดค่า ส่วน Getter ใช้สำหรับอ่านค่า",
+  "choices": [
+   "สามารถเปลี่ยนค่าได้ แต่ไม่สามารถอ่านค่าจากภายนอกได้โดยตรง",
+   "ไม่สามารถเปลี่ยนค่าได้",
+   "โปรแกรมจะไม่ทำงาน",
+   "ตัวแปรจะกลายเป็น public"
+  ],
+  "correctAnswer": "A"
+ },
+ {
+  "src_line": 1294,
+  "tag": "การตรวจสอบและควบคุมการเข้าถึงตัวแปร",
+  "sub_tag": "Getter/Setter",
+  "difficulty": "MEDIUM",
+  "question_type": "MATCHING",
+  "question_text": "จงจับคู่เมธอด Getter/Setter กับหน้าที่การทำงานที่ถูกต้อง",
+  "code_snippet": null,
+  "explanation": "Getter ใช้เรียกดูค่าของตัวแปร ส่วน Setter ใช้กำหนดหรือเปลี่ยนแปลงค่าของตัวแปร",
+  "pairs": [
+   {
+    "left": "getName()",
+    "right": "ใช้ดึงค่าของตัวแปร name"
+   },
+   {
+    "left": "setName(String name)",
+    "right": "ใช้กำหนดค่าให้กับตัวแปร name"
+   },
+   {
+    "left": "getAge()",
+    "right": "ใช้ดึงค่าของตัวแปร age"
+   },
+   {
+    "left": "setAge(int age)",
+    "right": "ใช้กำหนดค่าให้กับตัวแปร age"
+   }
+  ]
+ },
+ {
+  "src_line": 1315,
+  "tag": "การตรวจสอบและควบคุมการเข้าถึงตัวแปร",
+  "sub_tag": "Access Control",
+  "difficulty": "MEDIUM",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "พิจารณาข้อความต่อไปนี้เกี่ยวกับ Access Modifier ในภาษา Java\n1. public สามารถเข้าถึงได้จากทุก Class ที่สามารถอ้างอิงถึงได้\n2. private สามารถเข้าถึงได้เฉพาะภายใน Class ที่ประกาศไว้\n3. protected สามารถเข้าถึงได้เฉพาะภายใน Class เดียวกันเท่านั้น\n4. Default สามารถเข้าถึงได้ภายใน Package เดียวกัน\nข้อใดกล่าวถูกต้อง?",
+  "code_snippet": null,
+  "explanation": "ข้อ 3 ไม่ถูกต้อง เพราะ protected สามารถเข้าถึงได้จาก Subclass ต่าง Package ได้ตามเงื่อนไขของภาษา Java ด้วย",
+  "choices": [
+   "ข้อ 1, 2 และ 3",
+   "ข้อ 1, 2 และ 4",
+   "ข้อ 2, 3 และ 4",
+   "ถูกทุกข้อ"
+  ],
+  "correctAnswer": "B"
+ },
+ {
+  "src_line": 1336,
+  "tag": "การตรวจสอบและควบคุมการเข้าถึงตัวแปร",
+  "sub_tag": "Access Control",
+  "difficulty": "MEDIUM",
+  "question_type": "MATCHING",
+  "question_text": "จงจับคู่ตัวอย่างโค้ดกับ Access Control ที่เหมาะสม",
+  "code_snippet": null,
+  "explanation": "การกำหนด access level ช่วยควบคุมการเข้าถึงข้อมูล",
+  "pairs": [
+   {
+    "left": "private int balance;",
+    "right": "ใช้ซ่อนข้อมูลสำคัญ"
+   },
+   {
+    "left": "public void deposit()",
+    "right": "ใช้ควบคุมจากภายนอกได้ทั้งหมด"
+   },
+   {
+    "left": "protected int score;",
+    "right": "ใช้ในคลาสลูก"
+   },
+   {
+    "left": "class without modifier",
+    "right": "package-private"
+   }
+  ]
+ },
+ {
+  "src_line": 1358,
+  "tag": "การตรวจสอบและควบคุมการเข้าถึงตัวแปร",
+  "sub_tag": "Logic Condition",
+  "difficulty": "MEDIUM",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "หากต้องการตรวจสอบว่าตัวแปร temperature มีค่าตั้งแต่ 20 ถึง 30 โดยรวมค่า 20 และ 30 ด้วย ควรใช้เงื่อนไขใด",
+  "code_snippet": null,
+  "explanation": "เครื่องหมาย >= และ <= ใช้ตรวจสอบค่าที่มากกว่าหรือเท่ากับ 20 และน้อยกว่าหรือเท่ากับ 30 โดย&& กำหนดให้ทั้งสองเงื่อนไขต้องเป็นจริง",
+  "choices": [
+   "temperature > 20 && temperature < 30",
+   "temperature >= 20 && temperature <= 30",
+   "temperature >= 20 || temperature <= 30",
+   "temperature == 20 && temperature == 30"
+  ],
+  "correctAnswer": "B"
+ },
+ {
+  "src_line": 1374,
+  "tag": "การตรวจสอบและควบคุมการเข้าถึงตัวแปร",
+  "sub_tag": "Logic Condition",
+  "difficulty": "MEDIUM",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "พิจารณาโค้ดต่อไปนี้\nเมื่อโปรแกรมทำงาน จะแสดงผลลัพธ์ใด",
+  "code_snippet": "int number = 10;\nif (number > 5) {\n    System.out.println(\"A\");\n} else {\n    System.out.println(\"B\");\n}",
+  "explanation": "ตัวแปร number มีค่าเท่ากับ 10 ซึ่งมากกว่า 5 ทำให้เงื่อนไขเป็น true โปรแกรมจึงทำงานในส่วน if และแสดง A",
+  "choices": [
+   "A",
+   "B",
+   "A และ B",
+   "ไม่แสดงผลลัพธ์ใด ๆ"
+  ],
+  "correctAnswer": "A"
+ },
+ {
+  "src_line": 1398,
+  "tag": "การตรวจสอบและควบคุมการเข้าถึงตัวแปร",
+  "sub_tag": "Logic Condition",
+  "difficulty": "MEDIUM",
+  "question_type": "MATCHING",
+  "question_text": "กำหนดให้ age = 20 และ score = 45 จงจับคู่เงื่อนไขกับผลลัพธ์การประเมินเงื่อนไขที่ถูกต้อง",
+  "code_snippet": null,
+  "explanation": "ผู้ทำข้อสอบต้องนำค่าของ age และ score มาประเมินร่วมกับตัวดำเนินการ &&, || และ ! เพื่อพิจารณาว่าแต่ละเงื่อนไขให้ผลเป็นจริงหรือเท็จ",
+  "pairs": [
+   {
+    "left": "age >= 18 && score >= 50",
+    "right": "เป็นเท็จ เพราะมีเพียงเงื่อนไขอายุที่เป็นจริง"
+   },
+   {
+    "left": "age >= 18 || score >= 50",
+    "right": "เป็นจริง เพราะอายุมีค่าตั้งแต่ 18 ปีขึ้นไป"
+   },
+   {
+    "left": "age < 18 && score < 50",
+    "right": "เป็นเท็จ เพราะเงื่อนไขทั้งสองไม่เป็นจริงพร้อมกัน"
+   },
+   {
+    "left": "!(age < 18)",
+    "right": "เป็นจริง เพราะเงื่อนไขอายุไม่ต่ำกว่า 18 ปี"
+   }
+  ]
+ },
+ {
+  "src_line": 1421,
+  "tag": "การตรวจสอบและควบคุมการเข้าถึงตัวแปร",
+  "sub_tag": "Validation",
+  "difficulty": "HARD",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "พิจารณาโค้ด\nข้อใดถูกต้องที่สุด",
+  "code_snippet": "class Product {\n   private double price;\n   public void setPrice(double price) {\n       if (price > 0) {\n           this.price = price;\n       }\n   }\n}\n// หากเรียกใช้\nproduct.setPrice(-100);",
+  "explanation": "เงื่อนไข price > 0 ไม่เป็นจริง จึงไม่มีการกำหนดค่าใหม่",
+  "choices": [
+   "price จะมีค่าเป็น -100",
+   "price จะถูกเปลี่ยนเป็น 0 อัตโนมัติ",
+   "price จะไม่ถูกอัปเดตจากคำสั่งนี้",
+   "โปรแกรมจะเกิดข้อผิดพลาดทันที"
+  ],
+  "correctAnswer": "C"
+ },
+ {
+  "src_line": 1449,
+  "tag": "การตรวจสอบและควบคุมการเข้าถึงตัวแปร",
+  "sub_tag": "Validation",
+  "difficulty": "HARD",
+  "question_type": "MATCHING",
+  "question_text": "ระบบลงทะเบียนนักศึกษากำหนดเงื่อนไขดังนี้\n• อายุอยู่ระหว่าง 18–60 ปี (รวมค่าขอบเขต)\n• อีเมลต้องไม่เป็นค่าว่างและต้องมีเครื่องหมาย @\n• รหัสนักศึกษาต้องมีความยาว 10 ตัวอักษร\nจงจับคู่สถานการณ์กับผลการตรวจสอบที่ถูกต้อง",
+  "code_snippet": null,
+  "explanation": "ต้องพิจารณาเงื่อนไขของข้อมูลแต่ละประเภทแยกจากกัน โดยค่าอายุ 18 ปีถือว่าผ่านเพราะรวมค่าขอบเขตไว้ด้วย",
+  "pairs": [
+   {
+    "left": "อายุ 18 ปี, Email ถูกต้อง, รหัส 10 ตัว",
+    "right": "ผ่าน Validation ทุกเงื่อนไข"
+   },
+   {
+    "left": "อายุ 61 ปี, Email ถูกต้อง, รหัส 10 ตัว",
+    "right": "ไม่ผ่าน Range Validation"
+   },
+   {
+    "left": "อายุ 25 ปี, Email ไม่มี @, รหัส 10 ตัว",
+    "right": "ไม่ผ่าน Format Validation"
+   },
+   {
+    "left": "อายุ 30 ปี, Email ถูกต้อง, รหัส 9 ตัว",
+    "right": "ไม่ผ่าน Length Validation"
+   }
+  ]
+ },
+ {
+  "src_line": 1475,
+  "tag": "การตรวจสอบและควบคุมการเข้าถึงตัวแปร",
+  "sub_tag": "Getter/Setter",
+  "difficulty": "HARD",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "พิจารณาโค้ด\nข้อใดอธิบายการทำงานได้ถูกต้อง",
+  "code_snippet": "private int score;\npublic void setScore(int s) {\n   if (s >= 0 && s <= 100) {\n      score = s;\n   }\n}",
+  "explanation": "มี validation จำกัดช่วงค่า",
+  "choices": [
+   "รับค่าได้ทุกค่า",
+   "รับค่าเฉพาะ 0–100",
+   "ไม่สามารถกำหนดค่าได้",
+   "ค่าเปลี่ยนเป็น 0 เสมอ"
+  ],
+  "correctAnswer": "B"
+ },
+ {
+  "src_line": 1498,
+  "tag": "การตรวจสอบและควบคุมการเข้าถึงตัวแปร",
+  "sub_tag": "Getter/Setter",
+  "difficulty": "HARD",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "นักศึกษาสองคนออกแบบคลาส Book เพื่อจัดการข้อมูลชื่อหนังสือ โดยมีรูปแบบดังนี้\nหากต้องการให้คลาสอื่นสามารถอ่านชื่อหนังสือได้ แต่ไม่สามารถเข้าถึงตัวแปร title โดยตรง ควรเลือกใช้รูปแบบใด และเพราะเหตุใด",
+  "code_snippet": "// แบบ A\nclass Book {\n public String title;\n}\n// แบบ B\nclass Book {\n private String title;\n public String getTitle() {\n return title;\n }\n}",
+  "explanation": "แบบ B ใช้ private จำกัดการเข้าถึงตัวแปรโดยตรง และใช้ Getter เพื่ออนุญาตให้อ่านข้อมูลผ่านเมธอดที่กำหนดไว้",
+  "choices": [
+   "แบบ A เพราะสามารถเข้าถึงและอ่านข้อมูลได้โดยตรง",
+   "แบบ B เพราะจำกัดการเข้าถึงตัวแปรโดยตรง แต่ยังอ่านข้อมูลผ่าน Getter ได้",
+   "แบบ A เพราะสามารถควบคุมการอ่านข้อมูลผ่านเมธอดได้",
+   "แบบ B เพราะป้องกันไม่ให้คลาสอื่นอ่านหรือเปลี่ยนแปลงข้อมูลได้ทุกกรณี"
+  ],
+  "correctAnswer": "B"
+ },
+ {
+  "src_line": 1531,
+  "tag": "การตรวจสอบและควบคุมการเข้าถึงตัวแปร",
+  "sub_tag": "Getter/Setter",
+  "difficulty": "HARD",
+  "question_type": "MATCHING",
+  "question_text": "พิจารณาการออกแบบคลาส BankAccount โดยกำหนดให้ยอดเงินเป็นข้อมูลส่วนตัว และต้องไม่อนุญาตให้กำหนดยอดเงินติดลบ จงจับคู่แนวทางการออกแบบกับผลลัพธ์ที่ถูกต้อง",
+  "code_snippet": null,
+  "explanation": "การใช้ private ร่วมกับ Getter และ Setter ช่วยควบคุมการเข้าถึงและกำหนดเงื่อนไขในการเปลี่ยนแปลงข้อมูล",
+  "pairs": [
+   {
+    "left": "กำหนด balance เป็น private",
+    "right": "ป้องกันการแก้ไขตัวแปรโดยตรงจากภายนอก"
+   },
+   {
+    "left": "สร้าง getBalance()",
+    "right": "อ่านยอดเงินปัจจุบันได้"
+   },
+   {
+    "left": "สร้าง setBalance() พร้อมตรวจสอบค่า",
+    "right": "ป้องกันการกำหนดยอดเงินติดลบ"
+   },
+   {
+    "left": "ไม่มี Setter สำหรับ balance",
+    "right": "ไม่สามารถเปลี่ยนยอดเงินผ่าน Setter ได้"
+   }
+  ]
+ },
+ {
+  "src_line": 1553,
+  "tag": "การตรวจสอบและควบคุมการเข้าถึงตัวแปร",
+  "sub_tag": "Access Control",
+  "difficulty": "HARD",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "พิจารณาโค้ด\nข้อใดเป็นความเสี่ยงจากการกำหนดตัวแปร balance เป็น public",
+  "code_snippet": "class Account {\n   public double balance;\n}",
+  "explanation": "public เปิดให้คลาสอื่นเข้าถึงและแก้ไขตัวแปรได้โดยตรง จึงเสี่ยงต่อการกำหนดค่าที่ไม่ถูกต้อง",
+  "choices": [
+   "คลาสอื่นสามารถแก้ไขยอดเงินได้โดยตรงโดยไม่ผ่านการตรวจสอบ",
+   "คลาสอื่นสามารถอ่านยอดเงินได้เท่านั้น",
+   "ตัวแปรยอดเงินสามารถเปลี่ยนค่าได้เฉพาะภายในคลาส",
+   "โปรแกรมจะป้องกันการกำหนดค่าที่ไม่ถูกต้องโดยอัตโนมัติ"
+  ],
+  "correctAnswer": "A"
+ },
+ {
+  "src_line": 1572,
+  "tag": "การตรวจสอบและควบคุมการเข้าถึงตัวแปร",
+  "sub_tag": "Access Control",
+  "difficulty": "HARD",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "นักศึกษาสองคนออกแบบคลาสดังนี้\nหากต้องการควบคุมการแก้ไขชื่อหนังสือในอนาคต ควรเลือกแบบใด",
+  "code_snippet": "class BookA {\n   public String title;\n}\nclass BookB {\n   private String title;\n}",
+  "explanation": "private ช่วยควบคุมการเข้าถึงข้อมูลได้ดีกว่า",
+  "choices": [
+   "BookA เพราะเขียนโค้ดน้อยกว่า",
+   "BookA เพราะเข้าถึงข้อมูลได้ง่ายกว่า",
+   "BookB เพราะสามารถจำกัดการเข้าถึงข้อมูลได้",
+   "ทั้งสองแบบเหมือนกัน"
+  ],
+  "correctAnswer": "C"
+ },
+ {
+  "src_line": 1596,
+  "tag": "การตรวจสอบและควบคุมการเข้าถึงตัวแปร",
+  "sub_tag": "Access Control",
+  "difficulty": "HARD",
+  "question_type": "MATCHING",
+  "question_text": "กำหนดให้มีคลาสดังนี้\nและมีคลาส Student อยู่ใน package university ซึ่งสืบทอดจาก Person\nจงจับคู่สมาชิกของคลาส Person กับความสามารถในการเข้าถึงจากคลาส Student",
+  "code_snippet": "// package school\npublic class Person {\n    private int age;\n    protected String name;\n    public void showInfo() {}\n    int room;\n}",
+  "explanation": "private จำกัดการเข้าถึงเฉพาะคลาสเจ้าของ protected อนุญาตให้คลาสลูกต่าง package เข้าถึงได้ตามเงื่อนไขการสืบทอด ส่วน default จำกัดอยู่ใน package เดียวกัน",
+  "pairs": [
+   {
+    "left": "age",
+    "right": "ไม่สามารถเข้าถึงโดยตรงจากคลาสลูก"
+   },
+   {
+    "left": "name",
+    "right": "เข้าถึงได้โดยตรงผ่านการสืบทอด"
+   },
+   {
+    "left": "showInfo()",
+    "right": "เข้าถึงได้จากทุกคลาส"
+   },
+   {
+    "left": "room",
+    "right": "ไม่สามารถเข้าถึงจากคลาสลูกต่าง package โดยตรง"
+   }
+  ]
+ },
+ {
+  "src_line": 1627,
+  "tag": "การตรวจสอบและควบคุมการเข้าถึงตัวแปร",
+  "sub_tag": "Logic Condition",
+  "difficulty": "HARD",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "พิจารณาโค้ด\nหากต้องการให้ผู้ที่มีคะแนนต่ำกว่า 50 แสดงคำว่า \"Fail\" ด้วย ข้อใดเหมาะสมที่สุด",
+  "code_snippet": "int score = 75;\nif(score >= 50){\n   System.out.println(\"Pass\");\n}",
+  "explanation": "ต้องใช้ else เพื่อรองรับกรณีที่เงื่อนไขไม่เป็นจริง",
+  "choices": [
+   "if (score >= 50) {\n    System.out.println(\"Pass\");\n} else {\n    System.out.println(\"Fail\");\n}",
+   "if (score >= 50) {\n    System.out.println(\"Pass\");\n}\nif (score < 0) {\n    System.out.println(\"Fail\");\n}",
+   "if (score == 50) {\n    System.out.println(\"Pass\");\n} else {\n    System.out.println(\"Fail\");\n}",
+   "if (score > 50) {\n    System.out.println(\"Pass\");\n} else if (score < 50) {\n    System.out.println(\"Fail\");\n}"
+  ],
+  "correctAnswer": "A"
+ },
+ {
+  "src_line": 1674,
+  "tag": "การตรวจสอบและควบคุมการเข้าถึงตัวแปร",
+  "sub_tag": "Logic Condition",
+  "difficulty": "HARD",
+  "question_type": "MATCHING",
+  "question_text": "ระบบสมัครสมาชิกกำหนดให้ผู้สมัครต้องมีอายุอย่างน้อย 18 ปี และต้องยืนยันอีเมลหรือหมายเลขโทรศัพท์อย่างน้อยหนึ่งรายการ\nจงจับคู่สถานการณ์กับผลลัพธ์ที่เกิดขึ้น",
+  "code_snippet": "if (age >= 18 && (emailVerified || phoneVerified)) {\n    System.out.println(\"Register Success\");\n} else {\n    System.out.println(\"Register Failed\");\n}",
+  "explanation": "ต้องวิเคราะห์เงื่อนไข AND และ OR ร่วมกัน โดยการยืนยันข้อมูลอย่างใดอย่างหนึ่งก็เพียงพอ แต่เงื่อนไขอายุยังจำเป็นต้องผ่านเสมอ",
+  "pairs": [
+   {
+    "left": "อายุ 20 ปี ยืนยันอีเมล แต่ไม่ยืนยันโทรศัพท์",
+    "right": "Register Success"
+   },
+   {
+    "left": "อายุ 17 ปี ยืนยันทั้งอีเมลและโทรศัพท์",
+    "right": "Register Failed เพราะไม่ผ่านเงื่อนไขอายุ"
+   },
+   {
+    "left": "อายุ 25 ปี ไม่ยืนยันทั้งสองรายการ",
+    "right": "Register Failed เพราะไม่มีการยืนยันข้อมูล"
+   },
+   {
+    "left": "อายุ 18 ปี ไม่ยืนยันอีเมล แต่ยืนยันโทรศัพท์",
+    "right": "Register Success เนื่องจากอายุผ่านและยืนยันข้อมูลอย่างน้อยหนึ่งรายการ"
+   }
+  ]
+ },
+ {
+  "src_line": 1709,
+  "tag": "การแปลงชนิดข้อมูล",
+  "sub_tag": "พื้นฐานการแปลงชนิดข้อมูล",
+  "difficulty": "EASY",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "วัตถุประสงค์หลักของการแปลงชนิดข้อมูลคือข้อใด",
+  "code_snippet": null,
+  "explanation": "การแปลงชนิดข้อมูลช่วยให้ข้อมูลมีรูปแบบที่เหมาะสมสำหรับการคำนวณ การแสดงผล หรือการส่งต่อให้ฟังก์ชันต่าง ๆ",
+  "choices": [
+   "เพื่อลดจำนวนตัวแปรในโปรแกรม",
+   "เพื่อให้ข้อมูลสามารถใช้งานหรือประมวลผลได้ตามต้องการ",
+   "เพื่อเพิ่มความเร็วของคอมพิวเตอร์",
+   "เพื่อสร้างคลาสใหม่"
+  ],
+  "correctAnswer": "B"
+ },
+ {
+  "src_line": 1726,
+  "tag": "การแปลงชนิดข้อมูล",
+  "sub_tag": "พื้นฐานการแปลงชนิดข้อมูล",
+  "difficulty": "EASY",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "ข้อใดต่อไปนี้เป็นตัวอย่างของการแปลงชนิดข้อมูล",
+  "code_snippet": null,
+  "explanation": "การแปลงข้อมูลจาก String (\"100\") ไปเป็น Integer (100) เป็นตัวอย่างของ Type Casting",
+  "choices": [
+   "เปลี่ยนค่า 10 เป็น 20",
+   "เปลี่ยนตัวแปร x เป็น y",
+   "แปลงข้อความ \"100\" ให้เป็นจำนวนเต็ม 100",
+   "ลบตัวแปร age"
+  ],
+  "correctAnswer": "C"
+ },
+ {
+  "src_line": 1743,
+  "tag": "การแปลงชนิดข้อมูล",
+  "sub_tag": "พื้นฐานการแปลงชนิดข้อมูล",
+  "difficulty": "EASY",
+  "question_type": "FILL_IN_BLANK",
+  "question_text": "หากต้องการแปลงข้อมูลจากชนิด double ให้เป็นชนิด int ในภาษา Java สามารถระบุชนิดข้อมูลปลายทางไว้ใน __________",
+  "code_snippet": null,
+  "explanation": "การแปลงชนิดข้อมูลแบบระบุเอง (Explicit Casting) ใช้วงเล็บกลมระบุชนิดข้อมูลที่ต้องการ เช่น (int)\n12.75 ผลลัพธ์คือ 12",
+  "word_bank": [
+   "วงเล็บกลม ( )",
+   "วงเล็บปีกกา { }",
+   "เครื่องหมายคำพูด \" \"",
+   "วงเล็บเหลี่ยม [ ]"
+  ],
+  "answers": [
+   "วงเล็บกลม ( )",
+   "วงเล็บกลม",
+   "()",
+   "( )"
+  ]
+ },
+ {
+  "src_line": 1760,
+  "tag": "การแปลงชนิดข้อมูล",
+  "sub_tag": "Implicit Casting",
+  "difficulty": "EASY",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "ใครเป็นผู้ดำเนินการแปลงชนิดข้อมูลใน Implicit Casting",
+  "code_snippet": null,
+  "explanation": "ภาษาโปรแกรมจะทำการแปลงชนิดข้อมูลให้อัตโนมัติเมื่อจำเป็น",
+  "choices": [
+   "ผู้ใช้โปรแกรม",
+   "ผู้เขียนโปรแกรม",
+   "ภาษาโปรแกรม",
+   "ระบบปฏิบัติการ"
+  ],
+  "correctAnswer": "C"
+ },
+ {
+  "src_line": 1776,
+  "tag": "การแปลงชนิดข้อมูล",
+  "sub_tag": "Implicit Casting",
+  "difficulty": "EASY",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "ข้อใดกล่าวถูกต้องเกี่ยวกับ Implicit Casting",
+  "code_snippet": null,
+  "explanation": "Implicit Casting เป็นการแปลงชนิดข้อมูลที่เกิดขึ้นโดยอัตโนมัติจากภาษาโปรแกรม",
+  "choices": [
+   "เป็นการแปลงที่ผู้เขียนโปรแกรมต้องสั่งเอง",
+   "เป็นการแปลงที่เกิดขึ้นโดยอัตโนมัติ",
+   "เป็นการลบข้อมูลบางส่วนออก",
+   "เป็นการเปลี่ยนชื่อชนิดข้อมูล"
+  ],
+  "correctAnswer": "B"
+ },
+ {
+  "src_line": 1793,
+  "tag": "การแปลงชนิดข้อมูล",
+  "sub_tag": "Implicit Casting",
+  "difficulty": "EASY",
+  "question_type": "FILL_IN_BLANK",
+  "question_text": "การแปลงข้อมูลจาก int เป็น double โดยอัตโนมัติ เรียกว่า __________ Casting",
+  "code_snippet": null,
+  "explanation": "Implicit Casting เป็นการแปลงชนิดข้อมูลโดยอัตโนมัติ เช่น การนำค่า int ไปเก็บในตัวแปร double โดยไม่ต้องเขียนคำสั่งแปลงเอง",
+  "word_bank": [
+   "Explicit",
+   "Implicit",
+   "Manual",
+   "Custom"
+  ],
+  "answers": [
+   "Implicit",
+   "Implicit Casting"
+  ]
+ },
+ {
+  "src_line": 1809,
+  "tag": "การแปลงชนิดข้อมูล",
+  "sub_tag": "Explicit Casting",
+  "difficulty": "EASY",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "ใครเป็นผู้กำหนดการแปลงชนิดข้อมูลใน Explicit Casting",
+  "code_snippet": null,
+  "explanation": "ในการทำ Explicit Casting ผู้เขียนโปรแกรมต้องเป็นผู้ระบุคำสั่งแปลงข้อมูลด้วยตนเอง",
+  "choices": [
+   "ภาษาโปรแกรม",
+   "ระบบปฏิบัติการ",
+   "ผู้เขียนโปรแกรม",
+   "ฐานข้อมูล"
+  ],
+  "correctAnswer": "C"
+ },
+ {
+  "src_line": 1825,
+  "tag": "การแปลงชนิดข้อมูล",
+  "sub_tag": "Explicit Casting",
+  "difficulty": "EASY",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "ข้อใดเป็นลักษณะสำคัญของ Explicit Casting",
+  "code_snippet": null,
+  "explanation": "Explicit Casting ต้องอาศัยคำสั่งหรือการกำหนดจากผู้เขียนโปรแกรม",
+  "choices": [
+   "เกิดขึ้นโดยอัตโนมัติ",
+   "ผู้เขียนโปรแกรมต้องระบุการแปลงข้อมูลเอง",
+   "เกิดขึ้นเฉพาะกับตัวแปรชนิด String",
+   "ไม่เกี่ยวข้องกับชนิดข้อมูล"
+  ],
+  "correctAnswer": "B"
+ },
+ {
+  "src_line": 1842,
+  "tag": "การแปลงชนิดข้อมูล",
+  "sub_tag": "Explicit Casting",
+  "difficulty": "EASY",
+  "question_type": "FILL_IN_BLANK",
+  "question_text": "การแปลงชนิดข้อมูลแบบกำหนดเองเรียกว่า ______ Casting",
+  "code_snippet": null,
+  "explanation": "Explicit Casting คือชื่อของการแปลงชนิดข้อมูลแบบกำหนดเอง",
+  "word_bank": [
+   "Explicit",
+   "Implicit",
+   "Automatic",
+   "Dynamic"
+  ],
+  "answers": [
+   "Explicit",
+   "Explicit Casting"
+  ]
+ },
+ {
+  "src_line": 1857,
+  "tag": "การแปลงชนิดข้อมูล",
+  "sub_tag": "พื้นฐานการแปลงชนิดข้อมูล",
+  "difficulty": "MEDIUM",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "วัตถุประสงค์ของการแปลงชนิดข้อมูลในตัวอย่างนี้คืออะไร",
+  "code_snippet": "String age = \"20\";\nint x = Integer.parseInt(age);",
+  "explanation": "ข้อมูลใน age เป็น String จึงต้องแปลงเป็น Integer ก่อนนำไปคำนวณ",
+  "choices": [
+   "เพื่อแปลงข้อมูลจาก int เป็น String",
+   "เพื่อให้สามารถนำค่าไปคำนวณทางคณิตศาสตร์ได้",
+   "เพื่อลบค่าที่อยู่ในตัวแปร age",
+   "เพื่อสร้างตัวแปรใหม่"
+  ],
+  "correctAnswer": "B"
+ },
+ {
+  "src_line": 1875,
+  "tag": "การแปลงชนิดข้อมูล",
+  "sub_tag": "พื้นฐานการแปลงชนิดข้อมูล",
+  "difficulty": "MEDIUM",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "หากต้องการนำ amount ไปคำนวณภาษี ควรแปลงเป็นข้อมูลชนิดใดก่อน",
+  "code_snippet": "String amount = \"150\";",
+  "explanation": "ตัวแปร amount เก็บข้อมูลเป็น String แม้ค่าจะเป็น \"150\" แต่ยังเป็นข้อความ จึงต้องแปลงเป็นชนิดข้อมูลตัวเลข เช่น int หรือ double ก่อนนำไปคำนวณภาษี",
+  "choices": [
+   "แปลง amount จาก String เป็น int หรือ double ก่อนคำนวณ",
+   "แปลง amount จาก String เป็น boolean ก่อนคำนวณ",
+   "เปลี่ยนชื่อตัวแปร amount เป็น int โดยไม่ต้องแปลงข้อมูล",
+   "คงชนิดข้อมูล String ไว้ เพราะสามารถนำข้อความมาคำนวณภาษีได้โดยตรง"
+  ],
+  "correctAnswer": "A"
+ },
+ {
+  "src_line": 1894,
+  "tag": "การแปลงชนิดข้อมูล",
+  "sub_tag": "พื้นฐานการแปลงชนิดข้อมูล",
+  "difficulty": "MEDIUM",
+  "question_type": "FILL_IN_BLANK",
+  "question_text": "นักศึกษาต้องการแสดงผลคะแนนดังนี้\nคะแนนของคุณคือ 90\nจากข้อมูล\nคำสั่ง String.valueOf(score) ใช้แปลงข้อมูลเป็นชนิด ______",
+  "code_snippet": "int score = 90;\nString text = String.valueOf(score);",
+  "explanation": "การเชื่อมข้อความมักต้องใช้ข้อมูลชนิด String",
+  "word_bank": [
+   "String",
+   "double",
+   "float",
+   "boolean"
+  ],
+  "answers": [
+   "String"
+  ]
+ },
+ {
+  "src_line": 1913,
+  "tag": "การแปลงชนิดข้อมูล",
+  "sub_tag": "พื้นฐานการแปลงชนิดข้อมูล",
+  "difficulty": "MEDIUM",
+  "question_type": "FILL_IN_BLANK",
+  "question_text": "พิจารณาสถานการณ์ต่อไปนี้\nก่อนนำไปหาค่าเฉลี่ย ควรแปลง score เป็นชนิดข้อมูล ______",
+  "code_snippet": "String score = \"85\";",
+  "explanation": "การคำนวณค่าเฉลี่ยต้องใช้ข้อมูลเชิงตัวเลข จึงควรแปลงเป็น int",
+  "word_bank": [
+   "int",
+   "String",
+   "boolean",
+   "char"
+  ],
+  "answers": [
+   "int"
+  ]
+ },
+ {
+  "src_line": 1927,
+  "tag": "การแปลงชนิดข้อมูล",
+  "sub_tag": "Implicit Casting",
+  "difficulty": "MEDIUM",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "ในการทำ Implicit Casting ผู้เขียนโปรแกรมจำเป็นต้องระบุคำสั่งแปลงข้อมูลหรือไม่",
+  "code_snippet": null,
+  "explanation": "ภาษาโปรแกรมจะจัดการแปลงชนิดข้อมูลให้โดยอัตโนมัติ",
+  "choices": [
+   "จำเป็นทุกครั้ง",
+   "จำเป็นบางครั้ง",
+   "ไม่จำเป็น",
+   "จำเป็นเฉพาะข้อมูลตัวเลข"
+  ],
+  "correctAnswer": "C"
+ },
+ {
+  "src_line": 1941,
+  "tag": "การแปลงชนิดข้อมูล",
+  "sub_tag": "Implicit Casting",
+  "difficulty": "MEDIUM",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "เหตุใดโค้ดนี้จึงสามารถทำงานได้",
+  "code_snippet": "float score = 80;",
+  "explanation": "ค่า 80 เป็น int และถูกแปลงเป็น float โดยอัตโนมัติ",
+  "choices": [
+   "เพราะเกิด Implicit Casting จาก int เป็น float",
+   "เพราะเกิด Explicit Casting",
+   "เพราะ score เป็น String",
+   "เพราะ float และ int เป็นชนิดเดียวกัน"
+  ],
+  "correctAnswer": "A"
+ },
+ {
+  "src_line": 1959,
+  "tag": "การแปลงชนิดข้อมูล",
+  "sub_tag": "Implicit Casting",
+  "difficulty": "MEDIUM",
+  "question_type": "FILL_IN_BLANK",
+  "question_text": "พิจารณาโค้ด\nภาษาโปรแกรมจะแปลง count เป็นชนิดข้อมูล ______",
+  "code_snippet": "int count = 30;\ndouble average = count / 2.0;",
+  "explanation": "เนื่องจาก 2.0 เป็น double จึงเกิด Implicit Casting กับ count",
+  "word_bank": [
+   "double",
+   "String",
+   "boolean",
+   "char"
+  ],
+  "answers": [
+   "double"
+  ]
+ },
+ {
+  "src_line": 1976,
+  "tag": "การแปลงชนิดข้อมูล",
+  "sub_tag": "Implicit Casting",
+  "difficulty": "MEDIUM",
+  "question_type": "FILL_IN_BLANK",
+  "question_text": "พิจารณาโค้ด\nเหตุผลที่โค้ดนี้ทำงานได้โดยไม่ต้องเขียน Casting เพิ่มคือ ______",
+  "code_snippet": "int score = 80;\ndouble result = score;",
+  "explanation": "ภาษาโปรแกรมสามารถแปลง int ไปเป็น double ได้อัตโนมัติ เพราะ double รองรับข้อมูลได้มากกว่า",
+  "word_bank": [
+   "double มีขนาดใหญ่กว่า int",
+   "int มีขนาดใหญ่กว่า double",
+   "score เป็น String",
+   "result เป็น boolean"
+  ],
+  "answers": [
+   "double มีขนาดใหญ่กว่า int"
+  ]
+ },
+ {
+  "src_line": 1996,
+  "tag": "การแปลงชนิดข้อมูล",
+  "sub_tag": "Explicit Casting",
+  "difficulty": "MEDIUM",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "เหตุใดจึงต้องใช้ (int) ในการกำหนดค่าให้ตัวแปร amount",
+  "code_snippet": "double price = 99.99;\nint amount = (int) price;",
+  "explanation": "การใช้ (int) เป็นการสั่งแปลงข้อมูลจาก double เป็น int อย่างชัดเจน ซึ่งเป็น Explicit Casting",
+  "choices": [
+   "เพื่อแปลงข้อมูลจาก double เป็น int",
+   "เพื่อแปลงข้อมูลจาก int เป็น double",
+   "เพื่อแสดงผลข้อมูลเป็นข้อความ",
+   "เพื่อสร้างตัวแปรใหม่"
+  ],
+  "correctAnswer": "A"
+ },
+ {
+  "src_line": 2014,
+  "tag": "การแปลงชนิดข้อมูล",
+  "sub_tag": "Explicit Casting",
+  "difficulty": "MEDIUM",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "ระบบขายสินค้าได้รับราคาสินค้าเป็นทศนิยม แต่ต้องการเก็บราคาส่วนจำนวนเต็มลงในตัวแปร int โดยตัดค่าทศนิยมออก นักศึกษาควรเขียนคำสั่งอย่างไร",
+  "code_snippet": "double price = 259.99;\nint finalPrice = ______;",
+  "explanation": "การใช้ (int) เป็นการแปลงข้อมูลจาก double เป็น int อย่างชัดเจน โดยตัดส่วนทศนิยมทิ้ง ทำให้ finalPrice มีค่าเท่ากับ 259",
+  "choices": [
+   "price",
+   "(int) price",
+   "Integer.parseInt(price)",
+   "String.valueOf(price)"
+  ],
+  "correctAnswer": "B"
+ },
+ {
+  "src_line": 2034,
+  "tag": "การแปลงชนิดข้อมูล",
+  "sub_tag": "Explicit Casting",
+  "difficulty": "MEDIUM",
+  "question_type": "FILL_IN_BLANK",
+  "question_text": "พิจารณาโค้ด\nคำสั่ง (int) มีหน้าที่ ______",
+  "code_snippet": "double price = 199.99;\nint amount = (int) price;",
+  "explanation": "Explicit Casting ใช้เพื่อแปลงชนิดข้อมูลตามที่ผู้เขียนโปรแกรมกำหนด",
+  "word_bank": [
+   "แปลง double เป็น int",
+   "แปลง int เป็น double",
+   "เพิ่มค่าข้อมูล",
+   "ลบข้อมูล"
+  ],
+  "answers": [
+   "แปลง double เป็น int"
+  ]
+ },
+ {
+  "src_line": 2053,
+  "tag": "การแปลงชนิดข้อมูล",
+  "sub_tag": "Explicit Casting",
+  "difficulty": "MEDIUM",
+  "question_type": "FILL_IN_BLANK",
+  "question_text": "พิจารณาโค้ด\nคำสั่ง (char) มีหน้าที่ ______",
+  "code_snippet": "int number = 65;\nchar letter = (char) number;",
+  "explanation": "การใช้ (char) เป็นการระบุชนิดข้อมูลที่ต้องการแปลงด้วยตนเอง จาก int เป็น char จึงเป็น Explicit Casting",
+  "word_bank": [
+   "แปลง int เป็น char",
+   "แปลง char เป็น int",
+   "แปลง int เป็น String",
+   "แปลง int เป็น double"
+  ],
+  "answers": [
+   "แปลง int เป็น char"
+  ]
+ },
+ {
+  "src_line": 2072,
+  "tag": "การแปลงชนิดข้อมูล",
+  "sub_tag": "พื้นฐานการแปลงชนิดข้อมูล",
+  "difficulty": "HARD",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "นักศึกษาคนหนึ่งกำหนดตัวแปรดังนี้\nนักศึกษากล่าวว่า \"ทั้งสองตัวแปรเป็นข้อมูลตัวเลขเหมือนกัน จึงสามารถนำมาใช้งานแทนกันได้ทุกกรณีโดยไม่ต้องคำนึงถึงชนิดข้อมูล\"\nข้อใดอธิบายได้ถูกต้องที่สุด?",
+  "code_snippet": "int score = 85;\ndouble average = 72.5;",
+  "explanation": "แม้ int และ double จะเป็นข้อมูลตัวเลขเหมือนกัน แต่มีลักษณะการจัดเก็บต่างกัน โดย int ใช้เก็บจำนวนเต็ม ส่วน double ใช้เก็บตัวเลขที่มีทศนิยม ดังนั้นการเลือกใช้หรือแปลงชนิดข้อมูลจึงต้องพิจารณาความเหมาะสมกับการใช้งาน",
+  "choices": [
+   "ถูกต้อง เพราะข้อมูลทั้งสองเป็นตัวเลขเหมือนกัน",
+   "ถูกต้อง เพราะ int และ double ใช้เก็บค่าตัวเลขได้เหมือนกันทุกประการ",
+   "ไม่ถูกต้อง เพราะ int เก็บจำนวนเต็ม ส่วน double เก็บตัวเลขที่มีทศนิยม จึงอาจต้องแปลงชนิดข้อมูลให้เหมาะกับการใช้งาน",
+   "ไม่ถูกต้อง เพราะข้อมูลชนิด int และ double ไม่สามารถนำมาคำนวณร่วมกันได้"
+  ],
+  "correctAnswer": "C"
+ },
+ {
+  "src_line": 2097,
+  "tag": "การแปลงชนิดข้อมูล",
+  "sub_tag": "พื้นฐานการแปลงชนิดข้อมูล",
+  "difficulty": "HARD",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "ระบบจัดเก็บอุณหภูมิจากเซนเซอร์เป็นข้อมูลชนิด double ดังนี้\nนักศึกษาต้องการนำค่า displayTemperature ไปแสดงผลและใช้คำนวณค่าเฉลี่ยอุณหภูมิในภายหลัง ข้อใดวิเคราะห์ผลกระทบได้ถูกต้องที่สุด?",
+  "code_snippet": "double temperature = 36.8;\nint displayTemperature = (int) temperature;",
+  "explanation": "การแปลงจาก double เป็น int ด้วยการระบุชนิดข้อมูลจะตัดส่วนทศนิยมออก ทำให้ค่า 36.8 กลายเป็น 36 หากนำไปคำนวณต่อ ความละเอียดของข้อมูลอาจลดลง",
+  "choices": [
+   "ค่าอุณหภูมิจะเป็น 36 และส่วนทศนิยมจะสูญหาย ซึ่งอาจทำให้ค่าเฉลี่ยคลาดเคลื่อน",
+   "ค่าอุณหภูมิจะเป็น 37 เพราะการแปลงเป็น int จะปัดเศษขึ้นเสมอ",
+   "ค่าอุณหภูมิจะยังเป็น 36.8 เพราะการแปลงชนิดข้อมูลไม่ส่งผลต่อค่าเดิม",
+   "โปรแกรมจะเปลี่ยนค่าอุณหภูมิเป็นข้อความโดยอัตโนมัติ"
+  ],
+  "correctAnswer": "A"
+ },
+ {
+  "src_line": 2118,
+  "tag": "การแปลงชนิดข้อมูล",
+  "sub_tag": "พื้นฐานการแปลงชนิดข้อมูล",
+  "difficulty": "MEDIUM",
+  "question_type": "FILL_IN_BLANK",
+  "question_text": "นักศึกษาต้องการนำข้อมูลอายุที่รับมาจากผู้ใช้ไปคำนวณ\nจงเติมคำสั่งที่ถูกต้อง",
+  "code_snippet": "String age = \"20\";\nint userAge = ______(age);",
+  "explanation": "ข้อมูลอายุอยู่ในรูปแบบ String จึงต้องแปลงเป็น int ก่อนนำไปคำนวณ",
+  "word_bank": [
+   "Integer.parseInt",
+   "String.valueOf",
+   "Double.toString",
+   "parseDouble"
+  ],
+  "answers": [
+   "Integer.parseInt"
+  ]
+ },
+ {
+  "src_line": 2137,
+  "tag": "การแปลงชนิดข้อมูล",
+  "sub_tag": "Implicit Casting",
+  "difficulty": "MEDIUM",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "ภาษาโปรแกรมจะดำเนินการใดก่อนการคำนวณ",
+  "code_snippet": "int a = 5;\ndouble b = 2.5;\ndouble c = a + b;",
+  "explanation": "เพื่อให้ข้อมูลมีชนิดเดียวกัน ภาษาโปรแกรมจะแปลง a จาก int เป็น double อัตโนมัติ",
+  "choices": [
+   "แปลง b เป็น int",
+   "แปลง c เป็น int",
+   "แปลง a เป็น double",
+   "ลบค่าของ a"
+  ],
+  "correctAnswer": "C"
+ },
+ {
+  "src_line": 2156,
+  "tag": "การแปลงชนิดข้อมูล",
+  "sub_tag": "Implicit Casting",
+  "difficulty": "HARD",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "ข้อใดแสดงถึงการใช้ Implicit Casting ได้เหมาะสมที่สุด",
+  "code_snippet": null,
+  "explanation": "การกำหนดค่า int ให้กับ double โดยตรงเป็นตัวอย่างของ Implicit Casting",
+  "choices": [
+   "รับค่าจาก String แล้วแปลงด้วย Integer.parseInt()",
+   "ใช้ (int) เพื่อแปลง double เป็น int",
+   "กำหนดค่า int ให้กับตัวแปร double โดยตรง",
+   "ใช้ String.valueOf()"
+  ],
+  "correctAnswer": "C"
+ },
+ {
+  "src_line": 2173,
+  "tag": "การแปลงชนิดข้อมูล",
+  "sub_tag": "Implicit Casting",
+  "difficulty": "HARD",
+  "question_type": "FILL_IN_BLANK",
+  "question_text": "พิจารณาโค้ด\nภาษาโปรแกรมสามารถแปลง grade เป็น int ได้อัตโนมัติ เพราะ ______",
+  "code_snippet": "char grade = 'A';\nint code = grade;",
+  "explanation": "อักขระแต่ละตัวมีรหัส Unicode/ASCII ที่สามารถแทนเป็นตัวเลขได้",
+  "word_bank": [
+   "char มีรหัสตัวเลขกำกับอยู่",
+   "char เป็น String",
+   "int เป็นตัวอักษร",
+   "grade เป็นข้อความ"
+  ],
+  "answers": [
+   "char มีรหัสตัวเลขกำกับอยู่"
+  ]
+ },
+ {
+  "src_line": 2193,
+  "tag": "การแปลงชนิดข้อมูล",
+  "sub_tag": "Explicit Casting",
+  "difficulty": "HARD",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "ข้อใดเป็นสถานการณ์ที่จำเป็นต้องใช้ Explicit Casting มากที่สุด",
+  "code_snippet": null,
+  "explanation": "การแปลงจาก double เป็น int ต้องระบุการแปลงเอง จึงเป็นกรณีที่ต้องใช้ Explicit Casting",
+  "choices": [
+   "กำหนดค่า int ให้ตัวแปร double",
+   "กำหนดค่า byte ให้ตัวแปร int",
+   "แปลงค่า double ไปเป็น int",
+   "กำหนดค่า short ให้ตัวแปร long"
+  ],
+  "correctAnswer": "C"
+ },
+ {
+  "src_line": 2209,
+  "tag": "การแปลงชนิดข้อมูล",
+  "sub_tag": "Explicit Casting",
+  "difficulty": "HARD",
+  "question_type": "MULTIPLE_CHOICE",
+  "question_text": "พิจารณาโค้ดต่อไปนี้\nหากโปรแกรมทำงาน ข้อใดอธิบายผลลัพธ์ได้ถูกต้องที่สุด?",
+  "code_snippet": "double price = 159.89;\nint result = (int) price;\nSystem.out.println(result);",
+  "explanation": "การใช้ (int) เป็นการแปลงชนิดข้อมูลแบบระบุเอง โดยเมื่อนำ double มาแปลงเป็น int ส่วนทศนิยมจะถูกตัดออก ไม่ใช่การปัดเศษ",
+  "choices": [
+   "แสดงผล 160 เพราะระบบปัดเศษให้เป็นจำนวนเต็ม",
+   "แสดงผล 159 เพราะการแปลงเป็น int จะตัดส่วนทศนิยมออก",
+   "แสดงผล 159.89 เพราะค่าตัวแปรเดิมยังคงเป็น double",
+   "เกิดข้อผิดพลาด เพราะไม่สามารถแปลง double เป็น int ได้"
+  ],
+  "correctAnswer": "B"
+ },
+ {
+  "src_line": 2231,
+  "tag": "การแปลงชนิดข้อมูล",
+  "sub_tag": "Explicit Casting",
+  "difficulty": "HARD",
+  "question_type": "FILL_IN_BLANK",
+  "question_text": "ระบบจัดเก็บรหัสสถานะการทำงานเป็นตัวเลข และต้องการแปลงรหัสตัวเลขให้เป็นตัวอักษรเพื่อแสดงผลบนหน้าจอ\nพิจารณาโค้ด แล้วเติมคำสั่งแปลงชนิดข้อมูลในช่องว่างให้ถูกต้อง ______",
+  "code_snippet": "int statusCode = 65;\nchar status = ______ statusCode;\n\nint newCode = status + 1;\n\nSystem.out.println((char) newCode);",
+  "explanation": "การแปลง int เป็น char ต้องระบุชนิดปลายทางเอง (Explicit Casting) ด้วย (char) ทำให้ status มีค่าเป็น 'A' จากนั้น status + 1 ได้ 66 และ (char) newCode แสดงผลเป็น 'B'",
+  "word_bank": [
+   "(char)",
+   "(int)",
+   "(double)",
+   "String.valueOf"
+  ],
+  "answers": [
+   "(char)"
+  ]
+ }
+]

@@ -3,6 +3,18 @@ const { prisma } = require("../db");
 // Pre-test and the course Post-test take this many questions from every chapter (4 x 10 = 40)
 const COURSE_TEST_PER_LESSON = 10;
 
+// Questions per round of each test type (team decision, 23 Dec 2026).
+// quiz.total_question follows these values (see getOrCreateQuiz).
+const QUESTIONS_PER_ROUND = {
+  PRETEST: COURSE_TEST_PER_LESSON * 4,
+  EXERCISE: 10,
+  POSTTEST: 20, // chapter Quiz
+  FINAL: COURSE_TEST_PER_LESSON * 4,
+};
+
+// AI hints a learner can ask for in one Exercise round
+const EXERCISE_HINT_LIMIT = 3;
+
 const OPTION_KEYS = ["A", "B", "C", "D", "E", "F", "G", "H"];
 
 // Quiz type names (canonical name -> accepted type_name values).
@@ -84,6 +96,30 @@ function shuffle(arr) {
   return copy;
 }
 
+/**
+ * Draws up to `count` ids spread evenly over the topics, so every topic of a chapter is measured
+ * (the chapter Quiz needs every tag >= 50%). pool = [{ questionId, tagId }].
+ * Inside a topic, questions not in seenIds come first. Short topics are topped up from the others.
+ */
+function pickBalancedByTag(pool, count, seenIds = new Set()) {
+  const byTag = new Map();
+  for (const q of shuffle(pool)) {
+    if (!byTag.has(q.tagId)) byTag.set(q.tagId, []);
+    byTag.get(q.tagId).push(q.questionId);
+  }
+  const queues = shuffle([...byTag.values()]).map((ids) => [
+    ...ids.filter((id) => !seenIds.has(id)),
+    ...ids.filter((id) => seenIds.has(id)),
+  ]);
+  const picked = [];
+  while (picked.length < count && queues.some((ids) => ids.length)) {
+    for (const ids of queues) {
+      if (ids.length && picked.length < count) picked.push(ids.shift());
+    }
+  }
+  return shuffle(picked);
+}
+
 function round2(n) {
   return Math.round(n * 100) / 100;
 }
@@ -125,12 +161,20 @@ function canonicalTypeName(typeName) {
 // Finds or creates the quiz for (type, lesson). lessonId null = pre-test over all lessons.
 async function getOrCreateQuiz(canonical, lessonId = null) {
   const typeIds = await getQuizTypeIds(canonical);
+  const totalQuestion = QUESTIONS_PER_ROUND[canonical];
   const existing = await prisma.quiz.findFirst({
     where: { typeId: { in: typeIds }, lessonId },
     orderBy: { quizId: "asc" },
     include: { quizType: true, lesson: true },
   });
-  if (existing) return existing;
+  if (existing) {
+    if (!totalQuestion || existing.totalQuestion === totalQuestion) return existing;
+    return prisma.quiz.update({
+      where: { quizId: existing.quizId },
+      data: { totalQuestion },
+      include: { quizType: true, lesson: true },
+    });
+  }
 
   let quizName = canonical === "FINAL" ? "แบบทดสอบหลังเรียน (Post-test)" : "แบบทดสอบก่อนเรียน (Pre-test)";
   if (lessonId) {
@@ -138,7 +182,6 @@ async function getOrCreateQuiz(canonical, lessonId = null) {
     const label = canonical === "POSTTEST" ? "แบบทดสอบท้ายบท (Quiz)" : "แบบฝึกหัด";
     quizName = `${label} บทที่ ${lesson?.orderIndex ?? lessonId}`;
   }
-  const totalQuestion = canonical === "PRETEST" || canonical === "FINAL" ? COURSE_TEST_PER_LESSON * 4 : undefined;
   return prisma.quiz.create({
     data: { typeId: typeIds[0], lessonId, quizName, ...(totalQuestion ? { totalQuestion } : {}) },
     include: { quizType: true, lesson: true },
@@ -147,6 +190,8 @@ async function getOrCreateQuiz(canonical, lessonId = null) {
 
 module.exports = {
   COURSE_TEST_PER_LESSON,
+  QUESTIONS_PER_ROUND,
+  EXERCISE_HINT_LIMIT,
   OPTION_KEYS,
   QUIZ_TYPES,
   getChoices,
@@ -154,6 +199,7 @@ module.exports = {
   formatOptions,
   isValidOptionKey,
   shuffle,
+  pickBalancedByTag,
   round2,
   getQuizTypeIds,
   canonicalTypeName,

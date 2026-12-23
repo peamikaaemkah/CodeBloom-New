@@ -15,7 +15,5 @@
 .dot-y, .dot-g { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
 .dot-y { background: var(--yel); }
 .dot-g { background: var(--ok-5); }
-.qz-question { font-size: 20px; font-weight: 800; line-height: 1.5; }
-.qz-ai-btn { background: var(--blue-0); color: var(--blue); border: 1px solid var(--blue-1); }
-.qz-ai-btn:hover:not(:disabled) { background: var(--blue-1); color: var(--blue-7); }
+.qz-question { font-size: 19px; font-weight: 700; line-height: 1.55; white-space: pre-line; margin: 0 0 20px; overflow-wrap: anywhere; }
 @media (max-width: 991.98px) { .qz-intro-l { min-height: 0; } }

@@ -1,14 +1,26 @@
-/* Lesson library — Design v5 */
-.ll-card { overflow: hidden; }
-.ll-head { display: flex; align-items: center; gap: 16px; padding: 22px 24px; text-decoration: none; color: inherit; }
-.ll-num { width: 36px !important; height: 36px !important; font-size: 15px !important; }
-.ll-title { display: block; font-family: var(--font-head); font-weight: 700; font-size: 16.5px; color: var(--ink); }
-.ll-sub { display: block; font-size: 13.5px; color: var(--t3); margin-top: 2px; }
-.ll-locked .ll-head { cursor: default; }
-.ll-locked .ll-title { color: var(--t2); }
-.ll-subs { border-top: 1px solid var(--line-2); padding: 8px 12px 12px 64px; }
-.ll-subrow { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; text-decoration: none; font-size: 14px; transition: background .2s; }
-.ll-subrow:hover { background: var(--blue-f); }
-.ll-dot { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; background: var(--blue-0); color: var(--blue); flex-shrink: 0; }
-.ll-dot.ok { background: var(--ok-1); color: var(--ok); }
-@media (max-width: 575.98px) { .ll-subs { padding-left: 12px; } .ll-head { flex-wrap: wrap; } }
+/* คลังเนื้อหา overview (from the CodeBloom lesson page design) */
+.ov { max-width: 960px; margin: 8px auto 48px; }
+.ov-head { margin-bottom: 24px; }
+.ov-eyebrow { font-size: 13px; font-weight: 600; color: #2563eb; margin-bottom: 4px; }
+.ov-head h1 { font-size: 24px; margin: 0 0 6px; font-weight: 600; color: #1e293b; }
+.ov-head p { margin: 0; color: #64748b; font-size: 14.5px; }
+.ov-stack { display: flex; flex-direction: column; gap: 14px; }
+.ov-row { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 18px; text-decoration: none; color: inherit; cursor: pointer; transition: border-color .18s ease, background .18s ease; }
+.ov-row:hover { border-color: #93c5fd; background: #fbfdff; }
+.ov-row.locked { cursor: default; }
+.ov-row.locked:hover { border-color: #cbd5e1; background: #fff; }
+.ov-left { display: flex; align-items: center; gap: 18px; min-width: 0; }
+.ov-badge { width: 44px; height: 44px; border-radius: 50%; background: #2563eb; color: #fff; font-weight: 600; font-size: 16px; display: grid; place-items: center; flex-shrink: 0; }
+.ov-badge.done { background: #22ad83; }
+.ov-badge.lock { background: #f1f5f9; color: #94a3b8; font-size: 14px; }
+.ov-info { min-width: 0; }
+.ov-info h2 { margin: 0 0 3px; font-size: 17.5px; font-weight: 600; color: #0f172a; }
+.ov-info p { margin: 0; font-size: 13.5px; color: #64748b; }
+.ov-row.locked .ov-info h2 { color: #475569; }
+.ov-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.ov-tag { font-size: 12.5px; font-weight: 500; padding: 5px 12px; border-radius: 99px; white-space: nowrap; }
+.ov-tag.blue { background: #eff6ff; color: #2563eb; }
+.ov-tag.green { background: #ecfdf5; color: #059669; }
+.ov-tag.gray { background: #f1f5f9; color: #64748b; }
+.ov-chev { color: #94a3b8; font-size: 18px; font-weight: 600; }
+@media (max-width: 640px) { .ov-row { flex-wrap: wrap; } .ov-right { margin-left: 62px; } }

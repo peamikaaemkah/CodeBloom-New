@@ -16,6 +16,9 @@ export class LearningPathComponent implements OnInit {
   learningPath = signal<any>(null);
   loading = signal(true);
 
+  /** Chapters whose sub-topic list is shown. */
+  openSubs = signal<Set<number>>(new Set());
+
   ngOnInit(): void {
     this.api.getLearningPath().subscribe({
       next: (res) => {
@@ -24,5 +27,15 @@ export class LearningPathComponent implements OnInit {
       },
       error: () => this.loading.set(false),
     });
+  }
+
+  subsOpen(id: number): boolean { return this.openSubs().has(id); }
+
+  toggleSubs(id: number): void { this.openSubs.set(this.flip(this.openSubs(), id)); }
+
+  private flip(set: Set<number>, id: number): Set<number> {
+    const next = new Set(set);
+    next.has(id) ? next.delete(id) : next.add(id);
+    return next;
   }
 }

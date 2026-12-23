@@ -1,14 +1,14 @@
-import { Component, OnInit, inject, signal, computed } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ChapterTitlePipe } from '../../../../core/pipes/chapter-title.pipe';
-import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { ApiService } from '../../../../core/services/api.service';
 
+/** คลังเนื้อหา: one row per chapter (layout from the CodeBloom lesson page design). */
 @Component({
   selector: 'app-lesson-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, ChapterTitlePipe],
+  imports: [CommonModule, RouterModule, ChapterTitlePipe],
   templateUrl: './lesson-list.component.html',
   styleUrl: './lesson-list.component.css',
 })
@@ -17,27 +17,13 @@ export class LessonListComponent implements OnInit {
   lessons = signal<any[]>([]);
   loading = signal(true);
 
-  searchQuery = signal('');
-  selectedChapter = signal<number | 'ALL'>('ALL');
+  total(l: any): number {
+    return (l.sub_lessons || []).length;
+  }
 
-  filteredLessons = computed(() => {
-    const q = this.searchQuery().trim().toLowerCase();
-    const ch = this.selectedChapter();
-
-    return this.lessons()
-      .filter((l) => ch === 'ALL' || l.order_index === ch)
-      .map((l) => {
-        const subs = (l.sub_lessons || []).filter(
-          (s: any) =>
-            !q ||
-            s.title.toLowerCase().includes(q) ||
-            (s.summary || '').toLowerCase().includes(q) ||
-            l.title.toLowerCase().includes(q)
-        );
-        return { ...l, filteredSubs: subs };
-      })
-      .filter((l) => l.filteredSubs.length > 0 || !q);
-  });
+  read(l: any): number {
+    return (l.sub_lessons || []).filter((s: any) => s.completed).length;
+  }
 
   ngOnInit(): void {
     this.api.getLessons().subscribe({

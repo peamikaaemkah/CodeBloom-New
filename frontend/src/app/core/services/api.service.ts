@@ -108,6 +108,13 @@ export class ApiService {
     );
   }
 
+  /** Removes a saved answer of a test round (not Exercise) */
+  clearSessionAnswer(sessionId: number, questionId: number): Observable<any> {
+    return this.http.delete(`${this.BASE}/quiz/sessions/${sessionId}/answer/${questionId}`, {
+      headers: this.auth.getAuthHeaders(),
+    });
+  }
+
   completeQuizSession(sessionId: number): Observable<any> {
     return this.http
       .post(
