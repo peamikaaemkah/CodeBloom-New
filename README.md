@@ -55,9 +55,9 @@
 
 กฎหลัก:
 - Pre-test ทำได้ครั้งเดียว สุ่ม 10 ข้อต่อบท (4 บท = 40 ข้อ) บทที่ได้ ≥ 80% ถือว่าผ่าน/ข้าม ผู้เรียนเริ่มที่บทแรกที่ได้ต่ำกว่า 80% และเรียนเฉพาะบทที่ไม่ผ่านตามลำดับ
-- แบบฝึกหัดระหว่างเรียน (EXERCISE) เป็นส่วนเดียวที่ขอคำใบ้ AI ได้
-- แบบทดสอบท้ายบท (Quiz, ประเภท POSTTEST) เปิดได้ทันทีที่บทปลดล็อก ผ่านเมื่อคะแนน ≥ 80% และทุกหัวข้อในบท ≥ 50% แล้วปลดล็อกบทถัดไปที่ยังไม่ผ่าน
-- Post-test ใหญ่ (FINAL) เปิดเมื่อผ่านทุกบท โครงสร้างเหมือน Pre-test เลือกข้อที่ไม่ซ้ำกับ Pre-test ก่อน ไม่เปลี่ยนเส้นทางการเรียน และคืนผลเทียบกับ Pre-test
+- แบบฝึกหัดระหว่างเรียน (EXERCISE) รอบละ 10 ข้อ เป็นส่วนเดียวที่ขอคำใบ้ AI ได้ สูงสุด 3 ครั้งต่อรอบ
+- แบบทดสอบท้ายบท (Quiz, ประเภท POSTTEST) รอบละ 20 ข้อ กระจายครบทุกหัวข้อของบท เปิดได้ทันทีที่บทปลดล็อก ผ่านเมื่อคะแนน ≥ 80% และทุกหัวข้อในบท ≥ 50% แล้วปลดล็อกบทถัดไปที่ยังไม่ผ่าน
+- Post-test ใหญ่ (FINAL) 40 ข้อ เปิดเมื่อผ่านทุกบท โครงสร้างเหมือน Pre-test เลือกข้อที่ไม่ซ้ำกับ Pre-test ก่อน ไม่เปลี่ยนเส้นทางการเรียน และคืนผลเทียบกับ Pre-test
 - ความรู้รายหัวข้อ = คะแนนที่ได้ / จำนวนข้อที่ตอบ × 100 เกณฑ์ผ่านหัวข้อ ≥ 50% (`user_mastery.correct_count/wrong_count` เป็นทศนิยมเพื่อรองรับคะแนนบางส่วน)
 - การตรวจข้อสอบ: ปรนัยถูก = 1 คะแนน, จับคู่ได้คะแนนตามสัดส่วนคู่ที่ถูก (ถูก 3 จาก 4 คู่ = 0.75) ทั้งในคะแนนสอบและความรู้รายหัวข้อ, เติมคำเทียบกับคำตอบที่ยอมรับทุกคำ โดยตัดช่องว่างหน้า–หลัง รวมช่องว่างซ้ำ และไม่สนตัวพิมพ์เล็ก–ใหญ่ (ยกเว้นข้อที่ตั้งให้ตรวจ) การสุ่มข้อสอบทุกประเภทใช้ข้อสอบทั้ง 3 รูปแบบ
 
@@ -67,7 +67,7 @@
 |---|---|
 | Auth | `POST /auth/register`, `POST /auth/login`, `POST /auth/logout`, `GET /auth/me`, `POST /auth/forgot-password`, `GET /auth/reset-password/verify`, `POST /auth/reset-password` |
 | ผู้เรียน (STUDENT) | `GET /learner/dashboard`, `GET /learner/learning-path`, `GET /learner/lessons`, `GET /learner/lessons/:id`, `POST /learner/lessons/:id/complete-reading`, `GET /learner/knowledge` |
-| แบบทดสอบ (STUDENT) | `POST /quiz/pretest/start`, `POST /quiz/exercise/start`, `POST /quiz/posttest/start`, `POST /quiz/final-test/start`, `POST /quiz/sessions/:id/answer`, `POST /quiz/sessions/:id/complete`, `GET /quiz/question-bank`, `POST /quiz/question-bank/:id/submit`, `POST /quiz/ai-hint` |
+| แบบทดสอบ (STUDENT) | `POST /quiz/pretest/start`, `POST /quiz/exercise/start`, `POST /quiz/posttest/start`, `POST /quiz/final-test/start`, `POST /quiz/sessions/:id/answer`, `DELETE /quiz/sessions/:id/answer/:questionId` (ล้างคำตอบ), `POST /quiz/sessions/:id/complete`, `GET /quiz/question-bank`, `POST /quiz/question-bank/:id/submit`, `POST /quiz/ai-hint` |
 | ผู้ดูแล (ADMIN) | `GET /admin/overview`, `GET/POST /admin/lessons`, `PUT/DELETE /admin/lessons/:id`, `GET/POST /admin/tags`, `PUT/DELETE /admin/tags/:id`, `GET/POST /admin/questions` (`?type=`), `PUT/DELETE /admin/questions/:id`, `GET/POST /admin/students` (`?search=&status=current\|active\|suspended\|deleted\|all`), `GET/PUT/DELETE /admin/students/:id` (DELETE ต้องส่ง `{confirmUsername}`), `POST /admin/students/:id/restore` |
 
 ทุก endpoint ยกเว้น register/login/forgot-password/reset-password ต้องส่ง `Authorization: Bearer <token>`

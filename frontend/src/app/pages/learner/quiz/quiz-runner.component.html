@@ -19,7 +19,7 @@
             <div class="qz-stat">
               <div class="v5-cap">ขอบเขตข้อสอบ</div>
               <div class="big">{{ isCourseTest ? 'ครบ 4 บท' : 'บทปัจจุบัน' }}</div>
-              <div class="v5-cap">{{ isCourseTest ? '40 ข้อ (บทละ 10 ข้อ)' : 'ข้อสอบประจำบทเรียนปัจจุบัน' }}</div>
+              <div class="v5-cap">{{ isCourseTest ? '40 ข้อ (บทละ 10 ข้อ)' : (quizMode === 'POSTTEST' ? '20 ข้อ ครบทุก Tag ของบท' : '10 ข้อ') }}</div>
             </div>
           </div>
           <div class="col-6">
@@ -41,7 +41,7 @@
             <span class="kpi-icon-circle icon-blue" style="width:34px;height:34px;"><i class="fa-solid fa-list-ul"></i></span>
             <div>
               <div class="fw-bold text-dark">โครงสร้างข้อสอบ</div>
-              <div class="small text-muted">{{ isCourseTest ? 'ข้อสอบ 40 ข้อ ครอบคลุมทั้ง 4 บทเรียน บทละ 10 ข้อ ไม่จำกัดเวลาในการทำข้อสอบ' : 'ข้อสอบประจำบทเรียนปัจจุบัน ไม่จำกัดเวลา ระบบจะบันทึกเวลาที่ใช้ทำข้อสอบไว้ให้' }}</div>
+              <div class="small text-muted">{{ isCourseTest ? 'ข้อสอบ 40 ข้อ ครอบคลุมทั้ง 4 บทเรียน บทละ 10 ข้อ ไม่จำกัดเวลาในการทำข้อสอบ' : (quizMode === 'POSTTEST' ? 'ข้อสอบ 20 ข้อ กระจายครบทุก Tag ของบทเรียนนี้ ไม่จำกัดเวลาในการทำข้อสอบ' : 'แบบฝึกหัด 10 ข้อของบทเรียนนี้ ไม่จำกัดเวลา') }}</div>
             </div>
           </div>
 
@@ -71,7 +71,7 @@
               </div>
               <div *ngIf="quizMode === 'POSTTEST'" class="small text-muted">เกณฑ์ผ่านบทเรียน: คะแนน Quiz ≥ 80% และความรู้ทุก Tag ของบท ≥ 50% เพื่อปลดล็อกบทเรียนถัดไป</div>
               <div *ngIf="quizMode === 'FINAL'" class="small text-muted">ผลคะแนนใช้เปรียบเทียบกับแบบทดสอบก่อนเรียน เพื่อประเมินผลการเรียนรู้ ไม่มีผลต่อเส้นทางการเรียนและระดับความรู้</div>
-              <div *ngIf="quizMode === 'EXERCISE'" class="small text-muted">ตรวจคำตอบได้ทันทีทีละข้อ และขอคำแนะนำจาก AI ได้ระหว่างทำ</div>
+              <div *ngIf="quizMode === 'EXERCISE'" class="small text-muted">ตรวจคำตอบได้ทันทีทีละข้อ และขอคำแนะนำจาก AI ได้สูงสุด 3 ครั้งต่อรอบ</div>
             </div>
           </div>
         </div>
@@ -95,172 +95,173 @@
     </div>
   </div>
 
-  <!-- 2. ACTIVE QUIZ ENGINE (2-Column CodeBloom Layout + Timer + 10-Col Grid) -->
-  <div *ngIf="stage() === 'ACTIVE' && currentQuestion()" class="row g-4 align-items-start">
-    <!-- Left Column (8 cols) -->
-    <div class="col-lg-8">
-      <div class="cb-card overflow-hidden">
-        <!-- Header -->
-        <div class="px-4 py-3 bg-white border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2" style="border-color:#e2e8f0 !important;">
-          <div class="d-flex align-items-center gap-2">
-            <span class="pretest-pill pill-solid">
-              {{ modeLabel }}
-            </span>
-            <span class="fw-bold text-dark" style="font-family:var(--font-head);">ข้อ {{ currentIndex() + 1 }} / {{ questions().length }}</span>
+  <!-- 2. ACTIVE ROUND: top bar + question card + question list (one layout for the four test types) -->
+  <div *ngIf="stage() === 'ACTIVE' && currentQuestion() as q" class="qr">
+    <!-- Top bar -->
+    <div class="qr-top">
+      <a [routerLink]="exitLink" class="qr-chip-btn"><i class="fa-solid fa-arrow-left"></i>{{ quizMode === 'EXERCISE' ? 'กลับเส้นทางการเรียนรู้' : 'ออกจากแบบทดสอบ' }}</a>
+      <h1 class="qr-name">{{ roundTitle() }}</h1>
+      <div class="qr-prog">
+        <span class="qr-prog-t"><b>ความคืบหน้า: ทำแล้ว {{ answeredCount() }} จาก {{ questions().length }} ข้อ</b> ({{ progressPercent() }}%)</span>
+        <span class="qr-bar" role="progressbar" aria-label="ความคืบหน้า" [attr.aria-valuenow]="progressPercent()" aria-valuemin="0" aria-valuemax="100"><i [style.width.%]="progressPercent()"></i></span>
+      </div>
+      <div class="qr-meta">
+        <span *ngIf="quizMode === 'EXERCISE'" class="qr-hint-badge"><i class="fa-regular fa-lightbulb"></i>คำแนะนำ AI: เหลือ {{ hintsLeft() }} / {{ hintLimit() }} ครั้ง</span>
+        <span *ngIf="isCourseTest"><i class="fa-regular fa-clock"></i>ไม่จำกัดเวลา</span>
+        <span *ngIf="quizMode === 'POSTTEST'"><i class="fa-regular fa-circle-check"></i>เกณฑ์ผ่าน ≥ 80%</span>
+        <span *ngIf="quizMode !== 'EXERCISE'" class="qr-save" [class.bad]="saveState() === 'error'" role="status">
+          <i class="fa-solid" [ngClass]="saveState() === 'error' ? 'fa-triangle-exclamation' : 'fa-cloud-arrow-up'"></i>{{ saveState() === 'error' ? 'บันทึกไม่สำเร็จ' : (saveState() === 'saving' ? 'กำลังบันทึก...' : 'บันทึกอัตโนมัติ') }}
+        </span>
+      </div>
+    </div>
+
+    <div *ngIf="error()" class="alert alert-danger small mb-0" role="alert">{{ error() }}</div>
+
+    <div class="qr-cols">
+      <!-- Question card -->
+      <section class="qr-card">
+        <header class="qr-head">
+          <span class="qr-no">ข้อที่ {{ currentIndex() + 1 }} จาก {{ questions().length }}</span>
+          <span class="qr-topic">{{ topicLabel(q) }}</span>
+          <span class="qr-tools">
+            <button *ngIf="quizMode === 'EXERCISE'" type="button" class="qr-chip-btn ai" (click)="askAiHint()" [disabled]="!canAskHint()">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>ขอคำแนะนำ AI
+            </button>
+            <button type="button" class="qr-chip-btn" [class.on]="q.flagged" [attr.aria-pressed]="!!q.flagged" (click)="toggleFlag()">
+              <i [class]="q.flagged ? 'fa-solid fa-flag' : 'fa-regular fa-flag'"></i>ทำเครื่องหมายทบทวน
+            </button>
+          </span>
+        </header>
+
+        <div class="qr-body">
+          <h2 class="qz-question">{{ q.question_text }}</h2>
+
+          <div *ngIf="q.code_snippet" class="qr-code">
+            <div class="qr-code-h"><span><i class="fa-solid fa-code"></i>{{ codeFileName(q.code_snippet) }}</span><b>Java</b></div>
+            <pre>{{ q.code_snippet }}</pre>
           </div>
 
-          <div class="d-flex flex-wrap align-items-center gap-2">
-            <span *ngFor="let t of currentQuestion().tags" class="pretest-pill pill-line">
-              {{ t.name }}
-            </span>
-            <span class="pretest-pill"
-                  [ngClass]="currentQuestion().difficulty === 'EASY' ? 'pill-green' : (currentQuestion().difficulty === 'MEDIUM' ? 'pill-amber' : 'pill-red')">
-              {{ currentQuestion().difficulty === 'EASY' ? 'ง่าย' : (currentQuestion().difficulty === 'MEDIUM' ? 'ปานกลาง' : 'ยาก') }}
-            </span>
-            <span class="quiz-timer-badge" title="เวลาที่ใช้ทำข้อสอบ">
-              <i class="fa-regular fa-clock" style="color:#2563eb;"></i>
-              <span>{{ formattedTime() }}</span>
-            </span>
-          </div>
-        </div>
-
-        <!-- Question & Vertical Options -->
-        <div class="p-4">
-          <span class="qt-pill d-inline-block mb-2" [ngClass]="currentQuestion().question_type">{{ currentQuestion().question_type === 'MATCHING' ? 'ข้อสอบจับคู่' : (currentQuestion().question_type === 'FILL_IN_BLANK' ? 'ข้อสอบเติมคำ' : 'ข้อสอบปรนัย') }}</span>
-          <h2 class="qz-question mb-4">
-            {{ currentQuestion().question_text }}
-          </h2>
-
-          <div *ngIf="currentQuestion().code_snippet" class="code-box mb-4">{{ currentQuestion().code_snippet }}</div>
-
-          <div class="d-flex flex-column gap-2">
+          <div *ngIf="q.options?.length" class="qr-opts">
             <button
-              *ngFor="let opt of currentQuestion().options"
+              *ngFor="let opt of q.options"
               type="button"
               (click)="selectOption(opt.option_key)"
-              [disabled]="quizMode === 'EXERCISE' && currentQuestion().submitted"
-              class="btn text-start w-100 d-flex align-items-center gap-3 quiz-option-row"
-              [class.selected]="!(quizMode === 'EXERCISE' && currentQuestion().submitted) && currentQuestion().selected_option === opt.option_key"
-              [class.correct]="quizMode === 'EXERCISE' && currentQuestion().submitted && opt.option_key === currentQuestion().correct_option"
-              [class.wrong]="quizMode === 'EXERCISE' && currentQuestion().submitted && currentQuestion().selected_option === opt.option_key && !currentQuestion().is_correct"
+              [disabled]="q.submitted"
+              class="quiz-option-row qr-opt"
+              [attr.aria-pressed]="q.selected_option === opt.option_key"
+              [class.selected]="!q.submitted && q.selected_option === opt.option_key"
+              [class.correct]="q.submitted && opt.option_key === q.correct_option"
+              [class.wrong]="q.submitted && q.selected_option === opt.option_key && !q.is_correct"
             >
-              <span class="rounded-circle d-inline-flex align-items-center justify-content-center fw-bold flex-shrink-0"
-                    style="width:28px; height:28px; font-size:0.78rem;"
-                    [style.color]="(currentQuestion().selected_option === opt.option_key || (quizMode === 'EXERCISE' && currentQuestion().submitted && opt.option_key === currentQuestion().correct_option)) ? '#fff' : '#475569'"
-                    [style.background]="
-                      (quizMode === 'EXERCISE' && currentQuestion().submitted && opt.option_key === currentQuestion().correct_option) ? '#16a34a' :
-                      (quizMode === 'EXERCISE' && currentQuestion().submitted && currentQuestion().selected_option === opt.option_key && !currentQuestion().is_correct) ? '#ef4444' :
-                      (currentQuestion().selected_option === opt.option_key ? '#2563eb' : '#f1f5f9')">
-                {{ opt.option_key }}
-              </span>
+              <span class="qr-key">{{ opt.option_key }}</span>
               <span class="flex-grow-1">{{ opt.option_text }}</span>
-              <span *ngIf="quizMode === 'EXERCISE' && currentQuestion().submitted && opt.option_key === currentQuestion().correct_option" class="small fw-bold" style="color:#16a34a;"><i class="fa-solid fa-check me-1"></i>คำตอบที่ถูก</span>
-              <span *ngIf="quizMode === 'EXERCISE' && currentQuestion().submitted && currentQuestion().selected_option === opt.option_key && !currentQuestion().is_correct" class="small fw-bold" style="color:#dc2626;"><i class="fa-solid fa-xmark me-1"></i>คำตอบของคุณ</span>
+              <span *ngIf="q.submitted && opt.option_key === q.correct_option" class="small fw-bold"><i class="fa-solid fa-check me-1"></i>คำตอบที่ถูก</span>
+              <span *ngIf="q.submitted && q.selected_option === opt.option_key && !q.is_correct" class="small fw-bold"><i class="fa-solid fa-xmark me-1"></i>คำตอบของคุณ</span>
             </button>
           </div>
 
           <!-- Matching / fill in the blank -->
           <app-answer-input
-            *ngIf="currentQuestion().question_type === 'MATCHING' || currentQuestion().question_type === 'FILL_IN_BLANK'"
-            [question]="currentQuestion()"
-            [answer]="currentQuestion().answer"
-            [locked]="quizMode === 'EXERCISE' && currentQuestion().submitted"
-            [reveal]="quizMode === 'EXERCISE' && currentQuestion().submitted ? currentQuestion() : null"
+            *ngIf="q.question_type === 'MATCHING' || q.question_type === 'FILL_IN_BLANK'"
+            [question]="q"
+            [answer]="q.answer"
+            [locked]="!!q.submitted"
+            [reveal]="q.submitted ? q : null"
             (answerChange)="onTypedAnswer($event)"
-            (commit)="saveTypedAnswer()">
+            (commit)="saveCurrent()">
           </app-answer-input>
 
-          <!-- Immediate Feedback (Exercise) -->
-          <div *ngIf="quizMode === 'EXERCISE' && currentQuestion().submitted" class="mt-4 v5-note"
-               [ngClass]="currentQuestion().is_correct ? 'ok' : 'bad'">
-            <i class="fa-solid" [ngClass]="currentQuestion().is_correct ? 'fa-circle-check' : 'fa-circle-xmark'"></i>
+          <!-- Immediate feedback (Exercise) -->
+          <div *ngIf="q.submitted" class="mt-4 v5-note" [ngClass]="q.is_correct ? 'ok' : 'bad'">
+            <i class="fa-solid" [ngClass]="q.is_correct ? 'fa-circle-check' : 'fa-circle-xmark'"></i>
             <div>
-            <div class="fw-bold small">
-              {{ feedbackText(currentQuestion()) }}
-            </div>
-            <div class="small mt-1">{{ currentQuestion().explanation }}</div>
+              <div class="fw-bold small">{{ feedbackText(q) }}</div>
+              <div class="small mt-1">{{ q.explanation }}</div>
             </div>
           </div>
-
-          <!-- AI Hint Box -->
-          <div *ngIf="aiHint()" class="mt-4 p-3 rounded-4 border" style="background:#f5f9ff; border-color:#bfdbfe !important;">
-            <div class="fw-bold small mb-1" style="color:#2563eb;"><i class="fa-solid fa-robot me-1"></i> คำแนะนำจาก AI ผู้ช่วย</div>
-            <div class="small text-dark" style="white-space: pre-line;">{{ aiHint() }}</div>
-          </div>
         </div>
 
-        <!-- Footer -->
-        <div class="px-4 py-3 bg-white border-top d-flex flex-wrap justify-content-between align-items-center gap-2" style="border-color:#e2e8f0 !important;">
-          <div class="d-flex align-items-center gap-2">
-            <button (click)="prevQuestion()" [disabled]="currentIndex() === 0" class="btn btn-outline-secondary px-3">
-              <i class="fa-solid fa-chevron-left me-1" style="font-size:0.7rem;"></i> ก่อนหน้า
+        <footer class="qr-foot">
+          <button type="button" (click)="prevQuestion()" [disabled]="currentIndex() === 0" class="btn btn-outline-secondary">
+            <i class="fa-solid fa-arrow-left me-2"></i>ข้อก่อนหน้า
+          </button>
+          <span class="qr-foot-r">
+            <button type="button" class="qr-clear" (click)="clearAnswer()" [disabled]="q.submitted || !hasInput(q)">ล้างคำตอบ</button>
+            <button *ngIf="quizMode === 'EXERCISE' && !q.submitted" type="button" class="btn btn-outline-primary"
+                    (click)="checkCurrent()" [disabled]="!isAnswered(q) || submitting()">ตรวจคำตอบ</button>
+            <button type="button" (click)="nextQuestion()" [disabled]="currentIndex() === questions().length - 1" class="btn btn-primary">
+              ข้อถัดไป<i class="fa-solid fa-arrow-right ms-2"></i>
             </button>
-            <button (click)="nextQuestion()" [disabled]="currentIndex() === questions().length - 1" class="btn btn-outline-secondary px-3">
-              ถัดไป <i class="fa-solid fa-chevron-right ms-1" style="font-size:0.7rem;"></i>
-            </button>
-          </div>
+          </span>
+        </footer>
+      </section>
 
-          <div class="d-flex flex-wrap align-items-center gap-2">
-            <button *ngIf="quizMode === 'EXERCISE'" (click)="askAiHint()" [disabled]="aiLoading()"
-                    class="btn qz-ai-btn px-3">
-              <i class="fa-solid fa-robot me-1"></i>
-              ขอคำแนะนำ AI
-            </button>
-
-            <button *ngIf="quizMode === 'EXERCISE' && !currentQuestion().submitted"
-                    (click)="submitExerciseAnswer()" [disabled]="!isAnswered(currentQuestion()) || submitting()"
-                    class="btn btn-primary px-3">
-              ตรวจคำตอบข้อนี้
-            </button>
-
-            <button (click)="finishSession()" [disabled]="submitting()" class="btn btn-success px-4">
-              <span *ngIf="submitting()" class="spinner-border spinner-border-sm me-1"></span>
-              ยืนยันส่งแบบทดสอบ
-            </button>
-          </div>
+      <!-- Question list -->
+      <aside class="qr-side">
+        <div class="qr-side-h">
+          <h3>รายการข้อสอบ ({{ questions().length }} ข้อ)</h3>
+          <span>ตอบแล้ว {{ answeredCount() }} ข้อ</span>
         </div>
-      </div>
-    </div>
-
-    <!-- Right Column (4 cols): 10-Column Number Grid & Timer -->
-    <div class="col-lg-4">
-      <div class="cb-card p-4">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-          <h3 class="v5-h3">ความคืบหน้า</h3>
-          <span class="fw-bold text-primary" style="font-family:var(--font-head);font-size:17px;">{{ answeredCount() }} / {{ questions().length }}</span>
-        </div>
-        <div class="v5-bar thin mb-3"><i [style.width.%]="questions().length ? (answeredCount() / questions().length) * 100 : 0"></i></div>
-
-        <div class="quiz-nav-grid mb-2">
+        <div class="qr-grid">
           <button
-            *ngFor="let q of questions(); let i = index"
+            *ngFor="let item of questions(); let i = index"
             type="button"
             (click)="goToQuestion(i)"
-            class="btn quiz-num-btn"
-            [style.background]="i === currentIndex() ? '#2563eb' : (q.submitted ? (q.is_correct ? '#dcfce7' : '#fee2e2') : (isAnswered(q) ? '#eff6ff' : '#ffffff'))"
-            [style.color]="i === currentIndex() ? '#ffffff' : (q.submitted ? (q.is_correct ? '#15803d' : '#dc2626') : (isAnswered(q) ? '#2563eb' : '#475569'))"
-            [style.border]="i === currentIndex() ? '1px solid #2563eb' : (q.submitted ? (q.is_correct ? '1px solid #bbf7d0' : '1px solid #fecaca') : (isAnswered(q) ? '1px solid #bfdbfe' : '1px solid #e2e8f0'))"
-          >
-            {{ i + 1 }}
+            [ngClass]="cellState(item)"
+            [class.cur]="i === currentIndex()"
+            [attr.aria-current]="i === currentIndex() ? 'true' : null"
+            [attr.aria-label]="cellLabel(item, i)"
+          >{{ i + 1 }}</button>
+        </div>
+        <div class="quiz-legend">
+          <span><i class="lg-done"></i>{{ quizMode === 'EXERCISE' ? 'ตอบแล้ว/ถูก' : 'ตอบแล้ว' }}</span>
+          <span *ngIf="quizMode === 'EXERCISE'"><i class="lg-bad"></i>ตรวจแล้วผิด</span>
+          <span><i class="lg-flag"></i>ทบทวน</span>
+          <span><i class="lg-cur"></i>ข้อปัจจุบัน</span>
+        </div>
+
+        <!-- Exercise: AI hints -->
+        <div *ngIf="quizMode === 'EXERCISE'" class="qr-box ai">
+          <div class="qr-box-h"><b><i class="fa-regular fa-lightbulb"></i>คำแนะนำจาก AI ผู้ช่วย</b><em>เหลือ {{ hintsLeft() }} / {{ hintLimit() }} ครั้ง</em></div>
+          <p *ngIf="!q.hint">สามารถขอคำแนะนำระหว่างทำแบบฝึกหัดได้สูงสุด {{ hintLimit() }} ครั้งต่อรอบ</p>
+          <p *ngIf="q.hint" class="qr-hint">{{ q.hint }}</p>
+          <button type="button" (click)="askAiHint()" [disabled]="!canAskHint()">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>{{ aiLoading() ? 'กำลังขอคำแนะนำ...' : (q.hint ? 'ขอคำแนะนำข้อนี้แล้ว' : 'ขอคำแนะนำจาก AI (เหลือ ' + hintsLeft() + '/' + hintLimit() + ')') }}
           </button>
         </div>
-        <div class="quiz-legend mt-3">
-          <span *ngIf="quizMode === 'EXERCISE'"><i style="background:#dcfce7;border:1px solid #bbf7d0"></i>ตอบถูก</span>
-          <span *ngIf="quizMode === 'EXERCISE'"><i style="background:#fee2e2;border:1px solid #fecaca"></i>ตอบผิด</span>
-          <span *ngIf="quizMode !== 'EXERCISE'"><i style="background:#eff6ff;border:1px solid #bfdbfe"></i>ตอบแล้ว</span>
-          <span><i style="background:#2563eb"></i>ข้อปัจจุบัน</span>
-          <span><i style="background:#fff;border:1px solid #e2e8f0"></i>ยังไม่ทำ</span>
-        </div>
-        <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
-          <span class="small text-muted">เวลาที่ใช้</span>
-          <span class="quiz-timer-badge"><i class="fa-regular fa-clock text-primary"></i>{{ formattedTime() }}</span>
-        </div>
-      </div>
 
-      <div *ngIf="quizMode !== 'EXERCISE'" class="v5-sbox mt-3 small text-muted">
-        <i class="fa-solid fa-circle-info text-primary me-1"></i> {{ modeLabel }} ปิดการใช้ AI Assistant (ใช้ได้เฉพาะแบบฝึกหัดระหว่างเรียน)
-      </div>
+        <!-- Chapter Quiz: pass rule -->
+        <div *ngIf="quizMode === 'POSTTEST'" class="qr-box">
+          <b>เกณฑ์การประเมินผลท้ายบท</b>
+          <p>คะแนนรวม ≥ 80% และทุก Tag ≥ 50% เพื่อปลดล็อกบทเรียนถัดไป</p>
+        </div>
+
+        <!-- Course Post-test: scope -->
+        <div *ngIf="quizMode === 'FINAL'" class="qr-box">
+          <b>ขอบเขตแบบทดสอบหลังเรียน (รวมทุกบท)</b>
+          <p *ngFor="let ch of chapters()">บทที่ {{ ch.order }} {{ ch.title | chapterTitle }}</p>
+        </div>
+
+        <div class="qr-submit">
+          <button type="button" class="btn btn-primary" (click)="askSubmit()" [disabled]="submitting()">
+            <span *ngIf="submitting()" class="spinner-border spinner-border-sm me-2"></span>
+            <i *ngIf="!submitting()" class="fa-regular fa-paper-plane me-2"></i>{{ quizMode === 'EXERCISE' ? 'ส่งแบบฝึกหัด' : 'ส่งแบบทดสอบ' }} ({{ answeredCount() }}/{{ questions().length }})
+          </button>
+          <p>กรุณาตรวจสอบคำตอบให้ครบถ้วนก่อนกดส่ง{{ quizMode === 'EXERCISE' ? 'แบบฝึกหัด' : 'แบบทดสอบ' }}</p>
+        </div>
+      </aside>
     </div>
+
+    <app-confirm-dialog
+      *ngIf="confirmOpen()"
+      [title]="quizMode === 'EXERCISE' ? 'ส่งแบบฝึกหัด' : 'ส่งแบบทดสอบ'"
+      [message]="submitMessage()"
+      confirmLabel="ยืนยันส่ง"
+      [danger]="false"
+      [busy]="submitting()"
+      (confirm)="finishSession()"
+      (cancel)="confirmOpen.set(false)">
+    </app-confirm-dialog>
   </div>
 
   <!-- 3. RESULT SCREEN (CodeBloom Design) -->
@@ -286,6 +287,22 @@
       <div class="col-4"><div class="p-3 rounded-4 border"><div class="v5-cap">ก่อนเรียน</div><div class="fw-bold fs-5">{{ cmp.pretest_score }}%</div></div></div>
       <div class="col-4"><div class="p-3 rounded-4 border"><div class="v5-cap">หลังเรียน</div><div class="fw-bold fs-5">{{ cmp.posttest_score }}%</div></div></div>
       <div class="col-4"><div class="p-3 rounded-4 border"><div class="v5-cap">เปลี่ยนแปลง</div><div class="fw-bold fs-5" [style.color]="cmp.gain >= 0 ? '#16a34a' : '#dc2626'">{{ cmp.gain >= 0 ? '+' : '' }}{{ cmp.gain }}%</div></div></div>
+    </div>
+
+    <!-- Chapter Quiz: the two pass rules -->
+    <div *ngIf="summaryResult().posttest as pt" class="text-start mb-4 d-flex flex-column gap-2">
+      <div class="v5-note" [ngClass]="pt.score_passed ? 'ok' : 'bad'">
+        <i class="fa-solid" [ngClass]="pt.score_passed ? 'fa-circle-check' : 'fa-circle-xmark'"></i>
+        <div class="small"><b>คะแนนรวม ≥ 80%</b> ได้ {{ summaryResult().result.score_percentage }}%</div>
+      </div>
+      <div class="v5-note" [ngClass]="pt.topics_passed ? 'ok' : 'bad'">
+        <i class="fa-solid" [ngClass]="pt.topics_passed ? 'fa-circle-check' : 'fa-circle-xmark'"></i>
+        <div class="small">
+          <b>ความรู้ทุก Tag ≥ 50%</b>
+          <div *ngFor="let t of pt.weak_topics">{{ t.tag_name }}: {{ t.knowledge_level ?? 0 }}%</div>
+        </div>
+      </div>
+      <div *ngIf="pt.unlocked_next_lesson as next" class="small text-muted">ปลดล็อก {{ next.title }} แล้ว</div>
     </div>
 
     <!-- Chapter Breakdown -->

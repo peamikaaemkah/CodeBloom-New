@@ -15,7 +15,9 @@ const {
   round2,
   canonicalTypeName,
   getOrCreateQuiz,
+  pickBalancedByTag,
   COURSE_TEST_PER_LESSON,
+  EXERCISE_HINT_LIMIT,
 } = require("../services/quiz.service");
 const { generateLearningRecommendation } = require("../services/ai.service");
 const { EXERCISE_LOCKED_MSG, lessonReadingState } = require("../services/reading.service");
@@ -135,20 +137,21 @@ async function pickLessonQuestions(lessonId, count, tagId = null) {
   return shuffle(pool).slice(0, count).map((q) => q.questionId);
 }
 
-// R9: prefer questions this learner has not seen in earlier Post-test rounds of the lesson
+// Chapter Quiz: spread over every tag of the chapter (each one must reach 50%).
+// R9: prefer questions this learner has not seen in earlier Quiz rounds of the lesson
 async function pickPosttestQuestions(userId, quizId, lessonId, count) {
   const tagIds = await tagIdsOfLesson(lessonId);
   const [pool, used] = await Promise.all([
-    prisma.question.findMany({ where: usableQuestionsWhere({ tagId: { in: tagIds } }), select: { questionId: true } }),
+    prisma.question.findMany({
+      where: usableQuestionsWhere({ tagId: { in: tagIds } }),
+      select: { questionId: true, tagId: true },
+    }),
     prisma.resultQuestion.findMany({
       where: { result: { userId, quizId } },
       select: { questionId: true },
     }),
   ]);
-  const usedIds = new Set(used.map((u) => u.questionId));
-  const fresh = shuffle(pool.filter((q) => !usedIds.has(q.questionId)));
-  const seen = shuffle(pool.filter((q) => usedIds.has(q.questionId)));
-  return [...fresh, ...seen].slice(0, count).map((q) => q.questionId);
+  return pickBalancedByTag(pool, count, new Set(used.map((u) => u.questionId)));
 }
 
 // Latest completed Pre-test score next to the course Post-test score (for system evaluation)
@@ -206,6 +209,7 @@ async function buildRoundPayload(result, canonical, resumed) {
     resumed,
     started_at: result.startedAt,
     hint_used_count: result.hintUsedCount,
+    hint_limit: canonical === "EXERCISE" ? EXERCISE_HINT_LIMIT : 0,
     questions,
   };
 }
@@ -269,15 +273,32 @@ async function startRound(req, res, next, canonical) {
     const open = await prisma.result.findFirst({
       where: { userId, quizId: quiz.quizId, status: "IN_PROGRESS" },
       orderBy: { startedAt: "desc" },
-      include: { quiz: true },
+      include: { quiz: true, _count: { select: { questions: true, submissions: true } } },
     });
-    if (open) return res.json(await buildRoundPayload(open, canonical, true));
+    // A round with answers is always resumed as it is
+    if (open && open._count.submissions > 0) return res.json(await buildRoundPayload(open, canonical, true));
 
     let questionIds;
     if (canonical === "PRETEST") questionIds = await pickCourseTestQuestions();
     else if (canonical === "FINAL") questionIds = await pickCourseTestQuestions(await pretestQuestionIdsOf(userId));
     else if (canonical === "POSTTEST") questionIds = await pickPosttestQuestions(userId, quiz.quizId, lessonId, quiz.totalQuestion);
     else questionIds = await pickLessonQuestions(lessonId, quiz.totalQuestion, tagId);
+
+    if (open) {
+      // Nothing answered yet: redraw when the round is short, i.e. it was drawn under an older
+      // question count or its questions were removed from the bank since
+      if (questionIds.length > open._count.questions) {
+        await prisma.$transaction([
+          prisma.resultQuestion.deleteMany({ where: { resultId: open.resultId } }),
+          prisma.resultQuestion.createMany({
+            data: questionIds.map((questionId, idx) => ({ resultId: open.resultId, questionId, orderNo: idx + 1 })),
+          }),
+        ]);
+      }
+      if (questionIds.length > 0 || open._count.questions > 0) {
+        return res.json(await buildRoundPayload(open, canonical, true));
+      }
+    }
 
     if (questionIds.length === 0) return bad(res, 400, "ยังไม่มีข้อสอบสำหรับแบบทดสอบนี้ในคลังข้อสอบ");
 
@@ -406,6 +427,25 @@ router.post("/sessions/:sessionId/answer", async (req, res, next) => {
       }
     });
     res.json({ success: true, saved: true, is_correct: null, correct_option: null, explanation: null });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// Clear a saved answer of a test round. An Exercise answer that was checked stays.
+router.delete("/sessions/:sessionId/answer/:questionId", async (req, res, next) => {
+  try {
+    const result = await loadOwnedResult(req, res);
+    if (!result) return;
+
+    const questionId = parseId(req.params.questionId);
+    if (!questionId) return bad(res, 400, "รหัสคำถามไม่ถูกต้อง");
+    if (canonicalTypeName(result.quiz?.quizType?.typeName) === "EXERCISE") {
+      return bad(res, 409, "ข้อที่ตรวจคำตอบแล้วล้างคำตอบไม่ได้");
+    }
+
+    await prisma.submission.deleteMany({ where: { resultId: result.resultId, questionId } });
+    res.json({ success: true, cleared: true });
   } catch (err) {
     next(err);
   }
@@ -627,7 +667,8 @@ router.post("/question-bank/:questionId/submit", async (req, res, next) => {
   }
 });
 
-// UC-12: AI hint. Only inside an open Exercise round that contains the question.
+// UC-12: AI hint. Only inside an open Exercise round that contains the question,
+// up to EXERCISE_HINT_LIMIT times per round.
 router.post("/ai-hint", async (req, res, next) => {
   try {
     const userId = req.user.id;
@@ -660,11 +701,16 @@ router.post("/ai-hint", async (req, res, next) => {
     if (!exercise || typed.some((t) => t.type !== "EXERCISE")) {
       return bad(res, 403, "ใช้คำแนะนำ AI ได้เฉพาะระหว่างทำแบบฝึกหัดระหว่างเรียนเท่านั้น");
     }
-    await prisma.result.update({
-      where: { resultId: exercise.r.resultId },
+    // Count and check in one statement, so parallel requests can't go over the limit
+    const counted = await prisma.result.updateMany({
+      where: { resultId: exercise.r.resultId, hintUsedCount: { lt: EXERCISE_HINT_LIMIT } },
       data: { hintUsedCount: { increment: 1 } },
     });
-    const hintUsedCount = exercise.r.hintUsedCount + 1;
+    if (counted.count === 0) return bad(res, 403, `ใช้คำแนะนำ AI ครบ ${EXERCISE_HINT_LIMIT} ครั้งในรอบนี้แล้ว`);
+    const { hintUsedCount } = await prisma.result.findUniqueOrThrow({
+      where: { resultId: exercise.r.resultId },
+      select: { hintUsedCount: true },
+    });
 
     const tag = question.knowledgeTag;
     const mastery = tag
@@ -688,6 +734,7 @@ router.post("/ai-hint", async (req, res, next) => {
       is_fallback: ai.is_fallback,
       provider: ai.provider,
       hint_used_count: hintUsedCount,
+      hint_limit: EXERCISE_HINT_LIMIT,
     });
   } catch (err) {
     next(err);

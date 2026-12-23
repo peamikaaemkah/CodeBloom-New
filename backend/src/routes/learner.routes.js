@@ -54,14 +54,24 @@ function lessonDescription(lesson) {
   return names.length ? `ครอบคลุม ${names.length} หัวข้อ: ${names.join(", ")}` : "";
 }
 
+// Sub-lessons imported as rich HTML (chapters 1-2) start with this marker; count/summarize their text only.
+function plainText(text) {
+  const raw = text || "";
+  if (!raw.startsWith("<!--cbl-->")) return raw;
+  return raw
+    .replace(/<(style|script|svg)[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+}
+
 function estimateDuration(text) {
   // ~400 characters per minute of reading, at least 5 minutes
-  const minutes = Math.max(5, Math.ceil((text || "").length / 400));
+  const minutes = Math.max(5, Math.ceil(plainText(text).length / 400));
   return `${minutes} นาที`;
 }
 
 function summarize(text, max = 140) {
-  const clean = (text || "").replace(/\s+/g, " ").trim();
+  const clean = plainText(text).replace(/\s+/g, " ").trim();
   return clean.length > max ? `${clean.slice(0, max)}…` : clean;
 }
 
@@ -418,6 +428,7 @@ router.get("/lessons/:id", async (req, res, next) => {
             title: s.subLessonName,
             body,
             code_snippet,
+            duration: estimateDuration(s.contentBody),
             is_read: !!progress?.isPassed || reading.readIds.has(s.subLessonId),
           };
         }),
